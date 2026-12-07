@@ -10,10 +10,10 @@ and two of them change what the port has to do: on Firefox a site with the host 
 popup on the first click and the checker on the second (F5), and `openPopup` after an `await` is refused wherever
 the gesture rule applies, Firefox 140 to 148 (F6), so decision (k) is live.** The stray console error was the
 harness's own ping, not the product. Dependabot #138 and #142 merged under the delegation (`95941a0`, `a421a33`);
-#141 is red on a peer-range conflict and waits for Alex. Session 32 archived as `a57b8a9`. This session's PR is
+#141 is red on a peer-range conflict; Alex asked for the ignore, which is [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144), open. Session 32 archived as `a57b8a9`. This session's PR is
 [#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143). Next: fold its two review reports,
-rewrite research 03's still-open rows, run S6's local half, give Alex the Safari steps, record his answers to (a) to
-(f) and (h) to (k).
+rewrite research 03's still-open rows, run S6's local half, give Alex the Safari steps. Alex took the recommendations on (a) to (f) and (h) to (k) on 7 December (recorded in
+research 03 §Decisions for Alex); (d)'s string and (e)'s channel and iOS scope stay open.
 
 Updated 1 November 2026, end of Session 35: **phase 0's Firefox half is done: F1 to F9 ran on Firefox 159.0 once
 the launch turned out to need only the session shell's sandbox off (`experiments.md` §Harness status), and the
@@ -422,7 +422,7 @@ inside the cross-origin panel, and Chrome does not block it — observed live 12
 it: after a host-permission revoke the first click shows the error popup and the second opens the checker (F5), and
 under the gesture rule `openPopup` after the awaited `setPopup` is refused (F6).** Merged by Claude: Dependabot #138
 and #142, under the delegation. This session's PR is
-[#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143), not merged.
+[#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143), not merged; [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore) is open too.
 
 **Setup:** #136 had merged (`522ccb7`, rebased, with the DA report and the surrogate confirm round's fold already
 in it), so the loading block's "one more report may be waiting, untracked" was overtaken: the tree was clean and
@@ -464,7 +464,21 @@ permission mode auto; `get_usage` reports a 400k window.
       entry and "Updated" paragraph carry strikes.
 - **Not done:** the DA review's LOW 1 (F4's iframe half), LOW 2 (the permission and sender reads quoted where rows
   depend on them; no pick has crossed the relay on Firefox), LOW 4 with the surrogate's LOW 4 (research 03's other
-  open rows) and its five nits; S6's local half; the Safari steps; the decisions. Alex sent no message this session.
+  open rows) and its five nits; S6's local half; the Safari steps.
+- **Alex's two answers, after the interim message** ("add the stylelint ignore to dependabot.yml and lets go with
+  your recommendations on 2 and 3"):
+    - **[#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144)**, `ci/CC-004-dependabot-stylelint-ignore`, `f92b3d2` and `2b8e30d`: major `stylelint` and
+      `stylelint-use-logical` bumps ignored, with the re-entry condition in the config comment and `docs/GIT.md`.
+      The plugin's own major is ignored too: its 3.0.0 (29 November) declares `> 18`, which semver reads as
+      `>=19.0.0`, so no release accepts stylelint 18 (latest 18.2.0). Suite green on `2b8e30d`. Not reviewed:
+      `copilot-surrogate` is owed for the `docs/GIT.md` paragraph (two reviewers were already running). The key is
+      the coordinator's pick, not Alex's.
+    - **The decisions, recorded in research 03 §Decisions for Alex:** (a), (b), (c), (f), (h) and (i) settled as
+      recommended, the old text struck. (d) settled in form only: the ID string is still Alex's. (e) settled only
+      for when the 99 USD is spent: the channel and iOS scope had no recommendation. (j) settled for Firefox. (k)
+      had no written recommendation when Alex answered, and the interim message listed its options without one;
+      the one recorded (`openPopup` before the first `await` on a restricted URL, README note for what stays
+      invisible, no badge) is the coordinator's, written after his answer and said so in the file.
 - **Review:** the branch diff is over 200 lines (11 files, +225/−104 at `49f1588`), so `da-review` (the confirm
   round on its own MATERIAL folds, a fresh context) and `copilot-surrogate`, both Fable at `high`, each in its own
   detached worktree outside the repo (`../cc-da`, `../cc-surrogate`), were dispatched at the handoff with reports
@@ -483,11 +497,12 @@ permission mode auto; `get_usage` reports a 400k window.
     | Dependabot merged, suite green, archive pushed  | 9%     | 9%     | 1%           | 134k    |
     | Re-runs done, three scripts                     | 13%    | 10%    | 2%           | 183k    |
     | Rows rewritten and committed, before this entry | 16%    | 10%    | 2%           | 202k    |
+    | Both reviewers running, #144 opened             | 32%    | 12%    | 5%           | 235k    |
 
 - **Plan usage:** the 5-hour window resets at 23:00Z on 7 December; the weekly windows at 15:00Z on 11 December.
 - **Warning signs:** none new. Step 1's `get_usage` again came after `docs/SESSION-HANDOFF.md` and the loading
   block were read. Each reviewer had its own worktree outside the repo.
-- **Clarifying question:** none asked. One for Alex, new: what to do with #141 (loading step 5).
+- **Clarifying question:** none asked. #141 was put to Alex in the interim message and answered.
 - **A parked item's re-entry, named as step 6 asks:** reviewing `docs/SESSION-HANDOFF.md`'s lines. The session
   started at 109k (MCP tools alone are 26k in this app), so trigger 1's 130k was passed by the loading checks and
   the archive, before any unit; and §1 says "the window is 1M" where `get_usage` reports 400k. Not changed here.
@@ -784,7 +799,8 @@ Safari half are the work.
     - Expect this session's PR open unless Alex has merged it; say which in the entry and rewrite every hedge a
       merge overtakes. #138 and #142 merged in Session 36 (delegated).
     - Remote branches: `main`, `feat/CC-003-apca-3` and `chore/CC-004-copy-to-clipboard-4` (do not delete),
-      Dependabot's `dev-dependencies` branch (#141, or its rebuilt successor), plus the open PR's branch.
+      Dependabot's `dev-dependencies` branch (#141, or its rebuilt successor), `ci/CC-004-dependabot-stylelint-ignore`
+      (#144) until merged, plus the open PR's branch.
       `git worktree list`: the main checkout, plus `../cc-da` and `../cc-surrogate` if the reviewers left them:
       `git worktree remove` each once its report is committed.
     - `/Applications/Firefox.app/Contents/MacOS/firefox --version` (159.0 at the end of Session 36).
@@ -792,9 +808,10 @@ Safari half are the work.
    `npm run lint && npm run test:unit && npm run build && npm run test:e2e`. Expect 60 Vitest cases and 22
    Playwright tests.
 5. **Primary work: the review folds, research 03's open rows, then phase 0's Safari half and Alex's answers.**
-    - **Dependabot #141 is red and is Alex's call:** `npm ci` fails with `ERESOLVE`, stylelint 18.1.0 against
-      `stylelint-use-logical` 2.1.3's peer range `>= 11 < 18`. Either `dependabot.yml` ignores major `stylelint`
-      bumps until the plugin declares 18 (as it does for `eslint`), or the group waits. Ask; do not merge a red PR.
+    - **[#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore, Alex's ask) is unreviewed:** if still open, dispatch `copilot-surrogate`
+      on it (`main..ci/CC-004-dependabot-stylelint-ignore`) and report in chat; if merged, no review (the
+      no-post-merge rule). Once it is on `main`, comment `@dependabot recreate` on #141 (delegated) and merge the
+      rebuilt PR if its run is green.
     - **Research 03's open rows** (the Session 35 surrogate's LOW 4 and the DA review's LOW 4): §What does
       Firefox need, §The mechanisms table, §The one design change, §Does `public/app/*.js` need a build, §What must
       be run and §Decisions for Alex still read F1, F2 and F9 as open, and say "152.0.3 … update Firefox first" and
@@ -804,10 +821,10 @@ Safari half are the work.
       (one attempt, capped at ~5k of context, with `windowUtils.sendMouseEvent` or `EventUtils` as the other
       route; otherwise it stays "not established"); LOW 2, quote the permission and sender reads in the rows that
       rest on them, and say no pick has crossed the relay on Firefox; its five nits.
-    - **What F5 and F6 now ask of the plan** (research 03 §Proposal, not yet rewritten): under the status quo a
-      revoked Firefox site needs two clicks, which shape 3 removes; `showErrorPopup` awaits `setPopup` before
-      `openPopup`, which Firefox 140 to 148 refuses, so either the restricted-URL path calls `openPopup` before
-      its first `await` or (k)'s fallback is chosen. Put it to Alex with (k).
+    - **What F5, F6 and the settled decisions ask of the plan** (research 03 §Proposal, not yet rewritten): under
+      the status quo a revoked Firefox site needs two clicks, which shape 3 removes; (k) as settled moves
+      `openPopup` ahead of the first `await` on the restricted-URL path, with a gesture-rule check on Firefox.
+      Rewrite §Proposal for both, then `spec-grill` it before phase 1a's first PR.
     - **S6's local half needs no Safari UI:** `xcrun safari-web-extension-packager --no-open --no-prompt` on
       `build/`, then `xcodebuild` on Xcode 27.1, from a copy outside the repo. Record it in `experiments.md` with the
       Xcode and Safari versions.
@@ -815,10 +832,11 @@ Safari half are the work.
       steps and the readings to take for each, as one message, rather than drive Safari; `probe-page.js` and
       `probe-bg.js` are reusable there if the build is patched the Safari way (research 03 §What does Firefox need
       has the Firefox patch; Safari needs none of its keys).
-    - **The decisions:** (a) to (f) and (h) to (k) were put to Alex on 18 October, 1 November and 7 December
-      (Sessions 34 to 36's closing messages), each with its recommendation. Record his answers in research 03
-      §Decisions for Alex as (g) was recorded (`b816d37`): settled text in italics, the old text struck, dated. No
-      code before phase 0 is done; phase 1a (Chrome, two PRs) is the first code.
+    - **The decisions:** Alex took the recommendations on 7 December (Session 36), recorded in research 03
+      §Decisions for Alex. Still his: (d)'s add-on ID string (permanent; needed before the first AMO upload),
+      (e)'s Safari channel and whether iOS is in scope, and a look at (k), whose recommendation he accepted before
+      it was written. (j)'s Safari half waits for the S rows. No code before phase 0 is done; phase 1a (Chrome,
+      two PRs) is the first code.
     - **Firefox, if a row needs re-reading:** launch with the Bash tool's `dangerouslyDisableSandbox: true`
       (`ff-harness/README.md`), from a copy of `ff-harness/` in the scratchpad; `node server.mjs &` first, and send
       each run's output to a file. Never ask Alex to launch it.

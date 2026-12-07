@@ -321,45 +321,19 @@ Chrome release.
 
 ### Decisions for Alex (lettered; each with the recommendation)
 
-- **(a) Injection model.** Shape 3, ping-then-inject, with Chrome's manifest script kept and dropped from the
-  other two manifests (recommended: one service-worker path, Chrome and the e2e harness unchanged wherever the
-  script is resident, the stale-tab failure fixed); shape 1, on-click injection everywhere (a Chrome behaviour
-  change and a rewritten harness); or shape 2, two flows. The recommendation changed from shape 1 at `be835b7` on
-  the `spec-grill` R1's B1 and B2. Alex's, because it adds a permission and changes Chrome.
-- **(b) Firefox `strict_min_version`.** `140.0`. `128.0` would admit only browsers Mozilla stopped updating on
-  16 September 2025 (§Minimum versions), so this is evidence rather than a choice unless Alex wants the older
-  floor anyway.
-- **(c) Manifests.** Per-browser manifests written by a script, whatever F3 says (recommended): one shared
-  manifest would drop `use_dynamic_url` from Chrome, which is what stops a web page probing
-  `chrome-extension://<static-id>/index.html` for the extension's presence and what the clipboard reasoning in
-  `docs/ARCHITECTURE.md` §Deliberately not changed rests on, as well as moving Chrome's floor to 121. F3 decides
-  only whether the Firefox patch must delete the key. Safari's background stays the service worker, as Chrome's
-  and as Apple advises ("Use a service worker for better compatibility", `safari.md` row 25); a page with
-  `preferred_environment` is the fallback if the S experiments show the worker misbehaving.
-- **(d) The Firefox add-on ID.** Email-shaped, 80 characters or fewer, e.g. `cc-checker@alexclapperton.co.uk`;
-  Alex's string, since it is permanent.
-- **(e) Safari channel and scope.** Mac App Store, Developer ID, or both; whether iOS is in scope at all; and
-  when the 99 USD is spent (recommended: after S1 to S9 pass, not before).
-- **(f) Same repo.** `safari/` in this repo, the Xcode project committed, derived data ignored (recommended), with
-  `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` passed to `xcodebuild` from `package.json` by the package step
-  rather than kept in `project.pbxproj`, and a one-line check that every version copy agrees, so the pair that
-  drifted once (`AGENTS.md` §Non-obvious constraints) does not become an unwatched quartet.
+- **(a) Injection model.** _Settled, 7 December 2026 (Alex, taking the recommendation): shape 3, ping-then-inject, with Chrome's manifest script kept and dropped from the other two manifests._ ~~Shape 3, ping-then-inject, with Chrome's manifest script kept and dropped from the other two manifests (recommended: one service-worker path, Chrome and the e2e harness unchanged wherever the script is resident, the stale-tab failure fixed); shape 1, on-click injection everywhere (a Chrome behaviour change and a rewritten harness); or shape 2, two flows. The recommendation changed from shape 1 at `be835b7` on the `spec-grill` R1's B1 and B2. Alex's, because it adds a permission and changes Chrome.~~
+- **(b) Firefox `strict_min_version`.** _Settled, 7 December 2026 (Alex): `140.0`._ ~~`140.0`. `128.0` would admit only browsers Mozilla stopped updating on 16 September 2025 (§Minimum versions), so this is evidence rather than a choice unless Alex wants the older floor anyway.~~
+- **(c) Manifests.** _Settled, 7 December 2026 (Alex, taking the recommendation): per-browser manifests written by a script; Safari's background stays the service worker._ ~~Per-browser manifests written by a script, whatever F3 says (recommended): one shared manifest would drop `use_dynamic_url` from Chrome, which is what stops a web page probing `chrome-extension://<static-id>/index.html` for the extension's presence and what the clipboard reasoning in `docs/ARCHITECTURE.md` §Deliberately not changed rests on, as well as moving Chrome's floor to 121. F3 decides only whether the Firefox patch must delete the key. Safari's background stays the service worker, as Chrome's and as Apple advises ("Use a service worker for better compatibility", `safari.md` row 25); a page with `preferred_environment` is the fallback if the S experiments show the worker misbehaving.~~
+- **(d) The Firefox add-on ID.** _Settled in form, 7 December 2026 (Alex, taking the recommendation): an email-shaped ID of 80 characters or fewer. The string itself is still Alex's to name before the first AMO upload, since it is permanent; the one below is only the example._ Email-shaped, 80 characters or fewer, e.g. `cc-checker@alexclapperton.co.uk`; Alex's string, since it is permanent.
+- **(e) Safari channel and scope.** _Part settled, 7 December 2026 (Alex, taking the recommendation): the 99 USD is spent after S1 to S9 pass, not before. The channel and whether iOS is in scope carried no recommendation and stay open._ Mac App Store, Developer ID, or both; whether iOS is in scope at all; and when the 99 USD is spent (recommended: after S1 to S9 pass, not before).
+- **(f) Same repo.** _Settled, 7 December 2026 (Alex, taking the recommendation): `safari/` in this repo, the Xcode project committed, derived data ignored, the two Xcode versions passed from `package.json` by the package step, and a one-line check that every version copy agrees._ ~~`safari/` in this repo, the Xcode project committed, derived data ignored (recommended), with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` passed to `xcodebuild` from `package.json` by the package step rather than kept in `project.pbxproj`, and a one-line check that every version copy agrees, so the pair that drifted once (`AGENTS.md` §Non-obvious constraints) does not become an unwatched quartet.~~
 - **(g) Ticket key(s).** _Settled, 18 October 2026 (Alex): `CC-007`, one key for both ports; this file stays in
   `docs/research/` and its changes go under `CC-007` from Session 34 on._ ~~One for both ports, or one each; also
   whether this research file moves under it.~~
-- **(h) Order.** Firefox first (recommended, with phase 1a's Chrome release named), or Safari first because it was
-  the stated goal.
-- **(i) Doc corrections now or with phase 1.** Now (recommended, and done for the three `docs/ARCHITECTURE.md`
-  sentences in this PR; §Corrections). The `package.json` and `README.md` wording waits for phase 1b, when it
-  stops being true.
-- **(j) Whether the shim reopens the shared `messages.ts`** (new, from the `spec-grill` R1's M1). Decided at the
-  end of phase 0: no shim and no handshake, no question; either, and the copies are weighed against a build.
-- **(k) The error popup's fallback** (new, from L1). If F6 or S5 fails: badge text on the toolbar icon, or accept
-  "nothing visible" and say so in the README. Per-browser `error.html` wording either way, since it names the
-  Chrome Web Store. _7 December 2026: F6 failed under the gesture rule, so (k) is live for Firefox below 149. The
-  re-run opened a third option for the restricted-URL case: `openPopup` called before the first `await` was
-  allowed, with `setPopup` un-awaited ahead of it. It does not cover an error shown after an awaited
-  `tabs.sendMessage`._
+- **(h) Order.** _Settled, 7 December 2026 (Alex, taking the recommendation): Firefox first, with phase 1a's Chrome release named._ ~~Firefox first (recommended, with phase 1a's Chrome release named), or Safari first because it was the stated goal.~~
+- **(i) Doc corrections now or with phase 1.** _Settled, 7 December 2026 (Alex, taking the recommendation): now, as already done for the three `docs/ARCHITECTURE.md` sentences; the `package.json` and `README.md` wording waits for phase 1b._ ~~Now (recommended, and done for the three `docs/ARCHITECTURE.md` sentences in this PR; §Corrections). The `package.json` and `README.md` wording waits for phase 1b, when it stops being true.~~
+- **(j) Whether the shim reopens the shared `messages.ts`** _Settled for Firefox, 7 December 2026 (Alex, taking the rule as written): F1 and F2 found no shim and no handshake needed, so the question does not arise there. Safari's half waits for its rows._ (new, from the `spec-grill` R1's M1). Decided at the end of phase 0: no shim and no handshake, no question; either, and the copies are weighed against a build.
+- **(k) The error popup's fallback** _Settled, 7 December 2026 (Alex, taking the coordinator's recommendation, which was first written down here, after his answer): on a restricted URL, call `openPopup` before the first `await`, with `setPopup` un-awaited ahead of it, and check it on Firefox with the gesture rule on before it ships (one of six such clicks showed no panel, F6's anomaly); where a click still shows nothing, accept it and say so in the README; no badge text; per-browser `error.html` wording._ (new, from L1). If F6 or S5 fails: badge text on the toolbar icon, or accept "nothing visible" and say so in the README. Per-browser `error.html` wording either way, since it names the Chrome Web Store. _7 December 2026: F6 failed under the gesture rule, so (k) is live for Firefox below 149. The re-run opened a third option for the restricted-URL case: `openPopup` called before the first `await` was allowed, with `setPopup` un-awaited ahead of it. It does not cover an error shown after an awaited `tabs.sendMessage`._
 
 ## Corrections to existing docs found on the way
 
