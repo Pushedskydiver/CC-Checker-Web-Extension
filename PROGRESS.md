@@ -618,7 +618,7 @@ self` was not called, so the effort is the handoff's `high` by assumption.
   (Safari's no-listener `sendMessage` is unverified, so S1 and F8 record the ping's outcome; the wrap's real case
   is a click during load on Chrome, so F8 and the Chrome test inject twice explicitly), 5 nits. Surrogate: ~165
   claims, 5 falsified, 0 BLOCKING or MATERIAL, 5 LOW (nine rows, not eight; a stale "says it is not available";
-  `surrogate-r1.md`'s preamble, and Session 32's entry restating it, say 10 LOW and 2 nits where the sixteen
+  `surrogate-r1.md`'s preamble, and Session 32's entry restating it (in `git show a421a33:PROGRESS.md`), say 10 LOW and 2 nits where the sixteen
   findings grade 9 and 3; `use_dynamic_url` is Chromium-only, Edge mirrors Chrome, so the original word was
   right; four of seven, not all, repeated in Open points), 5 nits. All folded with the coordinator's manual pass:
   round two is the cap (`docs/DEVELOPMENT.md` §Verification rounds). Nit-floor reached by that rule, not by a
@@ -659,85 +659,6 @@ self` was not called, so the effort is the handoff's `high` by assumption.
 3. **Mozilla's support site and the MDN ESR page do not fetch; the release calendar and MDN's manifest-key pages
    do.** `support.mozilla.org` returns a JavaScript error page to `WebFetch`, the wiki calendar redirects to
    whattrainisitnow.com (which answers), and MDN's `incognito` key page carries the private-window default.
-
-## Session 32 — 17 October 2026 (CC-006: Session 27 archived; Safari and Firefox research written, reviews in flight)
-
-**Research 03 answers Alex's two questions from the engines' documentation: Safari does not need its own repo
-(Apple's packager references the extension files in place), and Firefox needs four manifest changes plus AMO
-signing with a source submission; the one design change both engines force is on-click injection under
-`activeTab` + `scripting`.** Nothing merged. Committed on `docs/CC-006-session-32`: the Session 27 archive
-(`f7f3077`) and the research (`be835b7`); the handoff follows.
-
-**Setup:** #127 had merged as `6821ca5`, a merge commit, so `main`'s loading block was current. No PRs were
-open, the tree was clean, the remote branches were the three standing ones, and the only worktree was the main
-checkout. The band was 5 entries and 25,572 bytes. The pre-push suite was green on `6821ca5` (60 Vitest,
-`22 passed (18.0s)`). `get_session self` reported Fable 5.1 at `high`, permission mode auto.
-
-**Done:**
-
-- **Archive, `f7f3077`:** Session 27 became row 27; band 4 entries and 19,939 bytes. Its one cite (Session 28
-  pattern 1) points at `git show 6821ca5:PROGRESS.md`. Pushed straight after.
-- **Research, `be835b7`:** `docs/research/03-safari-firefox-ports.md` (258 lines) plus
-  `docs/research/03-sources/{safari,firefox}.md` (the agents' claim tables, verbatim, prettier-ignored). Two
-  `general-purpose` agents on Fable at `high`, read-only in the main checkout with no worktree (as Session 27's
-  inventory agent), one per engine: Safari ~245k tokens, 91 tool uses, ~15 minutes, 143 rows (129 VERIFIED, 11
-  UNVERIFIED, 3 SOURCES DISAGREE); Firefox ~197k tokens, 95 tool uses, ~12 minutes, 168 rows (151 / 13 / 4). The
-  coordinator read both tables in full, re-fetched two MDN pages the Firefox report rests on (quotes exact) and
-  fetched the Playwright and GitHub billing facts itself. Contents: the two answers; an eight-row mechanism table
-  per engine; the injection-model change; minimum versions; why `public/app/*.js` needs no build and
-  `messages.ts` stays killed; distribution, cost and testing; twelve experiments (F1 to F6, S1 to S6) to run before
-  any code; a phased proposal with Firefox first; nine lettered decisions for Alex; corrections found in
-  `docs/ARCHITECTURE.md` (Safari has had `action.openPopup` since 16; the converter is now the packager).
-- **Reviews, dispatched at 244k and still running at the handoff:** `spec-grill` R1 and `copilot-surrogate`, both
-  Fable at `high`, each in a detached worktree in the scratchpad (`wt-grill`, `wt-surrogate`, at `be835b7`),
-  writing to `scratchpad/grill-r1.md` and `scratchpad/surrogate-r1.md` with replies capped at 1,500
-  characters. Re-runnable: their input is `be835b7`. The surrogate finished after the handoff pushed: 0 BLOCKING,
-  4 MATERIAL (the item 4 re-entry condition misquoted; `background.js` line cites wrong; "forum posts never
-  VERIFIED" false for two Safari rows; the revoked-site error-popup behaviour stated as fact while F5 is
-  UNVERIFIED), 10 LOW, 2 nits, committed unfolded as `docs/research/03-sources/surrogate-r1.md`. The grill
-  finished next: 2 BLOCKING (B1: an "idempotent `content.js`" re-run by `executeScript` re-declares its top-level
-  `const`s, a SyntaxError, and a DOM-keyed guard double-registers the listener after `closeChecker`; B2: under
-  decision (a) all 22 e2e tests lose their resident content script and the plan says nothing), 9 MATERIAL (among
-  them: `tab.url` may be absent in Safari's `onClicked` so `isRestrictedUrl` shows the error popup on every
-  first click; Safari's `chrome.*` Promise return is UNVERIFIED too; the experiments test the status quo, not the
-  recommended flow; phase 1 hides a Chrome release; a shared manifest drops `use_dynamic_url` from Chrome;
-  `localStorage` across Safari's per-launch origin untested; Xcode adds two more unlinked version copies), 11 LOW,
-  3 nits, committed unfolded as `03-sources/grill-r1.md`. Decision (a) is not safe to put to Alex as written.
-- **Merged:** nothing. **Uploaded:** no.
-
-**Handoff facts:**
-
-- **Trigger:** 3, with 1 and 2. The two research digests took the session from 97k to 211k; the research commit
-  and the review dispatch reached 244k, so the handoff was written with the reviews in flight.
-- **Readings (5-hour / weekly / Fable weekly / context):**
-
-    | Moment                                 | 5-hour | Weekly | Fable weekly | Context |
-    | -------------------------------------- | ------ | ------ | ------------ | ------- |
-    | Start (late, step 1)                   | 2%     | 5%     | 7%           | 86k     |
-    | After the loading reads                | 2%     | 5%     | 7%           | 97k     |
-    | Both research reports digested         | 24%    | 8%     | 13%          | 211k    |
-    | Research committed, reviews dispatched | 27%    | 9%     | 14%          | 244k    |
-
-- **Plan usage:** the 5-hour window resets at 00:30Z on 18 October; the weekly windows at 15:00Z on 23 October.
-- **Warning signs:** one, the same as Sessions 22 to 31: step 1's `get_usage` came after the loading block and
-  `docs/SESSION-HANDOFF.md` had been read. The two reviewers had their own worktrees outside the repo; the two
-  research agents were read-only with none, like Session 27's inventory agent.
-- **Clarifying question:** none asked; Alex was not present. The ticket key the loading block said to ask for is
-  carried as research 03's decision (g).
-
-**Major novel patterns Session 32:**
-
-1. **A full-table research digest costs about 25k tokens per 60 KB report.** Two agents' claim tables (60 and
-   68 KB) took the coordinator from 97k to 211k with the repo reads. Reading them whole was right for a file whose
-   every claim had to be checked, but it fixes the shape: dispatch, digest, write, dispatch reviews, hand off, and
-   the fold is the next session's. Capped replies alone would not have let the coordinator write the proposal.
-2. **Apple's and MDN's primary sources are not in their HTML.** Apple's developer pages are a JavaScript app:
-   `developer.apple.com/documentation/<path>.md` returns the text. MDN's compat tables come from
-   `mdn/browser-compat-data` JSON on GitHub. WebKit's source on GitHub settles what Apple's prose omits, with the
-   caveat that Safari's host layer is closed.
-3. **Reviews can outlive the session that dispatched them if their input is committed.** Both reviewers read
-   `be835b7` and write to files; handing off with them running loses only wall-clock, and the next session either
-   reads the reports or re-dispatches the same briefs.
 
 ## Next session loading instructions
 
@@ -879,5 +800,5 @@ Rewritten in Session 35: the Firefox half of phase 0 is done; two review reports
 ## Session archive
 
 Archived sessions are in `docs/history/SESSIONS.md` (Session 1, archived 13 September 2026; Session 2,
-18 September 2026; Session 3, 22 September 2026; Session 4, 27 September 2026; Session 5, 28 September 2026; Sessions 6 to 12, 29 September 2026; Session 13, 2 October 2026; Sessions 14 and 15, 6 October 2026; Session 16, 6 October 2026; Session 17, 6 October 2026; Session 18, 6 October 2026; Session 19, 6 October 2026; Session 20, 7 October 2026; Session 21, 7 October 2026; Session 22, 7 October 2026; Session 23, 7 October 2026; Session 24, 7 October 2026; Sessions 25 and 26, 16 October 2026; Session 27, 17 October 2026; Session 28, 17 October 2026; Session 29, 18 October 2026; Sessions 30 and 31, 1 November 2026). Full
+18 September 2026; Session 3, 22 September 2026; Session 4, 27 September 2026; Session 5, 28 September 2026; Sessions 6 to 12, 29 September 2026; Session 13, 2 October 2026; Sessions 14 and 15, 6 October 2026; Session 16, 6 October 2026; Session 17, 6 October 2026; Session 18, 6 October 2026; Session 19, 6 October 2026; Session 20, 7 October 2026; Session 21, 7 October 2026; Session 22, 7 October 2026; Session 23, 7 October 2026; Session 24, 7 October 2026; Sessions 25 and 26, 16 October 2026; Session 27, 17 October 2026; Session 28, 17 October 2026; Session 29, 18 October 2026; Sessions 30 and 31, 1 November 2026; Session 32, 7 December 2026). Full
 retrospective survives in `git log -p PROGRESS.md` at that session's compression commit.
