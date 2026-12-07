@@ -12,7 +12,7 @@ if (q.get('do') === 'sender') {
 } else if (q.get('do') === 'ls-get') {
 	show({ origin: location.origin, background: localStorage.getItem('background'), foreground: localStorage.getItem('foreground'), colors: localStorage.getItem('colors') });
 } else if (q.get('do') === 'msg') { // generic: ?do=msg&type=probe-xxx[&tabId=n] -> the background's reply
-	const msg = { type: q.get('type') }; if (q.has('tabId')) msg.tabId = Number(q.get('tabId'));
+	const msg = { type: q.get('type') }; if (q.has('tabId')) msg.tabId = Number(q.get('tabId')); if (q.has('mode')) msg.mode = q.get('mode');
 	chrome.runtime.sendMessage(msg).then(show, (e) => show({ error: String(e) }));
 } else if (q.get('do') === 'decode') {
 	chrome.runtime.sendMessage({ type: 'probe-results' }).then((r) => {

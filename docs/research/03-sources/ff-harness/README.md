@@ -27,6 +27,8 @@ first run in Session 35 (1 November 2026, Firefox 159.0) — results in `../expe
   grants `activeTab` as a real click does), `newTab`/`switchTo`.
 - `smoke.mjs`, `f1.mjs`, `run.mjs`, `f9.mjs` — the plumbing check; F1 and the manifest warnings; F2 to F8 plus F9's write, ending in `Marionette:Quit`;
   F9's read-back after a relaunch, plus the F4, F6 and F8 retests. `node server.mjs &` first.
+- `s36.mjs`, `s36b.mjs`, `s36c.mjs` — Session 36's re-runs (7 December 2026) of F5 and F6 and the attribution of the
+  error-popup path's console error; each leaves Firefox running, so quit it afterwards.
 
 Run from a copy outside the repo (the scratchpad or `$TMPDIR`): `node make-builds.mjs <repo>/build .`,
 `node server.mjs &`, `./launch-ff.sh`, then a runner that uses `marionette.mjs`.

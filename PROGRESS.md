@@ -8,8 +8,8 @@ Living state document — current state, what's next. Session-by-session detail 
 Updated 1 November 2026, end of Session 35: **phase 0's Firefox half is done: F1 to F9 ran on Firefox 159.0 once
 the launch turned out to need only the session shell's sandbox off (`experiments.md` §Harness status), and the
 results hold research 03's recommendation: no promise shim, the relay unchanged, `use_dynamic_url` a warning,
-shape 3 working, the loupe maths holding, `localStorage` surviving a relaunch; a site without the host grant gets
-no manifest content script while `activeTab` still works.** Alex merged Dependabot #134 and #135 himself
+shape 3 working, the loupe maths holding, `localStorage` surviving a relaunch; ~~a site without the host grant gets
+no manifest content script while `activeTab` still works~~ (re-read in Session 36: the first click there shows the error popup and the second opens the checker).** Alex merged Dependabot #134 and #135 himself
 (`6c42f70`, `a8463b8`). Sessions 30 and 31 archived as `66f2fa9`; the Session 34 confirm round committed as
 `4e70daa`. This session's PR is [#136](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/136). Next: fold its two review reports, run S6's local half, give Alex the
 Safari steps, record his answers to (a) to (f) and (h) to (k).
@@ -440,9 +440,9 @@ Firefox on this Mac is 159.0, not the 152.0.3 the handoff recorded.
   after a relaunch, plus retests of F4, F6 and F8). The rows, in short: F1 every callback-less call a `Promise`, the
   background a document; F2 `sender.tab` set from the iframe; F3 `use_dynamic_url` a warning; F4 `execCommand` and
   `writeText` both work on the top-level page, the iframe half not established (a Marionette click inside the
-  embedded `moz-extension://` frame fired nothing); F5 a temporary install grants `<all_urls>`, and after revoking it
+  embedded `moz-extension://` frame fired nothing); ~~F5 a temporary install grants `<all_urls>`, and after revoking it
   a fresh document gets no content script while the click's `captureVisibleTab` still resolves; F6 the error popup
-  opens after the awaited `setPopup`; F7 the capture is `innerWidth × devicePixelRatio` wide and the colours sample
+  opens after the awaited `setPopup`;~~ (F5 and F6 re-run in Session 36, 7 December 2026: after a revoke the first click shows the error popup, a listener arrives after it and the second click opens the checker; under the gesture rule `openPopup` after the `await` is refused; F8's reading of the wrap is reworded too); F7 the capture is `innerWidth × devicePixelRatio` wide and the colours sample
   exactly; F8 shape 3 works (ping rejects in 1 ms, inject 9 ms, second ping 6 ms) and a second `executeScript` on
   the same document throws "redeclaration of let scrollStopDelay"; F9 the three keys read back after quit,
   relaunch and reinstall, the UUID kept by `extensions.webextensions.uuids`, while an uninstall-then-reinstall in
@@ -461,7 +461,7 @@ Firefox on this Mac is 159.0, not the 152.0.3 the handoff recorded.
   skipped the archive commit) fixed; LOW 1, 2, 3, 5, 6, 7, 8 and 9 folded (entry count, the diff figure, the
   README's flag, the fifth launch route, "Alex updated it", 27.0.1, the UUID sentence, the suite's printed lines);
   LOW 4 (research 03's open rows still read as open, not rewritten in place) left to Session 36, step 5. A fresh
-  `copilot-surrogate` confirm round on the fold was dispatched to `surrogate-s35-confirm.md`; the `da-review` report arrived last (0 BLOCKING, 4 MATERIAL, 4 LOW, 5 nits, not nit-floor: F5, F6 and F8 read more than their evidence holds, each with a cheap re-run) and is committed verbatim, unfolded, at 225k; it and the confirm round are Session 36's (loading step 1). Until the re-runs, F5, F6 and F8 above are contested readings.
+  `copilot-surrogate` confirm round on the fold was dispatched to `surrogate-s35-confirm.md`; the `da-review` report arrived last (0 BLOCKING, 4 MATERIAL, 4 LOW, 5 nits, not nit-floor: F5, F6 and F8 read more than their evidence holds, each with a cheap re-run) and is committed verbatim, unfolded, at 225k; it and the confirm round are Session 36's (loading step 1). Until the re-runs, F5, F6 and F8 above are contested readings. _Re-run in Session 36; its entry has the results._
 - **Merged:** none by Claude; #134 and #135 by Alex. **Uploaded:** no.
 
 **Handoff facts:**

@@ -1,0 +1,25 @@
+// Session 36, third pass: is the console's "uncaught exception" the harness's own rejected ping?
+import { open, install, newTab, switchTo, probe, results, reset, clickToolbar, log, sleep } from './lib.mjs';
+const m = await open();
+await m.navigate('about:blank');
+const A = (await m.cmd('WebDriver:GetWindowHandle')).value;
+const B = await newTab(m);
+const inB = async (fn) => { await switchTo(m, B); const r = await fn(); await switchTo(m, A); return r; };
+const closePanels = () => m.chrome(`for (const p of document.querySelectorAll('panel')) if (p.state === 'open' || p.state === 'showing') p.hidePopup(); return 'closed';`);
+const uncaught = (since) => m.chrome(`return Services.console.getMessageArray().filter((x) => x.timeStamp >= arguments[0] && /uncaught exception/.test(x.message || '')).length;`, [since]);
+await inB(() => install(m, 'ext-manifest')); await inB(() => reset(m));
+await m.navigate('about:blank'); await sleep(300);
+await clickToolbar(m); await sleep(1200); await closePanels();
+const tabId = (await inB(() => results(m))).results.clicks.at(-1).tabId;
+await sleep(1500);
+let t0 = Date.now(); const ctl = await inB(() => probe(m, 'do=msg&type=probe-reject')); await sleep(500);
+log('control: an unhandled rejection in the background', { ctl, consoleUncaught: await uncaught(t0), recorded: (await inB(() => results(m))).results.unhandled });
+await sleep(1500);
+t0 = Date.now(); const ping = await inB(() => probe(m, `do=msg&type=probe-ping-tab&tabId=${tabId}`)); await sleep(500);
+log('a caught, rejected tabs.sendMessage alone (about:blank, no click)', { ping, consoleUncaught: await uncaught(t0) });
+await sleep(1500);
+await inB(() => probe(m, 'do=msg&type=probe-mode&mode=quiet'));
+t0 = Date.now(); await clickToolbar(m); await sleep(1500);
+const panels = await m.chrome(`return [...document.querySelectorAll('panel')].filter((p) => p.state === 'open').length`); await closePanels();
+log('about:blank click, probe quiet (product listener alone)', { panels, consoleUncaught: await uncaught(t0), lastClick: (await inB(() => results(m))).results.clicks.at(-1).mode });
+process.exit(0);
