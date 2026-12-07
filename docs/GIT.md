@@ -319,6 +319,13 @@ security bump that would need the major. Re-entry: when both
 `npm view eslint-plugin-jsx-a11y peerDependencies.eslint` and `npm view eslint-plugin-react peerDependencies.eslint` print a range
 with `^10`, drop the ignore and take the bump.
 
+**Major stylelint bumps are ignored too, since 7 December 2026** (Alex): no `stylelint-use-logical` release
+accepts stylelint 18. Its 2.1.3 declares `>= 11 < 18` and its 3.0.0 (29 November 2026) declares `> 18`, which
+semver reads as `>=19.0.0`, while stylelint's latest was 18.2.0 that day. The grouped bump to stylelint 18.1.0
+failed `npm ci` with `ERESOLVE` (#141, 28 November 2026), and the plugin's own major is ignored with it because it
+would fail the same way against stylelint 17. Re-entry: when `npm view stylelint-use-logical peerDependencies.stylelint`
+prints a range that admits what `npm view stylelint version` prints, drop both ignores and take the bumps together.
+
 **`copy-to-clipboard` is no longer a dependency** (13 September 2026). It became a direct
 production dependency on 12 September 2026, in the weekly `production-dependencies` group, and its
 result in `copy-cta.tsx` was annotated `boolean` so that 4.x — whose `copy()` returns

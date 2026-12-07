@@ -21,6 +21,17 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@eslint/js'
         update-types: ['version-update:semver-major']
+      # No stylelint-use-logical release accepts stylelint 18: 2.1.3's peer range is `>= 11 < 18` and
+      # 3.0.0's is `> 18`, which semver reads as >=19.0.0, and stylelint's latest is 18.2.0. A grouped
+      # bump to stylelint 18 fails `npm ci` (PR #141, 28 November 2026), and the plugin's own major
+      # would fail the same way against stylelint 17. Drop both once the first line prints a range
+      # that admits the version the second prints:
+      #   npm view stylelint-use-logical peerDependencies.stylelint
+      #   npm view stylelint version
+      - dependency-name: 'stylelint'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'stylelint-use-logical'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
