@@ -10,7 +10,7 @@ and two of them change what the port has to do: on Firefox a site with the host 
 popup on the first click and the checker on the second (F5), and `openPopup` after an `await` is refused wherever
 the gesture rule applies, Firefox 140 to 148 (F6), so decision (k) is live.** The stray console error was the
 harness's own ping, not the product. Dependabot #138 and #142 merged under the delegation (`95941a0`, `a421a33`);
-#141 is red on a peer-range conflict; Alex asked for the ignore, which is [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144), open. Session 32 archived as `a57b8a9`. This session's PR is
+#141 is red on a peer-range conflict; Alex asked for the ignore, which is [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144), merged by Alex as `604c4cd`. Session 32 archived as `a57b8a9`. This session's PR is
 [#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143). Next: fold its two review reports,
 rewrite research 03's still-open rows, run S6's local half, give Alex the Safari steps. Alex took the recommendations on (a) to (f) and (h) to (k) on 7 December (recorded in
 research 03 §Decisions for Alex); (d)'s string and (e)'s channel and iOS scope stay open.
@@ -422,9 +422,9 @@ inside the cross-origin panel, and Chrome does not block it — observed live 12
 it: after a host-permission revoke the first click shows the error popup and the second opens the checker (F5), and
 under the gesture rule `openPopup` after the awaited `setPopup` is refused (F6).** Merged by Claude: Dependabot #138
 and #142, under the delegation. This session's PR is
-[#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143), not merged; [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore) is open too.
+[#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143), not merged; [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore) merged (Alex, `604c4cd`).
 
-**Setup:** #136 had merged (`522ccb7`, rebased, with the DA report and the surrogate confirm round's fold already
+**Setup:** #136 had merged (`522ccb7`, a merge commit, with the DA report and the surrogate confirm round's fold already
 in it), so the loading block's "one more report may be waiting, untracked" was overtaken: the tree was clean and
 `surrogate-s35-confirm.md` was committed and folded (`e8b8b2f`). `gh pr list` showed three Dependabot PRs: #138
 (chroma-js 3.3.0) and #142 (cross-spawn 7.1.2) green, #141 (the dev-dependencies group, 13 updates) red at
@@ -484,7 +484,7 @@ permission mode auto; `get_usage` reports a 400k window.
   detached worktree outside the repo (`../cc-da`, `../cc-surrogate`), were dispatched at the handoff with reports
   going to `docs/research/03-sources/da-review-s36.md` and `docs/research/03-sources/surrogate-s36.md` in the main
   checkout. Their state at the end of the session is in loading step 1.
-- **Merged:** #138 (`95941a0`) and #142 (`a421a33`), delegated. **Uploaded:** no.
+- **Merged:** #138 (`95941a0`) and #142 (`a421a33`), delegated; #144 (`604c4cd`), Alex, after which `@dependabot recreate` was posted on #141. **Uploaded:** no.
 
 **Handoff facts:**
 
@@ -786,7 +786,7 @@ Safari half are the work.
    and the first "Updated" paragraph. Take a second `get_usage` after the reads, and one every ten tool calls on a
    topic after that (Session 34 pattern 2). **Two review reports on `a421a33..` the branch head were dispatched at
    the handoff: `docs/research/03-sources/da-review-s36.md` (the confirm round on the Session 35 DA review's four
-   MATERIAL folds) and `docs/research/03-sources/surrogate-s36.md`. Neither had reported when this block was committed; a later commit on the branch says so if one did.** Commit each verbatim, on #143's
+   MATERIAL folds) and `docs/research/03-sources/surrogate-s36.md`. `surrogate-s36.md` arrived and is committed verbatim (about 200 claims, 6 falsified; 0 BLOCKING, 0 MATERIAL, 10 LOW, 9 nits). Two LOWs are folded (its 1, #136 was a merge commit, and its 2, the anomaly's count); LOW 3 to 10 and the nits are not, and its LOW 4 and 5 touch decision (k) and the "140 to 148" wording, so fold those before anything is put to Alex. `da-review-s36.md` had not arrived. The last branch commits (`5d5eb22` and after) were not seen by either reviewer.** Commit each verbatim, on #143's
    branch if still open, and fold what they disprove or add (`docs/DEVELOPMENT.md` §Verification rounds); a
    BLOCKING or MATERIAL fold gets one confirm round from a fresh verifier. A report still missing is a reviewer
    that died with the session: re-dispatch it against the same commits, not from memory.
@@ -808,10 +808,9 @@ Safari half are the work.
    `npm run lint && npm run test:unit && npm run build && npm run test:e2e`. Expect 60 Vitest cases and 22
    Playwright tests.
 5. **Primary work: the review folds, research 03's open rows, then phase 0's Safari half and Alex's answers.**
-    - **[#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore, Alex's ask) is unreviewed:** if still open, dispatch `copilot-surrogate`
-      on it (`main..ci/CC-004-dependabot-stylelint-ignore`) and report in chat; if merged, no review (the
-      no-post-merge rule). Once it is on `main`, comment `@dependabot recreate` on #141 (delegated) and merge the
-      rebuilt PR if its run is green.
+    - **[#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore) merged unreviewed** (Alex, `604c4cd`) and stays so: no post-merge review.
+      `@dependabot recreate` was posted on #141 on 7 December. Merge the rebuilt PR if its run is green
+      (delegated); if it is red again, read the `npm ci` error before anything else.
     - **Research 03's open rows** (the Session 35 surrogate's LOW 4 and the DA review's LOW 4): §What does
       Firefox need, §The mechanisms table, §The one design change, §Does `public/app/*.js` need a build, §What must
       be run and §Decisions for Alex still read F1, F2 and F9 as open, and say "152.0.3 … update Firefox first" and
