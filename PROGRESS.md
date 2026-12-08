@@ -8,7 +8,7 @@ Living state document — current state, what's next. Session-by-session detail 
 Updated 7 December 2026, end of Session 36: **the Session 35 DA review's four MATERIAL findings are re-run and folded,
 and two of them change what the port has to do: on Firefox a site with the host permission revoked gets the error
 popup on the first click and the checker on the second (F5), and `openPopup` after an `await` is refused wherever
-the gesture rule applies, Firefox 140 to 148 (F6), so decision (k) is live.** The stray console error was the
+the gesture rule applies (F6; read on 159 with the pref off, and that Firefox 140 to 148 behave so is inferred, no such binary ran: Session 36's surrogate, LOW 5), so decision (k) is live.** The stray console error was the
 harness's own ping, not the product. Dependabot #138 and #142 merged under the delegation (`95941a0`, `a421a33`);
 #141 is red on a peer-range conflict; Alex asked for the ignore, which is [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144), merged by Alex as `604c4cd`. Session 32 archived as `a57b8a9`. This session's PR is
 [#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143). Next: fold its two review reports,
@@ -263,7 +263,7 @@ dependency was gone. **2.1.0 is published**: the public listing read `Version 2.
    documentation sweep with it.
 4. **Safari, and now Firefox: the next session's primary work** (Alex, Session 31: "Let's look at safari and
    Firefox too"; he thinks Safari "may need its own repo" and wants that researched). Research first, nothing
-   built. Stated goal, nothing started. Start from `docs/ARCHITECTURE.md` §Safari and other browsers. It is now also the
+   built. ~~Stated goal, nothing started. Start from `docs/ARCHITECTURE.md` §Safari and other browsers.~~ Started in Session 32: `docs/research/03-safari-firefox-ports.md`, the harness (Session 34) and F1 to F9 (Sessions 35 and 36); state in the "Updated" paragraphs above (struck 8 December 2026, Session 36's surrogate, LOW 10). It is now also the
    re-entry condition for giving `public/app/*.js` a build and a shared `messages.ts`.
 5. **Wake the sibling web app.** Not started. Alex answered a six-question list "yes to all six" on
    12 September 2026, which accepts the premise that the sibling's missing fixes are worth making; **that it
@@ -430,7 +430,7 @@ in it), so the loading block's "one more report may be waiting, untracked" was o
 (chroma-js 3.3.0) and #142 (cross-spawn 7.1.2) green, #141 (the dev-dependencies group, 13 updates) red at
 `npm ci` with `ERESOLVE` (stylelint 18.1.0 against `stylelint-use-logical` 2.1.3's peer range `>= 11 < 18`).
 `gh pr merge <n> --merge --admin --delete-branch` merged #138 as `95941a0` and #142 as `a421a33`, each first time,
-with no classifier refusal (decision (j)). Remote branches: the two standing ones plus #141's. One worktree, the
+with no classifier refusal (decision (j)). Remote branches: the two standing ones besides `main`, plus #141's. One worktree, the
 main checkout. Firefox 159.0. The band was 4 entries and 29,042 bytes. After `npm install` the pre-push suite was
 green on `a421a33` (`Tests  60 passed (60)`, `22 passed (10.9s)`). `get_session self`: Fable 5.2 at `high`,
 permission mode auto; `get_usage` reports a 400k window.
@@ -512,7 +512,7 @@ permission mode auto; `get_usage` reports a 400k window.
 1. **A negative read at one instant is not a negative.** F5's "no content script" was true when the click sent
    its message and false a second later; F6's "the gesture survived" was read on a browser with no gesture rule.
    Each needed one more look (a later ping) or one control (the rule switched on, and a call that must fail).
-   The review named both falsifiers; running them cost one script and about 6k of context.
+   The review named both falsifiers; running them cost ~~one script and about 6k of context~~ three scripts, each run twice, inside the readings table's 134k to 183k (corrected 8 December 2026: Session 36's surrogate, nit 9).
 2. **On Firefox, the console's `uncaught exception: Object { message }` can be a rejection the extension caught.**
    A rejected `tabs.sendMessage` logs it with no source, line or stack. Attribute by elimination (silence one
    caller at a time, with a control that proves the detector works), not from the console's fields.

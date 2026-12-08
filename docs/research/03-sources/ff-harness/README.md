@@ -14,8 +14,10 @@ first run in Session 35 (1 November 2026, Firefox 159.0) — results in `../expe
   `probe.html` page (`probe-page.js`) listed in `web_accessible_resources`.
 - `probe-bg.js` — records F1's promise checks at load, every toolbar click (`tab.url`, a ping's settle state
   and latency, `captureVisibleTab` under the grant) and `probe-*` messages (sender shape for F2, revoke for
-  F5, explicit injections for F8), all into `storage.local`.
-- `probe-page.js` — `probe.html?do=sender|results|ls-set|ls-get|decode` (F2, readback, F9, F7's pixel check)
+  F5, explicit injections for F8), all into `storage.local`. Session 36 added `probe-ping-tab`, `probe-mode` (held
+  in memory, not `storage.local`), `probe-openpopup`, `probe-reject`, and `unhandledrejection` and `error` listeners.
+- `probe-page.js` — `probe.html?do=sender|results|ls-set|ls-get|decode` (F2, readback, F9, F7's pixel check),
+  `?do=msg&type=probe-…[&tabId=n]` (any `probe-*` message, the background's reply shown)
   and a Copy button for F4 (`execCommand('copy')` and `navigator.clipboard.writeText`).
 - `server.mjs` — serves the probe web page (a red 200px block on blue) at `http://127.0.0.1:8765/`.
 - `launch-ff.sh`, `profile/user.js` — the Firefox launch and the scratch profile's prefs. Run it with the
