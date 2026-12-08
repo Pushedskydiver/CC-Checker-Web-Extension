@@ -3,7 +3,16 @@
 Living state document — current state, what's next. Session-by-session detail archives out to
 `docs/history/SESSIONS.md` (mechanics: `docs/SESSION-HANDOFF.md`).
 
-## Next workstreams (after Session 36)
+## Next workstreams (after Session 37)
+
+Updated 8 December 2026, end of Session 37: **research 03 no longer reads any run Firefox experiment as open, and the
+Session 36 surrogate's findings are all folded; no experiment ran and no design changed.** One correction matters to the port: no message has yet crossed
+`background.js`'s relay on Firefox (F2 read the iframe-to-background leg only; #146's DA review, MATERIAL 1), and
+running that is the next session's first step. What is left of phase 0 is
+unchanged: the Session 35 DA review's LOW 1 and LOW 2, §Proposal's rewrite for F5, F6 and (k) with its `spec-grill`,
+S6's local half, and the Safari rows that need Alex's hands. This session's PR is
+[#146](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/146); #143 and #145 merged (Alex). Sessions 33
+and 34 archived.
 
 Updated 7 December 2026, end of Session 36: **the Session 35 DA review's four MATERIAL findings are re-run and folded,
 and two of them change what the port has to do: on Firefox a site with the host permission revoked gets the error
@@ -416,6 +425,98 @@ and `docs/**` each fire both).
 **Recorded as known behaviour, not fixed:** `copy-to-clipboard`'s last-resort path calls `window.prompt` from
 inside the cross-origin panel, and Chrome does not block it — observed live 12 September 2026. ~~Unavoidable while the library is used~~ — the library went in #54 (17 September 2026) and `copyText` keeps the prompt deliberately; Playwright auto-dismisses dialogs, which is why no test has ever seen it.
 
+## Session 37 — 8 December 2026 (CC-007: research 03's open Firefox rows rewritten; Sessions 33 and 34 archived)
+
+**Research 03 read six Firefox experiments as open in six sections after they had run; each passage is rewritten in
+place, and the Session 36 surrogate's LOW 3 to 10 and nits are folded with it.** Nothing merged by Claude. This
+session's PR is [#146](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/146), not merged.
+
+**Setup:** Alex had merged #143 (`d367866`, 18:32Z on 7 December) and Dependabot's rebuilt group, #145 (`6eb0e83`,
+green), so the loading block's hedges were overtaken: no PR open, the tree clean, the remote branches `main` and the two
+standing ones, one worktree. `da-review-s36.md` never arrived; `../cc-da` and `../cc-surrogate` were already gone.
+Firefox 159.0. The band was 4 entries and 32,300 bytes. After `npm install`, lint, 60 Vitest cases and the build
+passed and all 22 Playwright tests failed: #145 took `@playwright/test` to 1.65.2 and its Chromium (build 1255) was
+not on this Mac. `npx playwright install chromium` (`AGENTS.md` §Commands), then `22 passed (11.1s)`.
+`get_session self`: Fable 5.2 at `high`, permission mode auto; a 400k window.
+
+**Done:**
+
+- **Sessions 33 and 34 archived** as `600bb46`, the branch's first commit, pushed after the suite: rows 33 and 34 in
+  `docs/history/SESSIONS.md`, the band to 2 entries and 18,457 bytes (33 alone left 25,882). The commit message says
+  18,485, a figure written before it was measured; 18,457 is the measurement. Cites of the two entries' content point
+  at `git show 6eb0e83:PROGRESS.md`.
+- **The fold, as `5ef4eac`** (5 files; +57/−38 in the four outside `PROGRESS.md`):
+    - **Research 03's open rows.** F1, F2, F3, F4, F8 and F9 were read as open in §What does Firefox need, the
+      mechanisms table (four cells), §The one design change, §Does `public/app/*.js` need a build, §What must be run
+      and §Proposal; "152.0.3 … update Firefox first" and "from `about:debugging`" are gone. Each carries a note
+      dated 8 December 2026. The experiments table's own "what it decides" column is untouched: results live in
+      `experiments.md`.
+    - **`surrogate-s36.md`:** LOW 3 and 7 (`experiments.md` §Harness status: what a "pass" is, and "as far as it was
+      read"); LOW 4 and 5 (decision (k) and the Session 36 "Updated" paragraph carry the caveat that the refusal was
+      read on 159 with the pref off, and the option's anomaly: one no-panel click in six at the default pref, one
+      recorded click under the rule); LOW 6 (the rows above); LOW 8 (the harness README); LOW 9
+      (`docs/ARCHITECTURE.md` §Safari and other browsers: Firefox is a target since decision (h), nothing adapted
+      yet, and research 03's two quotes of the old sentence dated); LOW 10 (§Next workstreams item 4, struck). Nits 1
+      to 6, 8 and 9 folded; nit 7 was overtaken by the archive. Its closing note (research 03's `§Session 33` cite)
+      is repointed.
+- **Not run again: `da-review-s36.md`,** the confirm round on #143's four MATERIAL folds. #143 has merged, and no
+  review runs on a merged PR (`docs/SESSION-HANDOFF.md` §4), which the loading step's "re-dispatch it" predates.
+  Rows F5, F6, F8 and decision (k) are in files #146 touches, so #146's `da-review` was asked to confirm or
+  disprove them at this head (its item 2).
+- **Not done:** `da-review-s35.md`'s LOW 1, LOW 2 and five nits; §Proposal's rewrite and its grill; S6's local half;
+  the Safari steps for Alex. The soft line was crossed inside the fold.
+- **Review:** the diff is over 200 lines, so `copilot-surrogate` and `da-review`, Fable at `high`, each in its own
+  detached worktree outside the repo, on `5ef4eac`:
+  `surrogate-s37.md` (~190 claims, 7 falsified; 0 BLOCKING, 1 MATERIAL, 7 LOW, 10 nits) and `da-review-s37.md`
+  (0 BLOCKING, 1 MATERIAL, 4 LOW, 8 nits; the reviewer could not write its file, so a script extracted the report
+  from its transcript, verbatim). Folded as `825f1f4` and `88de44c`:
+    - **Surrogate MATERIAL 1:** the `docs/ARCHITECTURE.md` rewrite left `AGENTS.md`'s opening paragraph naming
+      Safari as the next goal. It now says Firefox, then Safari (decision (h)); 149 prose lines, unchanged. It is
+      the one instruction-file line this session changed.
+    - **DA MATERIAL 1:** "the relay works unchanged" rested on F2, which read only the iframe-to-background leg,
+      and this session's rewrite had repeated it twice. Five places now say the return leg and `background.js`'s
+      relay `switch` have not run on Firefox. The falsifier is loading step 5's first item.
+    - **LOWs:** Safari and macOS 27.0.1; four report preambles repointed; F8's per-pick half marked unrun; the
+      "nothing automated runs it" sentences dated; "four of five" launch attempts; `docs/GLOSSARY.md` and
+      `spec-grill.md`'s "nothing started"; decision (k) now records that the reorder ships to Chrome too and that a
+      `149.0` floor would remove its Firefox half. Left: `README.md`'s Safari paragraph (phase 1b) and the
+      surrogate's nits 3, 5 and 10.
+    - The DA review read `da-review-s35.md`'s four MATERIAL findings as resolved at this head, which is the
+      confirmation #143 never got.
+    - **Confirm round:** two MATERIAL folds, so one fresh `copilot-surrogate` on `5ef4eac..88de44c`, dispatched at
+      the handoff and writing `docs/research/03-sources/surrogate-s37-confirm.md`. Its state is in loading step 1.
+- **Merged:** nothing by Claude; #143 and #145 by Alex before the session. **Uploaded:** no.
+
+**Handoff facts:**
+
+- **Trigger:** 2, the soft line, crossed inside the unit in hand (145k before the fold, 183k after it); the two
+  review folds took it to 231k, 19k short of trigger 3.
+- **Readings (5-hour / weekly / Fable weekly / context):**
+
+    | Moment                                        | 5-hour | Weekly | Fable weekly | Context |
+    | --------------------------------------------- | ------ | ------ | ------------ | ------- |
+    | Start (after this doc's two first reads)      | 8%     | 17%    | 8%           | 110k    |
+    | Archive committed, `surrogate-s36.md` read    | 10%    | 17%    | 8%           | 145k    |
+    | Fold committed                                | 12%    | 17%    | 8%           | 183k    |
+    | Both reviews folded, confirm round dispatched | 34%    | 20%    | 13%          | 231k    |
+
+- **Plan usage:** the 5-hour window resets at 04:00Z on 8 December; the weekly windows at 15:00Z on 11 December.
+- **Warning signs:** one. A byte figure went into a commit message unmeasured (above). Step 1's `get_usage` again
+  came after `docs/SESSION-HANDOFF.md` and the loading block. Each reviewer had its own worktree outside the repo.
+- **Clarifying question:** none asked.
+- **A parked item's re-entry, again:** `docs/SESSION-HANDOFF.md`'s lines. The start was 110k, 26k of it MCP tool
+  definitions, so trigger 1's 130k and trigger 2's 150k left room for the archive and one fold. Not changed here.
+
+**Major novel patterns Session 37:**
+
+1. **After a Dependabot merge, read the lockfile diff for `@playwright/test` before trusting a red e2e run.** All 22
+   tests fail with "Executable doesn't exist" until `npx playwright install chromium` runs; CI installs its own, so
+   the PR was green.
+2. **A fold across many passages goes in one script of exact-match replacements, each asserted to occur once.** 31
+   replacements in five files applied in one call, and a stale target fails loudly instead of editing the wrong line.
+3. **Rewriting a sentence in a rule document strands every quote of it.** `docs/ARCHITECTURE.md`'s Firefox sentence
+   was quoted twice in research 03; grep for the old words after the edit, not before.
+
 ## Session 36 — 7 December 2026 (CC-007: the DA review's F5 and F6 re-runs on Firefox 159; Session 32 archived)
 
 **Two of Session 35's Firefox readings were wrong in ways that matter to the port, and one re-run script each showed
@@ -612,69 +713,65 @@ Firefox on this Mac is 159.0, not the 152.0.3 the handoff recorded.
 
 ## Next session loading instructions
 
-Rewritten in Session 36: the DA review's re-runs are folded; two review reports, research 03's open rows and the
-Safari half are the work.
+Rewritten in Session 37: research 03's Firefox rows are current; the DA review's two LOWs, §Proposal and the Safari
+half are the work.
 
 1. **Call `get_usage` before reading anything else, this block included**, and record `context.tokensUsed`. **Then
-   `git fetch` and `gh pr list`:** this session's PR, [#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143) (`docs/CC-007-session-36`, based on `main`), may still be open.
+   `git fetch` and `gh pr list`:** this session's PR, [#146](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/146) (`docs/CC-007-session-37`, based on `main`), may still be open.
    Read `PROGRESS.md` from it if so, else from `main`. Read only: this block (step 7 on demand), the newest entry
    and the first "Updated" paragraph. Take a second `get_usage` after the reads, and one every ten tool calls on a
-   topic after that (Session 34 pattern 2, in `git show 6eb0e83:PROGRESS.md`). **Two review reports on `a421a33..` the branch head were dispatched at
-   the handoff: `docs/research/03-sources/da-review-s36.md` (the confirm round on the Session 35 DA review's four
-   MATERIAL folds) and `docs/research/03-sources/surrogate-s36.md`. `surrogate-s36.md` arrived and is committed verbatim (about 200 claims, 6 falsified; 0 BLOCKING, 0 MATERIAL, 10 LOW, 9 nits). Two LOWs are folded (its 1, #136 was a merge commit, and its 2, the anomaly's count); LOW 3 to 10 and the nits are not, and its LOW 4 and 5 touch decision (k) and the "140 to 148" wording, so fold those before anything is put to Alex. `da-review-s36.md` had not arrived. The last branch commits (`5d5eb22` and after) were not seen by either reviewer.** Commit each verbatim, on #143's
-   branch if still open, and fold what they disprove or add (`docs/DEVELOPMENT.md` §Verification rounds); a
-   BLOCKING or MATERIAL fold gets one confirm round from a fresh verifier. A report still missing is a reviewer
-   that died with the session: re-dispatch it against the same commits, not from memory.
-2. **Archive Session 33** (`docs/SESSION-HANDOFF.md` §6): with Session 36's entry the band is 4 entries and 30,563 bytes, over
-   the 24,000-byte line. Re-measure; archive until it is under. The archive is the session branch's first commit,
-   pushed straight after. If this session's PR is still open, cut from its head with its branch as base (§6
-   Stacking).
+   topic after that. **The confirm round on #146's two MATERIAL folds (`5ef4eac..88de44c`) was dispatched at the
+   handoff, writing `docs/research/03-sources/surrogate-s37-confirm.md` into the main checkout. If it is there and
+   uncommitted: with #146 open, commit it verbatim on #146's branch and fold what it disproves; with #146 merged,
+   commit it in the new session's PR and fold what it disproves there. If it is missing, the verifier died with the
+   session: re-dispatch only while #146 is open (`docs/SESSION-HANDOFF.md` §4).**
+2. **Archive check** (`docs/SESSION-HANDOFF.md` §6): with Session 37's entry the band is 3 entries and 26,348 bytes, over the 24,000-byte line. Re-measure;
+   archive Session 35 if it is over 24,000 bytes. The archive is the session branch's first commit, pushed straight
+   after the suite. If this session's PR is still open, cut from its head with its branch as base (§6 Stacking).
 3. **Confirm the state, live.**
-    - `git status --short` (expect clean, or only the two reports), `git log --oneline -5 origin/main`, `gh pr list`.
-    - Expect this session's PR open unless Alex has merged it; say which in the entry and rewrite every hedge a
-      merge overtakes. #138 and #142 merged in Session 36 (delegated).
-    - Remote branches: `main`, `feat/CC-003-apca-3` and `chore/CC-004-copy-to-clipboard-4` (do not delete),
-      Dependabot's `dev-dependencies` branch (#141, or its rebuilt successor), `ci/CC-004-dependabot-stylelint-ignore`
-      (#144) until merged, plus the open PR's branch.
-      `git worktree list`: the main checkout, plus `../cc-da` and `../cc-surrogate` if the reviewers left them:
-      `git worktree remove` each once its report is committed.
-    - `/Applications/Firefox.app/Contents/MacOS/firefox --version` (159.0 at the end of Session 36).
+    - `git status --short` (expect clean), `git log --oneline -5 origin/main`, `gh pr list`.
+    - Expect #146 open unless Alex has merged it; say which in the entry and rewrite every hedge a merge overtakes.
+    - Remote branches: `main`, `feat/CC-003-apca-3` and `chore/CC-004-copy-to-clipboard-4` (do not delete), plus
+      #146's until merged and any Dependabot branch. A green Dependabot PR is merged under the delegation.
+      `git worktree list`: the main checkout only; `git worktree remove` `../cc-da` and `../cc-surrogate` if left.
+    - `/Applications/Firefox.app/Contents/MacOS/firefox --version` (159.0 at the end of Session 37).
 4. Run the pre-push suite before touching anything:
    `npm run lint && npm run test:unit && npm run build && npm run test:e2e`. Expect 60 Vitest cases and 22
-   Playwright tests.
-5. **Primary work: the review folds, research 03's open rows, then phase 0's Safari half and Alex's answers.**
-    - **[#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore) merged unreviewed** (Alex, `604c4cd`) and stays so: no post-merge review.
-      `@dependabot recreate` was posted on #141 on 7 December. Merge the rebuilt PR if its run is green
-      (delegated); if it is red again, read the `npm ci` error before anything else.
-    - **Research 03's open rows** (the Session 35 surrogate's LOW 4 and the DA review's LOW 4): §What does
-      Firefox need, §The mechanisms table, §The one design change, §Does `public/app/*.js` need a build, §What must
-      be run and §Decisions for Alex still read F1, F2 and F9 as open, and say "152.0.3 … update Firefox first" and
-      "from about:debugging". Session 36 rewrote only the F5, F6 and (k) sentences. Find the rest by F-number (the
-      line numbers in `surrogate-s35.md` have moved) and rewrite each in place with a dated note.
-    - **The DA review's other LOWs** (`da-review-s35.md`): LOW 1, a harness-layout candidate for F4's iframe half
-      (one attempt, capped at ~5k of context, with `windowUtils.sendMouseEvent` or `EventUtils` as the other
-      route; otherwise it stays "not established"); LOW 2, quote the permission and sender reads in the rows that
-      rest on them, and say no pick has crossed the relay on Firefox; its five nits.
-    - **What F5, F6 and the settled decisions ask of the plan** (research 03 §Proposal, not yet rewritten): under
-      the status quo a revoked Firefox site needs two clicks, which shape 3 removes; (k) as settled moves
-      `openPopup` ahead of the first `await` on the restricted-URL path, with a gesture-rule check on Firefox.
-      Rewrite §Proposal for both, then `spec-grill` it before phase 1a's first PR.
+   Playwright tests. If every Playwright test fails on a missing executable, `npx playwright install chromium`.
+5. **Primary work: the DA review's LOWs, §Proposal and its grill, then phase 0's Safari half.**
+    - **First Firefox run: has a message crossed the relay?** (`da-review-s37.md` MATERIAL 1, which is
+      `da-review-s35.md` LOW 2 regraded.) Add a `do=listen` mode to `probe-page.js`, have the background
+      `tabs.sendMessage` the tab a `colorPicked`, and read whether the embedded page receives it and without
+      `sender.tab`; then, with the checker open, send `getScreenshot` from the embedded page and read
+      `[data-cc-canvas-wrapper]`'s `display`. Rewrite row F2 and the five "has not run" sentences with the result.
+    - **`da-review-s35.md`'s other LOWs:** LOW 1, a harness-layout candidate for F4's iframe half (one attempt, capped at
+      ~5k of context, with `windowUtils.sendMouseEvent` or `EventUtils` as the other route; otherwise it stays "not
+      established"); LOW 2's other half, quote the permission and sender reads in the rows that rest on them; its
+      five nits.
+    - **Research 03 §Proposal, not yet rewritten for F5, F6 and (k):** under the status quo a revoked Firefox site
+      needs two clicks, which shape 3 removes; (k) as settled moves `openPopup` ahead of the first `await` on the
+      restricted-URL path, with a gesture-rule check on Firefox (the call shape showed no panel once in six clicks
+      at the default pref, and ran once under the rule). The rewrite also owes: a Chrome hand check of the reorder,
+      the product's reset order on a restricted URL, whether a `149.0` floor is put to Alex instead (decision (k)'s
+      8 December note), and whether phase 1b's definition of done uses the harness. Then `spec-grill` it before
+      phase 1a's first PR.
     - **S6's local half needs no Safari UI:** `xcrun safari-web-extension-packager --no-open --no-prompt` on
-      `build/`, then `xcodebuild` on Xcode 27.1, from a copy outside the repo. Record it in `experiments.md` with the
+      `build/`, then `xcodebuild` (Xcode 27.2 on 8 December), from a copy outside the repo. Record it in `experiments.md` with the
       Xcode and Safari versions.
     - **S1 to S5 and S7 to S9 need Alex's hands** (the Develop menu, "Add Temporary Extension…"). Write the exact
       steps and the readings to take for each, as one message, rather than drive Safari; `probe-page.js` and
-      `probe-bg.js` are reusable there if the build is patched the Safari way (research 03 §What does Firefox need
-      has the Firefox patch; Safari needs none of its keys).
-    - **The decisions:** Alex took the recommendations on 7 December (Session 36), recorded in research 03
-      §Decisions for Alex. Still his: (d)'s add-on ID string (permanent; needed before the first AMO upload),
-      (e)'s Safari channel and whether iOS is in scope, and a look at (k), whose recommendation he accepted before
-      it was written. (j)'s Safari half waits for the S rows. No code before phase 0 is done; phase 1a (Chrome,
-      two PRs) is the first code.
+      `probe-bg.js` are reusable there if the build is patched the Safari way (Safari needs none of the Firefox
+      patch's keys).
+    - **Still Alex's:** (d)'s add-on ID string (permanent; needed before the first AMO upload), (e)'s Safari channel
+      and whether iOS is in scope, and a look at (k), whose recommendation he accepted before it was written.
+      (j)'s Safari half waits for the S rows. Also his: a look at `AGENTS.md`'s opening paragraph, changed in #146 to
+      "Firefox, then Safari" on a reviewer's MATERIAL finding, and whether `149.0` replaces `140.0` as the floor. And `README.md`'s Safari paragraph, which
+      still says `openPopup` is unavailable there: now, or with phase 1b as (i) has its other wording.
+      No code before phase 0 is done; phase 1a (Chrome, two PRs) is the first code.
     - **Firefox, if a row needs re-reading:** launch with the Bash tool's `dangerouslyDisableSandbox: true`
       (`ff-harness/README.md`), from a copy of `ff-harness/` in the scratchpad; `node server.mjs &` first, and send
       each run's output to a file. Never ask Alex to launch it.
-    - **Model:** Fable at `high` (`docs/SESSION-HANDOFF.md` §7, the port's design judgement; Session 36 ran on
+    - **Model:** Fable at `high` (`docs/SESSION-HANDOFF.md` §7, the port's design judgement; Session 37 ran on
       Fable 5.2); reviewers on Fable at `high`, with reports written by Bash heredoc if the agent has no Write
       tool. Pass `model` on every dispatch.
 6. **Parked, with re-entry on pain** (Alex, Session 29). Each re-enters only when it costs a session real work,
