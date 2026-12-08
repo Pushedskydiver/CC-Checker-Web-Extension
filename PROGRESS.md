@@ -483,8 +483,9 @@ not on this Mac. `npx playwright install chromium` (`AGENTS.md` §Commands), the
       surrogate's nits 3, 5 and 10.
     - The DA review read `da-review-s35.md`'s four MATERIAL findings as resolved at this head, which is the
       confirmation #143 never got.
-    - **Confirm round:** two MATERIAL folds, so one fresh `copilot-surrogate` on `5ef4eac..88de44c`, dispatched at
-      the handoff and writing `docs/research/03-sources/surrogate-s37-confirm.md`. Its state is in loading step 1.
+    - **Confirm round:** two MATERIAL folds, so one fresh `copilot-surrogate` on `5ef4eac..88de44c`, committed
+      verbatim as `surrogate-s37-confirm.md` after the handoff commit: both hold; 4 new LOW and 6 nits, unfolded at
+      the hard line (247k), listed in loading step 1.
 - **Merged:** nothing by Claude; #143 and #145 by Alex before the session. **Uploaded:** no.
 
 **Handoff facts:**
@@ -720,11 +721,15 @@ half are the work.
    `git fetch` and `gh pr list`:** this session's PR, [#146](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/146) (`docs/CC-007-session-37`, based on `main`), may still be open.
    Read `PROGRESS.md` from it if so, else from `main`. Read only: this block (step 7 on demand), the newest entry
    and the first "Updated" paragraph. Take a second `get_usage` after the reads, and one every ten tool calls on a
-   topic after that. **The confirm round on #146's two MATERIAL folds (`5ef4eac..88de44c`) was dispatched at the
-   handoff, writing `docs/research/03-sources/surrogate-s37-confirm.md` into the main checkout. If it is there and
-   uncommitted: with #146 open, commit it verbatim on #146's branch and fold what it disproves; with #146 merged,
-   commit it in the new session's PR and fold what it disproves there. If it is missing, the verifier died with the
-   session: re-dispatch only while #146 is open (`docs/SESSION-HANDOFF.md` §4).**
+   topic after that. **The confirm round on #146's two MATERIAL folds is in
+   and committed verbatim (`docs/research/03-sources/surrogate-s37-confirm.md`): both folds hold; 10 of 13 round-one
+   findings FOLDED, 1 PARTIAL, 2 left on purpose; 0 BLOCKING, 0 MATERIAL, 4 LOW and 6 nits new, none folded, because
+   the session was at its hard line. Fold them first, on #146's branch if it is still open: LOW 1, the "Updated
+   1 November" paragraph here still says "the relay unchanged" (strike it, dated); LOW 2, research 03's "the two
+   struck readings" is now three strikes; LOW 3, `.claude/agents/spec-grill.md:99-101` still lists "Safari lacks
+   `openPopup`"; LOW 4, `docs/TESTING.md:302-303` and `docs/DA-REVIEW.md:246-247` still call Safari the next target
+   and `openPopup` Chromium-only; the PARTIAL, research 03 §Proposal's "since nothing automated runs it". A LOW-only
+   prose fold needs the coordinator's read of the diff, not another round.**
 2. **Archive check** (`docs/SESSION-HANDOFF.md` §6): with Session 37's entry the band is 3 entries and 26,348 bytes, over the 24,000-byte line. Re-measure;
    archive Session 35 if it is over 24,000 bytes. The archive is the session branch's first commit, pushed straight
    after the suite. If this session's PR is still open, cut from its head with its branch as base (§6 Stacking).
