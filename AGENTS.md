@@ -4,7 +4,7 @@ A Chrome extension (Manifest V3) that injects a 475px panel at the foot of the c
 WCAG contrast between a background and a foreground colour, with an eyedropper that samples colours
 from the page itself. It is the sibling of the Remix web app at https://colourcontrast.cc
 (`Pushedskydiver/Colour-Contrast-Checker` — shared domain logic, no shared code), and the stated next
-goal is Safari support, which nothing in this tree has been adapted for yet (`docs/ARCHITECTURE.md`
+goals are Firefox, then Safari (Alex, 7 December 2026), neither adapted for in this tree yet (`docs/ARCHITECTURE.md`
 §Safari and other browsers).
 
 ## Commands

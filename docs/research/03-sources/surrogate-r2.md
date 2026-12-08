@@ -1,4 +1,4 @@
-_Recorded verbatim from the Session 33 `copilot-surrogate` R2 (confirm round) run on `6a738ac` (Fable 5.1, 17 October 2026): 0 BLOCKING, 0 MATERIAL, 5 LOW, 5 nits. The agent had no Write tool, so the report came back as its reply. Folded in Session 33 with the coordinator's manual pass; see `PROGRESS.md` §Session 33._
+_Recorded verbatim from the Session 33 `copilot-surrogate` R2 (confirm round) run on `6a738ac` (Fable 5.1, 17 October 2026): 0 BLOCKING, 0 MATERIAL, 5 LOW, 5 nits. The agent had no Write tool, so the report came back as its reply. Folded in Session 33 with the coordinator's manual pass; see `docs/history/SESSIONS.md` row 33 (`git show 6eb0e83:PROGRESS.md` §Session 33)._
 
 SUMMARY: ~165 claims checked, 5 falsified; 0 BLOCKING, 0 MATERIAL, 5 LOW, 5 nits
 
