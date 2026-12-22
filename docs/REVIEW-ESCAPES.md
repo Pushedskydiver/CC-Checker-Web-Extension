@@ -1,7 +1,7 @@
 # Review escapes
 
-Faults that got past a review. The hub's periodic review writes the rows, and they arrive with a sync from the hub, so the
-author of a fix adds none. What each kind means, and what a second row of one class leads to, is in
+Faults that got past a review. The hub's periodic review writes the rows, and they arrive in the hub's next PR to this repo,
+so the author of a fix adds none. What each kind means, and what a second row of one class leads to, is in
 [`DA-REVIEW.md`](DA-REVIEW.md), "When a fault gets past a review".
 
 | Found      | PR and reviewed commit | The fault                                                                                                                                                                                | What found it                                                                                     | Kind    | What it became                                                                                                             |

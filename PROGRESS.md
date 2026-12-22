@@ -23,8 +23,9 @@ Written by an AIOS session, on `docs/CC-006-hub-sync`. No code changed.
 
 - Synced: SESSION-HANDOFF version 13 and DA-REVIEW version 2. `docs/REVIEW-ESCAPES.md` has its first row, on #129.
 - The archive, `docs/history/SESSIONS.md`, is whole at `3146553`. Research notes that link to it keep their links.
-- **Both of Session 38's open items are done:** a new session here saw git-guard deny
-  `gh pr merge 999999 --repo nonexistent/none`, and Alex merged Dependabot #148 (`b7f0c4c`) himself.
+- **Session 38's two open items:** a new session here saw git-guard deny `gh pr merge 999999 --repo nonexistent/none`,
+  so that one is done. The delegated merge of Dependabot #148 did not run to its end: Claude Code's own permission check
+  refused it, not git-guard, and Alex merged it himself (`b7f0c4c`). What is left is Next 4.
 - Merged: #148 and #149. Uploaded to the Web Store: nothing.
 
 ### In flight
@@ -40,6 +41,8 @@ Written by an AIOS session, on `docs/CC-006-hub-sync`. No code changed.
 2. **Research 03 §Proposal,** rewritten for F5, F6 and decision (k), then grilled with `da-review:grill-design` before
    phase 1a's first PR.
 3. **S6's local half, then the Safari steps for Alex.** Both are in the backlog.
+4. **On the next green Dependabot PR:** a delegated merge run by Claude to its end, on Alex's word typed in that session
+   (`docs/GIT.local.md` §Who merges). It is what is left of the hub's last check.
 
 ### For Alex
 
