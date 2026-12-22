@@ -1,4 +1,4 @@
-_Coordinator's note (Session 37): the verifier could not write this file, so the report below is its reply, extracted from the agent transcript verbatim from its first heading on. Its four LOWs and six nits are not folded: the session was at its hard line, and `PROGRESS.md`'s loading step 1 carries them._
+_Coordinator's note (Session 37): the verifier could not write this file, so the report below is its reply, extracted from the agent transcript verbatim from its first heading on. Its four LOWs and six nits were not folded then: the session was at its hard line. Settled in Session 40 (22 December 2026): the PARTIAL, LOW 2, LOW 4's `docs/TESTING.md` half and the nits are folded. LOW 1, LOW 3, LOW 4's `docs/DA-REVIEW.md` half and nit 5's `spec-grill.md` half were overtaken by the hub's adoption, which cut or rewrote those passages (#149)._
 
 # copilot-surrogate, confirm round — PR #146 (`docs/CC-007-session-37`), fold `5ef4eac..88de44c`, base `6eb0e83`
 

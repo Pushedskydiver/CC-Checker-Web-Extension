@@ -75,6 +75,8 @@ chrome.runtime.onMessage.addListener((r, sender, sendResponse) => {
 	}
 	// Session 36: the positive control for the unhandledrejection listener above.
 	if (r.type === 'probe-reject') { Promise.reject({ message: 'probe control rejection' }); sendResponse('rejected one'); return true; }
+	// Session 40 (F2's return leg): the background sends the tab a colorPicked, to every frame or, with frameId, to one.
+	if (r.type === 'probe-send-tab') { __race(chrome.tabs.sendMessage(r.tabId, { type: 'colorPicked', key: 'background', rgb: [1, 2, 3] }, r.mode === 'top-only' ? { frameId: 0 } : {}), 3000).then(sendResponse); return true; }
 	if (r.type === 'probe-close') { chrome.tabs.sendMessage(r.tabId, { type: 'closeChecker' }).then(() => sendResponse('sent'), (e) => sendResponse('rejected: ' + e.message)); return true; }
 	return undefined;
 });

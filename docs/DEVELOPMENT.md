@@ -444,7 +444,7 @@ condition, or dropped outright:**
   at which point [§Merged is not published](#merged-is-not-published) needs rewriting.
 - **`docs/OPERATIONS.md`, `VISION`, `PERSONAS`, `LIFECYCLE`, `VISUAL-ARCHITECTURE`,
   `TECHNICAL-REFERENCE`, `COMPARISON`, `roles/`, `guides/`, persona and Slack material.** No
-  equivalent — no running service, no persona team, no roadmap beyond "Safari, eventually".
+  equivalent — no running service, no persona team, no roadmap beyond the Firefox and Safari ports.
 - **`.github/copilot-instructions.md` and the Copilot / CodeRabbit review steps.** No bot reviewer
   is integrated here; `copilot-surrogate` covers the reads-HEAD-not-diff scope in-chat. Re-entry:
   if a bot reviewer is enabled, its dispatch, wait and triage mechanics belong in
