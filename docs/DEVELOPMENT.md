@@ -357,7 +357,7 @@ why: a reviewer reading the live main checkout sees whatever the coordinator doe
 
 The hub's [`SESSION-HANDOFF.md`](SESSION-HANDOFF.md), with this repo's settings in
 [`SESSION-HANDOFF.local.md`](SESSION-HANDOFF.local.md): the prompt, the checks at the start of a session, one PR per
-session, the archive and the model table.
+session, where old entries are and the model table.
 
 ---
 
@@ -406,7 +406,7 @@ moves, the pointer and the old copy are updated in the same commit.
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Stable process rules, review discipline, conventions | `docs/*.md`, `AGENTS.md`                                                                     | reviewed and versioned. `CLAUDE.md` only imports `AGENTS.md`, not a second home                                                                                                     |
 | Git, review and handoff rules shared by Alex's repos | the AIOS hub; its copies here are the files `.aios/lock.json` lists                          | never edited here: a change goes to the hub and comes back by a sync. What is this repo's is in the `.local.md` beside each                                                         |
-| Session state, what shipped, what is next            | `PROGRESS.md`                                                                                | read first at session start; archived to `docs/history/SESSIONS.md`                                                                                                                 |
+| Session state, what shipped, what is next            | `PROGRESS.md`                                                                                | read first at session start; older entries are in git history                                                                                                                       |
 | Work carried but not next, and open decisions        | `docs/BACKLOG.md`                                                                            | the newest entry points to it and does not copy it                                                                                                                                  |
 | What each path risks, for a reviewer                 | `docs/DA-REVIEW.local.md` §Reviewer instructions                                             | the hub's reviewer reads it first and whole                                                                                                                                         |
 | What the extension may do                            | `public/manifest.json`                                                                       | the store and the browser read it; docs describe, the manifest enforces                                                                                                             |
@@ -428,7 +428,7 @@ Named rather than silently dropped, so a future reader knows these were consider
 **Doc-port decision — 4 September 2026.** Ported from nas-stacks, moe and chief-clancy.
 **Adopted:** this doc, `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`, `docs/DA-REVIEW.md`,
 `docs/SELF-REVIEW.md`, `docs/TESTING.md`, `docs/GIT.md`, `docs/REVIEW-PATTERNS.md`,
-`docs/RATIONALIZATIONS.md`, `docs/GLOSSARY.md`, the `PROGRESS.md` / `docs/history/SESSIONS.md` pair,
+`docs/RATIONALIZATIONS.md`, `docs/GLOSSARY.md`, the `PROGRESS.md` / `docs/history/SESSIONS.md` pair (the archive was deleted on 22 December 2026),
 and the three `.claude/agents/` (`da-review`, `copilot-surrogate`, `spec-grill`). On 22 December 2026 the AIOS hub's
 git, review and handoff docs, its reviewer and its skills replaced this repo's own, and `copilot-surrogate` alone of
 the agents stayed. **Deferred with a re-entry

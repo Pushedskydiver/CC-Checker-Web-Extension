@@ -14,8 +14,9 @@ any of them is the trigger to promote it per `docs/DEVELOPMENT.md` §Process-rul
 every defect below; no gate caught any of them. They were found on 4 September 2026 by five finder
 agents plus hands-on reproduction (a case-sensitive disk image, a child iframe, a grey on the
 saturation slider), then pinned by the Playwright suite in `test/e2e/extension.spec.ts` (18 tests that day).
-The fixes merged into `main` on 11 September 2026 (PR #28); `docs/history/SESSIONS.md` §Retired sections
-summarises the commit sequence, and the full text is in `git log -p PROGRESS.md`.
+The fixes merged into `main` on 11 September 2026 (PR #28); the commit sequence is
+summarised in `git show 3146553:docs/history/SESSIONS.md`, §Retired sections, and the full text is in
+`git log -p PROGRESS.md`.
 
 **Adapted from nas-stacks' and moe's `docs/REVIEW-PATTERNS.md`** for structure and the
 living-document convention only. Their catches belong to a Python relay, shell scripts and a pnpm
@@ -263,7 +264,7 @@ no-op had been masking.
 - The hub's reviewer reads this file on every review.
   `docs/RATIONALIZATIONS.md` is consulted at a different moment — only when about to **dismiss** a
   finding.
-- A fault that got past a review is a row in `docs/REVIEW-ESCAPES.md` first. The second of its class becomes a
+- A fault that got past a review is a row in `docs/REVIEW-ESCAPES.md` first, written by the hub's periodic review. The second of its class becomes a
   pattern here, on Alex's yes. A second instance of any n=1 entry above goes to him the same way, as a rule to promote.
 - Patterns that harden into rules move to `docs/CONVENTIONS.md`, `docs/TESTING.md` or
   `docs/DA-REVIEW.local.md` and are removed from here. A pattern that has become a gate belongs in

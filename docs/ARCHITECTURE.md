@@ -435,7 +435,7 @@ model-client sections (no equivalent in an extension).
 - `README.md` — what the extension does, for users
 - `docs/DEVELOPMENT.md` — setup, the pre-push gates, loading unpacked, releasing, §Not ported
 - `docs/SELF-REVIEW.md` — the pre-PR checklist
-- `PROGRESS.md` and `docs/history/SESSIONS.md` — session handoff, living state and archive
+- `PROGRESS.md` — session handoff and living state; older entries are in git history
 - `docs/BACKLOG.md` — work carried but not next, and decisions open for Alex
 - `AGENTS.md` — the collaboration contract; `CLAUDE.md` only imports it
 - `.claude/rules/aios-hub.md` — the AIOS hub's skills and worker, and when to use each

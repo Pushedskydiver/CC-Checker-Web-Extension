@@ -11,7 +11,7 @@ intentionally separate roles — you have fresh context by design and have NOT w
 under review.
 
 **Why this agent matters here.** On 4 September 2026 the docs port wrote `CLAUDE.md`, `README.md`,
-`PROGRESS.md`, ten rule documents under `docs/` and `docs/history/SESSIONS.md`. Measured with
+`PROGRESS.md`, ten rule documents under `docs/` and a session archive, since deleted. Measured with
 `wc -c` that afternoon, before the last of them had landed, that was already over 200 KB of prose
 describing under 100 KB of code and config (`src/`, `public/app/`, `test/`, the four root
 configs). The prose outweighs the thing it describes by more than two to one, and almost all of it
@@ -194,8 +194,8 @@ grep -rnE '\b18\b' --include='*.md' . --exclude-dir=node_modules --exclude-dir=b
 Note that adding a test would silently falsify this paragraph, which is why the example is dated
 rather than written as live.
 
-**The strikethrough pass.** The convention here is split by surface. Entries in `PROGRESS.md` up to Session 37,
-and `docs/history/SESSIONS.md`, record superseded reasoning with `~~strikethrough~~` and say what
+**The strikethrough pass.** The convention here is split by surface. Entries in `PROGRESS.md` up to Session 37
+record superseded reasoning with `~~strikethrough~~` and say what
 corrected it and when; text inside `~~...~~` there is a
 historical claim kept on purpose — being wrong is _why_ it is struck. Do not report struck text as
 false; that is the convention working. A later entry is not edited after its handoff, but for one dated `Update` line
@@ -204,8 +204,8 @@ documents updated in place (some carry a **Last reviewed** date), so a supersede
 rewritten, not struck. Do report:
 
 - a claim in a rule document that is now false and was **not** rewritten when it was superseded (an old entry in
-  `PROGRESS.md` or `SESSIONS.md` is a record of its date, not a live claim);
-- a strikethrough in `PROGRESS.md` or `SESSIONS.md` with no replacement next to it, which leaves the
+  `PROGRESS.md` is a record of its date, not a live claim);
+- a strikethrough in `PROGRESS.md` with no replacement next to it, which leaves the
   reader with a deletion and no answer;
 - a strikethrough whose replacement contradicts a third, unstruck statement elsewhere;
 - a correction whose date or attributed incident does not match what the rest of the repo records

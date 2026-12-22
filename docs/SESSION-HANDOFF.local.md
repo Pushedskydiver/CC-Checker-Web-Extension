@@ -42,12 +42,12 @@ Then:
 
 ## One PR per session
 
-Each session has one PR: the archive move is its first commit, and the handoff entry its last (Alex's Decision 5,
+Each session has one PR, and the handoff entry is its last commit (Alex's Decision 5,
 `docs/research/02-workflow-optimisation.md`).
 
-- Push the branch after the archive commit, so a session that stops before its handoff loses nothing.
+- Push the branch after its first commit, so a session that stops before its handoff loses nothing.
 - **Where the PR's one review comes in.** git-guard denies `gh pr create` until `da-review:da-reviewer` has reviewed
-  the whole branch, so the PR opens after the review, not after the archive commit. Write the entry before the review
+  the whole branch, so the PR opens after the review, not after the first commit. Write the entry before the review
   where you can, so that the review covers it. An entry committed after it needs no second review: git-guard asks, and
   the answer is Alex's.
 - Where a limit in the core's section 1 forbids the review's subagent, push the branch, put it in the prompt's
@@ -67,17 +67,13 @@ The core's section 4, under the heading `## Session <N> — <date> (<CC-n>: <hea
 
 The backlog is [BACKLOG.md](BACKLOG.md). Docs cite its lettered decisions by letter, so a letter is never reused.
 
-The archive is [`docs/history/SESSIONS.md`](history/SESSIONS.md). An entry moves there verbatim, as the core says. Its
-table holds the sessions archived before 22 December 2026, one line each, whose full text is in git.
+There is no archive file: an entry that leaves `PROGRESS.md` is in git history (the core's section 5). Sessions 1 to
+35 and the retired sections were in `docs/history/SESSIONS.md` until Alex had it deleted on 22 December 2026. The last
+commit to change it holds it whole: `git show 3146553:docs/history/SESSIONS.md`. A cite of it in an older record is
+looked up there.
 
-**One override of the core's section 5.** The oldest entry leaves in the session's first commit, not in the commit that
-writes the fourth, so `PROGRESS.md` holds two entries while a session works and three at its end. The reason is the
-rule below, which needs one commit whose parent still holds the entry.
-
-**Repoint each citation of an archived entry's content** to `git show <sha>^:PROGRESS.md`, where `<sha>` is the
-session PR's first commit on `main`: its merge commit or its first branch commit under the merge-commit button, its
-first commit there under rebase or squash. That parent still holds the entry under any merge button. Never use a branch
-hash, which a rebase re-hashes.
+**Repoint each citation of a departed entry's content** to `git show <sha>:PROGRESS.md`, where `<sha>` is a commit on
+`main` that holds the entry. Never use a branch hash, which a rebase re-hashes.
 
 ## Model and effort
 

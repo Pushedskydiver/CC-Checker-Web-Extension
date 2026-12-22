@@ -35,7 +35,7 @@ the day the CRA → Vite migration was verified end to end, and later ones carry
 | `eslint.config.mjs`, `stylelint.config.mjs`, `tsconfig.*` | Anything a tool can enforce; a relaxation lives here with a comment.                                |
 | `.github/workflows/ci.yml`                                | What must be green before a merge (a required check on `main` since 11 September 2026 — see below). |
 | `docs/`                                                   | Rules and process: how work is done, reviewed, tested, released.                                    |
-| `PROGRESS.md` / `docs/history/SESSIONS.md`                | State: what is finished, what is next, how the next session loads. Never rules.                     |
+| `PROGRESS.md`                                             | State: what is finished, what is next, how the next session loads. Never rules.                     |
 | `docs/BACKLOG.md`                                         | Work carried but not next, and decisions open for Alex.                                             |
 | `AGENTS.md` (`CLAUDE.md` imports it)                      | Only what an agent must know before touching anything; the rest is a pointer.                       |
 
