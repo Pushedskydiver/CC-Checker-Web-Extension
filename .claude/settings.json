@@ -1,8 +1,29 @@
 {
 	"deniedMcpServers": [
-		{ "serverUrl": "https://api.anthropic.com/v1/pages/mcp" },
-		{ "serverUrl": "https://calendarmcp.googleapis.com/*" },
-		{ "serverUrl": "https://drivemcp.googleapis.com/*" },
-		{ "serverUrl": "https://gmailmcp.googleapis.com/*" }
-	]
+		{
+			"serverUrl": "https://api.anthropic.com/v1/pages/mcp"
+		},
+		{
+			"serverUrl": "https://calendarmcp.googleapis.com/*"
+		},
+		{
+			"serverUrl": "https://drivemcp.googleapis.com/*"
+		},
+		{
+			"serverUrl": "https://gmailmcp.googleapis.com/*"
+		}
+	],
+	"env": {
+		"CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+	},
+	"permissions": {
+		"allow": [
+			"Bash(npm run lint)",
+			"Bash(npm run format:check)",
+			"Bash(npm run test:unit)",
+			"Bash(npm run build)",
+			"Bash(npm run test:e2e)",
+			"Bash(npm test)"
+		]
+	}
 }
