@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run format:check)",
+      "Bash(npm run test:unit)",
+      "Bash(npm run build)",
+      "Bash(npm run test:e2e)",
+      "Bash(npm test)"
+    ],
+    "deny": []
+  },
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
+  "enabledPlugins": {},
+  "extraKnownMarketplaces": {}
+}

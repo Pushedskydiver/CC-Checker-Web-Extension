@@ -40,24 +40,31 @@ Deliberately the reverse of chief-clancy, moe and tamaclaude (`<gitmoji> <type>(
 nas-stacks (`<type>: <gitmoji>`) either; the sibling web app uses this exact format, so do not import
 another repo's. Five commits of 17 March 2026 on the migration branch dropped the gitmoji (`chore: CC-002 -
 Upgrade to React 19 and Vite 8`) — that is drift, not a new convention. Branches are
-`<type>/CC-<n>[-short-slug]`. Full type/gitmoji table: `docs/GIT.md`.
+`<type>/CC-<n>[-short-slug]`. Full type/gitmoji table: `docs/GIT.local.md`.
 
 ## PR workflow
 
 ```bash
-gh pr create --title "fix: CC-002 - 🐛 Description"   # same format as a commit subject
+gh pr create --title "fix: CC-002 - 🐛 Description" --body-file <file>   # same format as a commit subject
 ```
 
-`PULL_REQUEST_TEMPLATE.md` at the repo root supplies the body. **Merge policy: Alex merges human PRs; Claude never does.** One delegated exception,
-granted by Alex on 11 September 2026: a Dependabot PR whose `Lint, build, e2e` run is green may be
-merged by Claude (`gh pr merge <n> --merge --admin --delete-branch`) and recreated
-(`@dependabot recreate`) when its group needs rebuilding. Branch protection on `main` requires a pull request and a green
+The body answers `PULL_REQUEST_TEMPLATE.md`'s headings and holds the review's `Reviewed:` line on a line of its own;
+git-guard denies the PR without it. **Merge policy: Alex merges human PRs; Claude never does.** One delegated exception,
+granted by Alex on 11 September 2026: a Dependabot PR whose `Lint, build, e2e` run is green may be merged by Claude,
+by this command alone, on a line of its own, `<sha>` being the PR's full 40-letter head, and recreated
+(`@dependabot recreate`) when its group needs rebuilding:
+
+```bash
+gh pr merge <n> --match-head-commit <sha> --merge --admin --delete-branch
+```
+
+git-guard checks the live PR first, and a denial goes to Alex (`docs/GIT.local.md` §Who merges). Branch protection on `main` requires a pull request and a green
 `Lint, build, e2e` status check (the `quality` job in `.github/workflows/ci.yml`: lint, build, e2e
 on Linux — required since 11 September 2026, after its first green run on PR #28), but **no
-approving review**: there is no second human reviewer (Alex, 29 September 2026), so review is the agents plus Alex's own pass
+approving review**: there is no second human reviewer (Alex, 29 September 2026), so review is the hub's reviewer plus Alex's own pass
 (`gh api`, 29 September 2026). `enforce_admins` is off. **Rebase is the default merge button since
 13 September 2026**; merge commit and squash stay available and the button is his call per PR
-(`docs/GIT.md` §Merge strategy). A rebase keeps each branch commit's own subject and body but
+(`docs/GIT.local.md` §Merge strategy). A rebase keeps each branch commit's own subject and body but
 re-hashes it, so cite PR numbers rather than branch hashes; a merge commit or squash takes the PR
 title and body instead. The branch is deleted on merge. Merged is not published:
 `npm run package` plus a manual Chrome Web Store upload is a separate, Alex-only step.
@@ -123,26 +130,13 @@ explicit trigger phrases rather than always-on.
 - **TDD: vertical slices.** One test → implement → next test, never all tests first. Today that means
   one Playwright test in `test/e2e/`, or one Vitest case in `src/**/*.test.ts` — the colour
   utilities have 25 as of 18 September 2026 (`docs/TESTING.md`).
-- **Review order: architectural → DA (subagent) → self → PR. Never skip or reorder.** Dispatch `da-review`
-  (briefs in `.claude/agents/*.md`) from a fresh context — the one that wrote the change cannot see what
-  it assumed. It is a grep, not a judgement:
-
-    | Trigger                                                                                                                                                          | Review                         |
-    | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-    | `src/**`, `public/app/**`                                                                                                                                        | `da-review`, mandatory         |
-    | `docs/**`, `AGENTS.md`, `CLAUDE.md`, `.claude/agents/**`, `README.md`                                                                                            | `copilot-surrogate`, mandatory |
-    | `public/manifest.json`, `vite.config.ts`, `playwright.config.ts`, `vitest.config.ts`, `package.json` deps, `.github/workflows/**`, `test/**`, `src/**/*.test.ts` | both                           |
-    | Diff over 200 lines excluding `package-lock.json`                                                                                                                | both                           |
-    | A spec or plan, before code moves against it                                                                                                                     | `spec-grill`                   |
-
-    `copilot-surrogate` reads touched files at HEAD in full, not the diff. Reviews return findings
-    in-chat and never post PR comments — Alex owns the PR audit trail.
-
-- **Verification rounds run to the nit-floor, scaled to the repo.** Discovery rounds until findings
-  converge to nits. A BLOCKING or MATERIAL fold, or any code, config or test fold, then gets exactly one
-  confirm-or-disprove round with fresh verifiers; a LOW-only prose fold gets the coordinator's read of the
-  fold diff instead (`docs/DEVELOPMENT.md` §Verification rounds). Cap at two rounds, then a manual pass.
-  Report "nit-floor reached" honestly rather than manufacture findings. On 4 September 2026 a 139-agent
+- **Before writing anything, an architectural pass:** does it fit the three contexts, and does it widen permissions
+  beyond `activeTab`? Then the hub's order of work (`docs/GIT.md`), with this repo's part in `docs/DEVELOPMENT.md`
+  §The review gate. Every PR an agent opens gets one review from a fresh context, since the one that wrote the change
+  cannot see what it assumed. Reviews return findings in-chat and never post PR comments — Alex owns the PR audit trail.
+  If the hub's plugins are missing, stop and say so.
+- **Scale any fan-out to the repo:** two agents at once, each in its own worktree, and what a shell command can settle
+  settled that way first (`docs/DEVELOPMENT.md` §Scale the fan-out to the repo). On 4 September 2026 a 139-agent
   audit exhausted the session budget twice on a ~3.7k-LOC repo after five finders plus hands-on
   reproduction had already found everything that mattered.
 - **Never `git commit --amend`.** Always a new commit.
@@ -152,25 +146,26 @@ explicit trigger phrases rather than always-on.
 - **Go and look.** Verify by running the thing — the e2e suite, a fresh clone, the emitted CSS —
   rather than inferring state from a config or a green build on the author's Mac.
 - **Policy-adjacent edits** (this file, `CLAUDE.md`, `docs/**`, `.claude/agents/**`,
-  `public/manifest.json`, `.github/workflows/**`): enumerate affected siblings by hand. `AGENTS.md` is
-  the primary file, and `CLAUDE.md` imports it (`@AGENTS.md`) and adds only Claude-Code-only lines, so
-  the two do not restate each other.
-- **Instruction-file budget: about 150 prose lines** for the expanded payload, this file plus the
-  `CLAUDE.md` stub. Prose lines are counted with fenced code blocks and blank lines stripped:
-  `awk '/^```/{f=!f; next} f{next} /^[[:space:]]*$/{next} {n++} END{print n}' AGENTS.md CLAUDE.md`.
-  `copilot-surrogate` runs it whenever either file is touched. A script (as PCR Formulation's
+  `.aios/manifest.json`, `public/manifest.json`, `.github/workflows/**`): enumerate affected siblings by hand. `AGENTS.md` is
+  the primary file, and `CLAUDE.md` only imports it (`@AGENTS.md`). The files `.aios/lock.json` lists are the AIOS
+  hub's: never edit one here.
+- **Instruction-file budget: about 150 prose lines** for the expanded payload: this file, the
+  `CLAUDE.md` stub and `.claude/rules/*.md`. Prose lines are counted with fenced code blocks and blank lines stripped:
+  `awk '/^```/{f=!f; next} f{next} /^[[:space:]]*$/{next} {n++} END{print n}' AGENTS.md CLAUDE.md .claude/rules/*.md`.
+  The author runs it whenever one of them is touched. A script (as PCR Formulation's
   `docs-budget.ts`) comes back only if the budget is breached once without anyone noticing.
 
 ## Key docs
 
 - **Before opening a PR:** read `docs/SELF-REVIEW.md`.
-- **Before reviewing or commenting on a PR, or dispatching `da-review`:** read `docs/DA-REVIEW.md`.
-- **Before writing a commit message or naming a branch:** read `docs/GIT.md`.
+- **Before reviewing a PR:** read `docs/DA-REVIEW.local.md`, then `docs/DA-REVIEW.md`.
+- **Before grilling a design or building a planned item:** read `docs/DEVELOPMENT.md` §The review gate.
+- **Before writing a commit message or naming a branch:** read `docs/GIT.local.md`, then `docs/GIT.md`.
 - **Before writing tests:** read `docs/TESTING.md`.
 - **Before changing code style or adding a component:** read `docs/CONVENTIONS.md`.
 - **Before a design decision, or when justifying a shortcut:** read `docs/RATIONALIZATIONS.md`.
 - **When a review finding feels familiar:** read `docs/REVIEW-PATTERNS.md`.
-- **For terms** (context, relay, loupe, nit-floor, activeTab grant): read `docs/GLOSSARY.md`.
-- **Before handing off, and at session start (the archive check):** read `docs/SESSION-HANDOFF.md`.
+- **For terms** (context, relay, loupe, activeTab grant): read `docs/GLOSSARY.md`.
+- **Before handing off, and at session start:** read `docs/SESSION-HANDOFF.local.md`, then `docs/SESSION-HANDOFF.md`.
 - **For the full process — gates, release, merge policy:** read `docs/DEVELOPMENT.md`.
-- **For current state and next steps:** read `PROGRESS.md` (archive: `docs/history/SESSIONS.md`).
+- **For current state and next steps:** read `PROGRESS.md` (carried work and open decisions: `docs/BACKLOG.md`).

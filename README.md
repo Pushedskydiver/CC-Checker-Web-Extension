@@ -161,8 +161,8 @@ Issues and pull requests are welcome. Please:
   example `fix: CC-002 - 🐛 Fix issue with rgb options being in wrong order`
 
 [AGENTS.md](AGENTS.md) is the working agreement for this repo — Alex and Claude Code both work
-from it, and `CLAUDE.md` imports it and adds the Claude-Code-only lines — and `docs/` holds the longer material it points at (development, testing, review and
-handoff). Alex merges every human PR; the one exception is a green Dependabot bump, which Claude Code may merge on his behalf (`docs/GIT.md` §Who merges). This project follows the Contributor Covenant,
+from it, and `CLAUDE.md` imports it — and `docs/` holds the longer material it points at (development, testing, review and
+handoff). Alex merges every human PR; the one exception is a green Dependabot bump, which Claude Code may merge on his behalf (`docs/GIT.local.md` §Who merges). This project follows the Contributor Covenant,
 see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License

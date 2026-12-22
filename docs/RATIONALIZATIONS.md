@@ -70,7 +70,7 @@ case-insensitive filesystem plus `core.ignorecase=true` hid it from `git status`
 alike. A fresh clone on Linux, reproduced on a case-sensitive APFS image, failed with
 `UNRESOLVED_IMPORT` and 21 TS2307 errors: the branch would have failed its first CI run on its first
 push, after months of green local builds. Fixed by `git rm -r --cached src/components && git add
-src/components` and `core.ignorecase=false`; see `docs/DA-REVIEW.md` §Case-sensitivity audit.
+src/components` and `core.ignorecase=false`; see `docs/DA-REVIEW.local.md` §Case-sensitivity audit.
 
 **What to do instead.** A green build on a Mac is not evidence for a case-sensitive checkout. Before
 any push that touches paths, this must print nothing:
@@ -103,7 +103,7 @@ compares, look at the output, not the types. Within each module `768px` must pre
 grep -o '@media[^{]*' build/assets/*.css
 ```
 
-`docs/DA-REVIEW.md` §Cascade and order audit exists because of this entry.
+`docs/DA-REVIEW.local.md` §Cascade and order audit exists because of this entry.
 
 ### "The type-checker would have caught it."
 
@@ -120,7 +120,7 @@ the same thing.
 
 **What to do instead.** Know what the checker proves: the _shape_ of a CSS-module import, not its
 keys, and path resolution on _this_ filesystem. For a class, grep the module; for a path, `ls` it
-(`docs/DA-REVIEW.md` §CSS Modules).
+(`docs/DA-REVIEW.local.md` §CSS Modules).
 
 ---
 
@@ -179,11 +179,9 @@ budget twice. Five finders plus hands-on reproduction (a case-sensitive disk ima
 child iframe, a grey saturated by hand) had already turned up everything that mattered; the fan-out
 found nothing further that did, and consumed the sessions that would have fixed it.
 
-**What to do instead.** `docs/DEVELOPMENT.md` §Scale the fan-out to the repo: discovery rounds until
-findings converge to nits, then one verification round with a distinct confirm-or-disprove prompt where
-the rule calls for it (a BLOCKING or MATERIAL fold, or any code, config or test fold); cap the default at
-two rounds and finish with a manual pass. An honest "nit-floor reached" is the signal Alex wants. Sixty
-agents saying "confirmed" is not more evidence than five.
+**What to do instead.** `docs/DEVELOPMENT.md` §Scale the fan-out to the repo: one review over the whole diff, two
+agents at once at the most, and what a shell command can settle settled that way first. A further round only where a fix
+changed a decision. Sixty agents saying "confirmed" is not more evidence than five.
 
 ### "It's only a LOW."
 
@@ -200,7 +198,7 @@ with a `role="status"` live region that receives the text on copy, the button's 
 stable so it is not re-announced.
 
 **What to do instead.** Severity is about who it hits and what the product promises, not the diff
-size. `docs/DA-REVIEW.md` §Severity labels puts "an accessibility regression on a shipped control"
+size. `docs/DA-REVIEW.local.md` §Severity labels puts "an accessibility regression on a shipped control"
 at BLOCKING for exactly this reason. When you feel the "only" arriving, ask who the user is for whom
 it is not only.
 
@@ -220,7 +218,7 @@ attributes on one element, and each of these was a relationship between elements
 not made the work smaller, only invisible.
 
 **What to do instead.** Here accessibility is the feature, so it ships in the same slice as the
-component; `docs/DA-REVIEW.md` §React components and context walks the relationships the linter
+component; `docs/DA-REVIEW.local.md` §React components and context walks the relationships the linter
 cannot. If a deferral is genuinely necessary, write it as `NOTICED BUT NOT TOUCHING` in the PR
 (`docs/SELF-REVIEW.md`) with a re-entry condition, not as a private intention.
 
@@ -280,10 +278,10 @@ bump both files, `npm run package`, and record the upload in `PROGRESS.md`. A me
    Never invent a count or a date; if you have not run it, do not state it.
 5. Give the check that defeats it — a question with an answer, or a command that exists.
 6. Add the one-line version to the quick-reference table at the top.
-7. Commit as `docs: CC-<n> - 📝 Add "<rationalisation>" to RATIONALIZATIONS` (`docs/GIT.md`
+7. Commit as `docs: CC-<n> - 📝 Add "<rationalisation>" to RATIONALIZATIONS` (`docs/GIT.local.md`
    §Commit messages).
 
-`AGENTS.md`, `docs/DA-REVIEW.md`, `docs/SELF-REVIEW.md`, `docs/GIT.md` and `docs/DEVELOPMENT.md`
-point here from their own sections. `.claude/agents/da-review.md` should consult this file only
+`AGENTS.md`, `docs/DA-REVIEW.local.md`, `docs/SELF-REVIEW.md` and `docs/DEVELOPMENT.md`
+point here from their own sections. The hub's reviewer consults this file only
 when about to dismiss a finding, never as part of the standard brief: a list of excuses read too
 early becomes a menu.

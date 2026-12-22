@@ -1,0 +1,38 @@
+{
+	"take": [
+		"SESSION-HANDOFF",
+		"GIT",
+		"DA-REVIEW",
+		"settings",
+		".claude/rules/aios-hub.md"
+	],
+	"commitStyle": {
+		"format": "<type>: CC-<n> - <gitmoji> Description: a type from docs/GIT.local.md's table, the ticket key, the gitmoji for that type, then a capitalised imperative description. Example: feat: CC-002 - ✨ Add rgb colour options, tidy up code",
+		"sync": "docs: CC-006 - 📝 Update the hub's copies: {subject}"
+	},
+	"allow": [
+		"npm run lint",
+		"npm run format:check",
+		"npm run test:unit",
+		"npm run build",
+		"npm run test:e2e",
+		"npm test"
+	],
+	"merge": {
+		"mode": "observe",
+		"since": "2026-12-22",
+		"classes": ["docs", "format", "deps"],
+		"alexOnly": []
+	},
+	"gitGuard": {
+		"protectedBranches": ["main"],
+		"merges": [
+			{
+				"author": "dependabot",
+				"checks": ["Lint, build, e2e"],
+				"actions": true,
+				"reason": "Alex granted this on 11 September 2026 and kept it on 16 December 2026: Claude may merge a Dependabot PR whose Lint, build, e2e run is green (docs/GIT.local.md, Who merges)."
+			}
+		]
+	}
+}

@@ -450,8 +450,8 @@ below it: with only the Pass side, a threshold drifting _down_ — the direction
 pair — went undetected (planted `>= 6.5`, `>= 4.4`, `>= 2.95`, all green). The margins belong to
 chroma-js 3.2.0; re-measure on a major bump. Arbitrary non-grey pairs were not probed. The ratio
 _display_ is a separate question: `toFixed(2)` renders that pair as `4.50` while the grade is Fail,
-under either operator. **The sibling web app still uses `>`** — one more item for workstream 5,
-alongside the NaN hue.
+under either operator. **The sibling web app still uses `>`** — one more item for workstream 5
+(`docs/BACKLOG.md` §The sibling web app), alongside the NaN hue.
 
 **The gate was watched failing** (`docs/CONVENTIONS.md` §Verify a gate can fail): with the
 `Number.isFinite` normalisation removed from `toHslTuple`, both hue tests (`colorToHsl` and
@@ -460,8 +460,8 @@ six mutations it should have caught — three `Pass` verdicts in the `>= 4.5` ba
 band, and `isDark`'s threshold moved to 30 and to 85 — all found by a `da-review` mutation run on
 18 September 2026 and each now killed by a named case.
 
-**Measured against the sibling web app, 17 September 2026** — the cheap check `PROGRESS.md` §The
-approved plan asked PR 7 to fold in. `app/utils/color-utils.ts` from
+**Measured against the sibling web app, 17 September 2026** — the cheap check the approved CC-004 plan
+(`git show dd868ca:PROGRESS.md`) asked PR 7 to fold in. `app/utils/color-utils.ts` from
 `Pushedskydiver/Colour-Contrast-Checker` was copied in beside these tests and run against them, with `roundTo` still imported from this
 tree because the sibling has none:
 **15 of the 19 cases that existed that day passed**. The four failures are real differences, not harness noise: two are the NaN hue
@@ -492,6 +492,24 @@ NaN, so deleting `isNumber` kept every case green, and it was folded into the si
 Every other check was then broken by hand (type, each key, length, non-object, integer, both bounds and the
 fresh tuple) and each mutant went red. The e2e test above is what
 shows the validator is wired in.
+
+## The mutation table
+
+For every behaviour change or guarded refactor in `src/**` or `public/app/**`, whoever builds it breaks each changed
+line or rule by hand at least once: invert a condition, change a value, delete a rule (breaking its selector counts),
+drop an effect dependency. For a test that pins a visible outcome, mutate the layer that produces the outcome, such as
+the stylesheet, as well as the one that decides it. For each mutant:
+
+- run the narrowest command that should catch it (`npx vite build && npx playwright test -g "<title>"`, or
+  `npx vitest run <file>`);
+- record the result (`1 failed`), restore the file, and confirm green again, all before committing the slice, so no
+  mutant can reach a commit.
+
+A mutant that stays green is a finding, not something to drop. Pick values that differ from every plausible wrong
+answer, not only from the right one: a test value that equals the fallback hides the fallback (Session 9 pattern 1, in
+`git show 24fc475:PROGRESS.md`). A refactor guarded by an existing test has no new red run, and the table is its
+evidence. A docs-only change has none. This is a hand run by the builder, not the mutation gate under
+[§Not ported](#not-ported-from-the-source-documents), which is still undecided.
 
 ## Future
 

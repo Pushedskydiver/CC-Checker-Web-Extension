@@ -10,6 +10,7 @@
 
 <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve? -->
 <!-- Try to link to an open issue for more information. -->
+<!-- Maintainers and their agents: a reading order, then the review's record. Its `Reviewed:` line goes below this comment, on a line of its own. -->
 
 **💥 Does this PR introduce a breaking change?**
 

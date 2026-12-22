@@ -436,7 +436,7 @@ model-client sections (no equivalent in an extension).
 - `docs/DEVELOPMENT.md` — setup, the pre-push gates, loading unpacked, releasing, §Not ported
 - `docs/SELF-REVIEW.md` — the pre-PR checklist
 - `PROGRESS.md` and `docs/history/SESSIONS.md` — session handoff, living state and archive
-- `AGENTS.md` — the collaboration contract and the review-trigger table; `CLAUDE.md` imports it and adds the
-  subagent roster and the hand-off directive
-- `.claude/agents/` — `da-review`, `copilot-surrogate`, `spec-grill`, and `implementer`, which builds a
-  planned item for `da-review` and `copilot-surrogate` to review
+- `docs/BACKLOG.md` — work carried but not next, and decisions open for Alex
+- `AGENTS.md` — the collaboration contract; `CLAUDE.md` only imports it
+- `.claude/rules/aios-hub.md` — the AIOS hub's skills and worker, and when to use each
+- `.claude/agents/copilot-surrogate.md` — this repo's own agent, an optional fact check for a doc-heavy PR

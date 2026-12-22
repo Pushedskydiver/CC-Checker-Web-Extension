@@ -28,8 +28,10 @@ yarn-error.log*
 .dccache
 .cache
 
-# Claude Code: only the agent definitions and the project settings are shared
+# Claude Code: only the agent definitions, the shared rules and the project settings are shared
 .claude/*
 !.claude/agents/
 !.claude/agents/**
+!.claude/rules/
+!.claude/rules/**
 !.claude/settings.json

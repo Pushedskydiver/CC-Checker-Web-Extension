@@ -7,3 +7,13 @@ node_modules
 # Verbatim subagent reports kept as records (docs/research/02-workflow-optimisation.md)
 docs/research/02-sources/
 docs/research/03-sources/
+
+# The AIOS hub's copies, checked byte for byte against .aios/lock.json: the paths its `managed` keys list, and
+# the files its sync writes
+docs/SESSION-HANDOFF.md
+docs/GIT.md
+docs/DA-REVIEW.md
+.claude/rules/aios-hub.md
+.claude/settings.json
+.aios/lock.json
+.aios/settings.owned.json

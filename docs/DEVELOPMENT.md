@@ -1,8 +1,8 @@
 # Development Process
 
 How a change to Colour Contrast Checker gets from an edit on Alex's Mac to a zip in the Chrome Web
-Store. Companion docs: `docs/DA-REVIEW.md` and `docs/SELF-REVIEW.md` — the two review checklists
-this doc sequences, in that order. Commit and branch mechanics live in `docs/GIT.md`; the recurring
+Store. Companion docs: `docs/SELF-REVIEW.md` and `docs/DA-REVIEW.local.md` — the author's checklist and the
+reviewer's, in that order. Commit and branch mechanics live in `docs/GIT.md` and `docs/GIT.local.md`; the recurring
 defect classes and the excuses for skipping steps live in `docs/REVIEW-PATTERNS.md` and
 `docs/RATIONALIZATIONS.md`.
 
@@ -21,16 +21,16 @@ reaches users_; everything keyed to npm publishing or container deploys is named
 
 1. **Make the change.** One thing at a time — [§One change in flight](#one-change-in-flight).
    Branch `<type>/CC-<n>[-short-slug]`, commits `<type>: CC-<n> - <gitmoji> Description`
-   (`docs/GIT.md`).
+   (`docs/GIT.local.md`).
 2. **Run the gates** — [§The commands](#the-commands). All four, not just the one that covers
    the file you touched.
-3. **Review gate** — architectural → DA subagent → self-review → PR. Never reordered, never
-   skipped. [§The review gate](#the-review-gate--architectural--da--self--pr).
+3. **Review gate** — grill the design if it needs one, build, read your own diff, then one independent
+   review. [§The review gate](#the-review-gate).
 4. **Push and open the PR.** CI runs `quality` on Linux — the only case-sensitive checkout in the
    loop. Watch it.
 5. **Alex merges.** Claude never merges a human PR; green Dependabot PRs are delegated
-   (`docs/GIT.md` §Who merges). Which button is his call per PR; rebase is the default
-   (`docs/GIT.md` §Merge strategy).
+   (`docs/GIT.local.md` §Who merges). Which button is his call per PR; rebase is the default
+   (`docs/GIT.local.md` §Merge strategy).
 6. **(Release only) `npm run package`, then upload the zip in the Web Store dashboard.** Merged is
    not published — [§Merged is not published](#merged-is-not-published).
 
@@ -89,7 +89,7 @@ edit on a branch
   ↓
 local gates  ───────── npm run lint && npm run test:unit && npm run build && npm run test:e2e
   ↓
-review gate  ───────── architectural → DA subagent → self-review
+review gate  ───────── the author's own read and evidence → one independent review
   ↓
 push + PR    ───────── CI: the `quality` job on ubuntu-latest (lint, unit, build, e2e)
   ↓
@@ -122,7 +122,7 @@ Releasing, in order:
    was not — the public listing showed 2.0.1 on 11 September 2026, so the release is 2.1.0.
 2. **Check the currently published version before uploading.** It is not recorded anywhere in
    this repo, and the store rejects a version that is not greater than the one it already has. The
-   public listing page shows it without the dashboard (URL in `docs/GIT.md` §Releases).
+   public listing page shows it without the dashboard (URL in `docs/GIT.local.md` §Releases).
 3. `npm run package`, then upload `cc-checker-<version>.zip` by hand.
 
 The version bump is part of a release, not of every PR — a feature PR that bumps the manifest
@@ -149,7 +149,7 @@ evidence for a case-sensitive checkout.
 required with **no approving review** (`required_approving_review_count` 0), stale reviews dismissed
 on push, force-pushes and deletions blocked, and **`Lint, build, e2e` is a required status check**
 (`strict` off). `enforce_admins` is off. There is no second human reviewer (Alex, 29 September 2026), so the review is the
-agents plus Alex's own pass. The 11 September reading said one approving review; when the setting
+hub's reviewer plus Alex's own pass. The 11 September reading said one approving review; when the setting
 changed is not recorded. The check was deliberately left non-required until
 it had been observed green — a check never seen passing is not evidence of anything — and that
 happened on PR #28's first run (lint, build, 18/18 e2e in 56 s on `ubuntu-latest`), so it was made
@@ -176,9 +176,10 @@ live-after-close picker listeners were hiding.
 
 ---
 
-## The review gate — architectural → DA → self → PR
+## The review gate
 
-Four steps, in that order, never reordered.
+The order is the hub's: grill the design, build, review, open the PR ([`GIT.md`](GIT.md), "The order of work"). Two
+things come from here:
 
 1. **Architectural pass — before writing anything.** Does the approach fit the three-context
    architecture and `AGENTS.md`? Does it widen permissions beyond `activeTab`? This is judgement,
@@ -186,40 +187,87 @@ Four steps, in that order, never reordered.
    boundary should have been sanitised?_ The NaN hue was long patched by an effect rewriting state
    in place; the fix that held normalises hue to 0 in `toHslTuple` (`src/utils/color-utils.ts`),
    where the value is created.
-2. **DA review — a subagent, from fresh context, never the writer's own.** Dispatch
-   `.claude/agents/da-review.md`; it walks `docs/DA-REVIEW.md`. The point is a reader who does not
-   already believe the code is right. Fix every BLOCKING and MATERIAL finding. A `Low:` finding
-   deferred needs a written reason.
-3. **Self-review — after DA, not in parallel.** Walk `docs/SELF-REVIEW.md` against
-   `git diff main...HEAD` yourself. It runs last because DA-driven fixes introduce fresh line-level
-   slips, and a self-review completed before them is stale.
-4. **Push and open the PR.** Fill in `PULL_REQUEST_TEMPLATE.md` honestly — "did you add tests"
-   means the Playwright suite, a Vitest case in `src/**/*.test.ts`, or both. If the PR is the sort described in
-   `.claude/agents/copilot-surrogate.md` — prose making factual claims about the repo, a manifest
-   or config change, or a diff over 200 lines — dispatch the surrogate; it reads every touched
-   file at HEAD in full and grep-falsifies the claims. **Findings from every review agent stay
-   in-chat. None of them post PR comments; Alex owns the PR's audit trail.**
+2. **Every PR an agent opens gets one review,** by `da-review:da-reviewer`, from a fresh context, never the
+   writer's own (Alex, 22 December 2026). `da-review:review-change` holds the method: the author's own read and
+   evidence first, which here is `docs/SELF-REVIEW.md`, then the review, then the fixes. git-guard opens no PR without
+   it, so that skill's "None" row, for a typo or a doc's wording, does not apply to a PR. There is no cheaper reviewer
+   on the other side — no deploy that fails loudly thirty seconds later.
 
-The grep-able trigger table (which agent fires for which paths) lives in `AGENTS.md`; this doc
-sequences the agents and does not duplicate the table.
+What the reviewer reads, and where a fault costs most by path, is in
+[`DA-REVIEW.local.md`](DA-REVIEW.local.md#reviewer-instructions). On a doc-heavy PR a session may also run
+`copilot-surrogate`, which reads every touched file at HEAD in full and grep-falsifies its claims. **Findings stay
+in-chat. No agent posts PR comments; Alex owns the PR's audit trail.**
 
-### Why this order
+After a review's fixes, read the changed lines again against `docs/SELF-REVIEW.md`: fixes introduce fresh line-level
+slips, and a self-review completed before them is stale.
 
-DA findings change code, which invalidates an earlier self-review. Self-review fixes change what CI
-and Alex see. Out of order means either repeating the work or shipping against a stale artefact.
+### Grilling a design here
 
-### When the full gate is not worth it
+`da-review:grill-design` holds the method and the shared questions. Grill a `docs/BACKLOG.md` or `PROGRESS.md`
+workstream before it is built, a release plan, a permission or manifest change being argued for, the Firefox and Safari
+ports, or a rule being promoted into `docs/CONVENTIONS.md` or `docs/GIT.local.md`. Its brief takes these with it, each
+drawn from what has gone wrong here:
 
-A one-line typo, a README wording change, or a new case in an e2e structure that is already proven
-does not need a DA dispatch. Everything else does: anything with logic, anything in
-`public/app/*.js` or `public/manifest.json`, any dependency change, any change to `vite.config.ts`
-or the CI workflow. There is no cheaper reviewer on the other side — no deploy that fails loudly
-thirty seconds later — so the review chain is doing the whole job.
+- **What signal proves this worked in a real Chrome?** The e2e suite proves the built extension loads in headless
+  Chromium and the content script → service worker → iframe flow works, with the eyedropper under a _patched_ manifest.
+  If the design's proof is "the tests pass", ask which of the gaps in
+  [§The commands](#the-commands) it is silent on, and whether it has a loaded-unpacked step, with a named observer, for
+  each.
+- **Does it need a permission or a gesture the harness cannot grant?** `captureVisibleTab` is legal only after a toolbar
+  click on that tab, and Playwright cannot click the toolbar. `chrome.action.openPopup` may not exist. A design that
+  quietly needs `tabs`, `storage`, `scripting` or a host permission widens the install warning for every user; make it
+  say so.
+- **What happens inside an iframe? In incognito? In Firefox and Safari?** The tab is not one document.
+  `tabs.sendMessage` without a `frameId` reaches every frame; only the top frame hosts the checker, and only the
+  service-worker relay reaches the iframe in incognito windows. How the other two browsers differ is in
+  `docs/research/03-safari-firefox-ports.md`. A design that says "the tab" without saying which frame, which window mode
+  and which browser is hiding its interesting part.
+- **What does this do on a page that fights back?** The host page can restyle, cover or remove the iframe and the loupe,
+  set its own `!important`, and render whatever it likes under the eyedropper. A design that assumes a cooperative host
+  document has not been tried on a hostile one.
+- **What is the rollback?** There is no deploy to revert. A released defect is undone only by another upload with a
+  higher version, after store review, and the content script runs on every page in the meantime. A design that touches
+  `public/app/content.js`, `captureVisibleTab` or the manifest states what a user sees between the bad upload and the
+  fix.
+- **What has to be kept in step by hand?** The version in two files, a reload of the extension card after a `public/**`
+  change, the published version on a dashboard the repo cannot see, `DEFAULT_BACKGROUND` kept equal to
+  `--background-color` in `src/styles/globals.css`. The first-run e2e test holds the colour pair; nothing yet holds the
+  version pair.
+- **Is its own fan-out scaled to the thing being checked?**
+  ([§Scale the fan-out to the repo](#scale-the-fan-out-to-the-repo))
+
+Give the reviewer the precedent too: for a plan in several commits, the approved CC-004 plan
+(`git show dd868ca:PROGRESS.md`) and `docs/research/01-pcr-workflow-port.md` §8, against
+[§The lifecycle](#the-lifecycle--a-change-end-to-end), whose _merged is not published_ is the step most plans forget; for
+a rule, `docs/CONVENTIONS.md` §Authoring these rules and [§Process-rule promotion](#process-rule-promotion); for the
+manifest, `docs/ARCHITECTURE.md` §Permissions and resources.
+
+Five faults show what a grill is worth here. Each was found by reproduction on 4 September 2026, after the code was
+written, and one question of the design would have shown it: the media-query comparator (what does the thing you are
+replacing actually do?), `all_frames: true` (what happens inside an iframe?), the version pair (what is kept in step by
+hand?), the 139-agent audit (is the fan-out scaled?) and the Dependabot config GitHub never read (what signal proves it
+worked?).
+
+### Building a planned item
+
+`build:implementer`, by `build:build-item`, on the model and effort in `docs/SESSION-HANDOFF.local.md`. What this repo
+adds to the skill:
+
+- **A choice that is Alex's stops the worker:** a permission, a manifest entry, a dependency, a release, a policy line
+  or a ticket key.
+- **One green commit per slice.** The red run goes in the report and is never committed, so a rebase merge replays no
+  red commit onto `main`.
+- **A mutation table** for every behaviour change or guarded refactor in `src/**` or `public/app/**`
+  ([`TESTING.md`](TESTING.md#the-mutation-table)).
+- **A fresh worktree has no `node_modules`:** run `npm ci` before any other command there.
+- **The coordinator runs the pre-push suite** on the branch's head, in the checkout that pushes, immediately before the
+  push. The worker still runs what proves each slice, and the full suite once on the final tree if the item touches
+  `src/**`, `public/app/**` or `test/**`.
 
 ### What must be true before asking Alex to merge
 
 **Claude does not merge human PRs and has no standing authority to** (Dependabot's green bumps are
-the one delegated exception — `docs/GIT.md` §Who merges). The criteria below are a pre-merge
+the one delegated exception — `docs/GIT.local.md` §Who merges). The criteria below are a pre-merge
 checklist, not a permission grant. All must hold before the handover; if one does not, fix it
 rather than raising it as a caveat:
 
@@ -227,9 +275,10 @@ rather than raising it as a caveat:
   in CI**. CI is a
   required check, but a green tick proves the job ran, not that it exercises your change — go and
   look at the `quality` job's log.
-- DA review and self-review both completed, on this PR's HEAD, not on an earlier commit.
-- No BLOCKING or MATERIAL finding dismissed. Fixed, or fixed differently, with the reason in the
-  PR body.
+- The author's read and the one review both completed, and the PR body says which commit the review covered and who
+  checked the fixes made after it.
+- Every BLOCKING and MATERIAL finding fixed, or answered with the evidence that it is wrong, and every LOW fixed or
+  given its reason, in the PR body. A BLOCKING one left unfixed goes to Alex first.
 - The `version` fields untouched unless this PR _is_ the release, in which case both files moved
   together.
 - No merge conflicts with `main`.
@@ -247,50 +296,23 @@ one fired when you hand over:
 - `.github/workflows/**` or `.github/dependabot.yml` changed.
 - A review finding dismissed rather than fixed, at any severity, if it mentioned privacy,
   permissions or a behavioural regression.
-- Two review passes disagreed on a factual claim. Resolve it at the primary source — the file, the
+- A review and its author, or two review passes, disagreed on a factual claim. Resolve it at the primary source — the file, the
   emitted `build/` output, the running extension — not by picking the pass that sounded more
   thorough.
 
 ---
 
-## Verification rounds
+## Review rounds, fan-out and worktrees
 
-Adversarial review here is iterated, not one-shot, and the rounds are two different questions.
+**One review, and another round only where a fix changed a decision, three at most** (`da-review:review-change`; Alex,
+22 December 2026). The fixes themselves are checked by the evidence run again, and for a doc by re-reading each fixed
+line against its finding.
 
-- **Discovery rounds (R1…R*n-1*).** Brief: _find what is wrong._ Adversarial-creative. Iterate
-  until findings converge to nits.
-- **Verification round (R*n*, one, a distinct prompt, when the rule below calls for it).** Brief: _confirm or disprove the
-  claim that this is at the nit-floor._ Evaluative-sceptical. Not "one more discovery pass".
-
-**Why the split.** The last discovery round has a self-terminating bias built in: the author wants to
-converge and so does the subagent, which makes it the _least_ independent check in the sequence. A zero
-mid-discovery might mean convergence or might mean the round asked the wrong question; a zero from an
-explicit verification prompt is evidence. The rule below accepts the first risk for a round that finds
-nothing at all: with no fold, the review stops there (Alex, 29 September 2026). **A verification round the
-rule below calls for has to actually fire** — "it would have come back clean" is a rationalisation, not a
-result.
-
-**Finders and verifiers are separate agents, from fresh context.** The agent that fixed a finding
-is the worst possible judge of whether the fix landed. Self-verification — grepping your own diff,
-re-running the suite, reverting the fix to watch a test go red — is one perspective checking its
-own work. Alex expects this on non-trivial work and wants an honest "nit-floor reached" signal, not
-findings manufactured to prove the round ran.
-
-**Cap default rounds at 2, then do a manual pass.** Stop when successive rounds produce only
-cosmetic deltas, or when Alex says ship — whichever is sooner.
-
-**When a verification round is needed (decision (r), promoted by Alex on 29 September 2026, and scoped by
-him to prose folds the same day).** A verification round follows any fold of a BLOCKING or MATERIAL
-finding, and any fold of whatever grade that touches a file other than prose: code, config or tests. A
-round whose findings were all LOW or nits, folded in prose only (Markdown and `.claude/agents/**`), needs
-none: the coordinator reads the fold diff itself, if there is one, and records that read in the PR body. A
-round with no findings has no fold, so there is nothing to confirm. It stands on three rounds that found
-nothing new: Session 10's, after a nit-floor round one and a one-word fold (~120k Fable tokens), and the
-confirm rounds of #84 (Session 15, in `git show 9d242b0:PROGRESS.md`) and #87 (Session 16, in `git show 8234f50:PROGRESS.md`), each after a LOW-only fold. The counter-case is
-Session 8 pattern 2, where only the confirm round saw the `notacolor` hole (`git show
-2d63577^:PROGRESS.md`). That round folded three MATERIAL findings and four LOWs across both reviewers, and
-the hole came from the fix to one of `da-review`'s LOWs, a test-probe rewrite. That is why a code or test
-fold keeps its round whatever its grade. All three no-news rounds above followed prose folds.
+**A fix is the likeliest place for the next defect,** so check it both ways: the finding is gone, and nothing beside it
+opened. The case here is Session 8's: the fix to a LOW, a test probe rewritten to compare colours and not spellings, made
+an unparsable value (`notacolor`) pass, and only a second look saw it (pattern 2, in `git show 2d63577^:PROGRESS.md`).
+For a test, that means planting the wrong input again after the fix. Report what was checked honestly, rather than
+manufacture findings to prove that a round ran.
 
 ### Scale the fan-out to the repo
 
@@ -299,7 +321,7 @@ findings — exhausted the session budget twice, on a repo of about 3.7k lines o
 finders plus hands-on reproduction (a case-sensitive disk image, a child iframe, a grey on the
 saturation slider) had already found everything that mattered; the verifier swarm added cost and no
 defects. "More verifiers" is not more rigour. Set the size of a verification pass by the size of
-the thing being verified: here, one finder round and one verification round over the whole diff is
+the thing being verified: here, one reviewer over the whole diff is
 proportionate, and a verifier per finding is not. When the agents you are about to dispatch
 outnumber the files in `src/`, stop and reproduce by hand instead.
 
@@ -324,7 +346,7 @@ why: a reviewer reading the live main checkout sees whatever the coordinator doe
   from the registry instead of the pinned binary (Session 10 pattern 2).
 - Remove the worktrees when done.
 - The `Agent` tool's `isolation: worktree` (`docs/research/01-pcr-workflow-port.md`, R1 L1) was trialled
-  once, on PR D's `da-review` (29 September 2026), with `worktree.baseRef` unset, so R1 L1's `"head"` is
+  once, on 29 September 2026, with `worktree.baseRef` unset, so R1 L1's `"head"` is
   still untested. It started at `main`, not the checkout's HEAD, with no
   `node_modules`, and left a harness branch to delete; the reviewer detached to the PR head by hand. It is
   not yet the rule.
@@ -333,30 +355,23 @@ why: a reviewer reading the live main checkout sees whatever the coordinator doe
 
 ## Session handoff
 
-The protocol lives in `docs/SESSION-HANDOFF.md`: the triggers, the `get_usage` checkpoints, the handoff
-prompt, the `PROGRESS.md` entry shape and structure, archiving, retired sections, and the next-session
-model and effort table. It replaces this section and the `PROGRESS.md` structure section that followed it.
-`CLAUDE.md` §Session handoff carries the always-loaded summary.
-
-**This reverses** a line that stood here until 29 September 2026: "Deliberately not adopted: per-session
-metric blocks and numeric handoff-cost thresholds", on the grounds that the source repos' own data retired
-them. It is adopted now, for three reasons. Session 10 had already recorded readings, so the blocks cost
-nothing new. PCR Formulation's 40-session record backs the numbers (`docs/research/01-pcr-workflow-port.md`
-§2 and §3). And the exit is dated: **Session 20** reviews the lines against this repo's readings, and drops
-them if they have drifted out of meaning, which is what retired them in the source repos.
+The hub's [`SESSION-HANDOFF.md`](SESSION-HANDOFF.md), with this repo's settings in
+[`SESSION-HANDOFF.local.md`](SESSION-HANDOFF.local.md): the prompt, the checks at the start of a session, one PR per
+session, the archive and the model table.
 
 ---
 
 ## Process-rule promotion
 
-A practice becomes a rule in one of these docs when it has fired **twice** on real work, and it
-becomes a _gate_ when reader discipline has demonstrably failed to hold it. The ladder:
+A practice becomes a rule in one of these docs when it has fired **twice** on real work and Alex says yes, and it
+becomes a _gate_ when reader discipline has demonstrably failed to hold it, which is his call too. A rule that every
+repo needs goes to the hub instead. The ladder:
 
 | Stage       | What it looks like                                                        | Example here                                                  |
 | ----------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Observation | noted in the session, nothing written                                     | —                                                             |
 | Recorded    | written into `PROGRESS.md` or `docs/REVIEW-PATTERNS.md` where it happened | the 4 September 2026 findings                                 |
-| Promoted    | a rule in `AGENTS.md` or `docs/*.md`                                      | this doc's review-gate order; "verify emitted CSS order"      |
+| Promoted    | a rule in `AGENTS.md` or `docs/*.md`                                      | one change in flight; "verify emitted CSS order"              |
 | Gated       | a check in `ci.yml` or a lint rule                                        | the `quality` job on Linux; `react-hooks/set-state-in-effect` |
 
 **Promotion to a gate is not a reward for importance; it is what you do when the rule cannot be
@@ -389,9 +404,11 @@ moves, the pointer and the old copy are updated in the same commit.
 
 | Fact kind                                            | Home                                                                                         | Why there                                                                                                                                                                           |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable process rules, review discipline, conventions | `docs/*.md`, `AGENTS.md`                                                                     | reviewed and versioned. `CLAUDE.md` imports `AGENTS.md` and adds only Claude-Code-only lines, not a second home                                                                     |
+| Stable process rules, review discipline, conventions | `docs/*.md`, `AGENTS.md`                                                                     | reviewed and versioned. `CLAUDE.md` only imports `AGENTS.md`, not a second home                                                                                                     |
+| Git, review and handoff rules shared by Alex's repos | the AIOS hub; its copies here are the files `.aios/lock.json` lists                          | never edited here: a change goes to the hub and comes back by a sync. What is this repo's is in the `.local.md` beside each                                                         |
 | Session state, what shipped, what is next            | `PROGRESS.md`                                                                                | read first at session start; archived to `docs/history/SESSIONS.md`                                                                                                                 |
-| Which agent reviews which path                       | the trigger table in `AGENTS.md`                                                             | grep-able from the file every session loads                                                                                                                                         |
+| Work carried but not next, and open decisions        | `docs/BACKLOG.md`                                                                            | the newest entry points to it and does not copy it                                                                                                                                  |
+| What each path risks, for a reviewer                 | `docs/DA-REVIEW.local.md` §Reviewer instructions                                             | the hub's reviewer reads it first and whole                                                                                                                                         |
 | What the extension may do                            | `public/manifest.json`                                                                       | the store and the browser read it; docs describe, the manifest enforces                                                                                                             |
 | The published version                                | the Chrome Web Store dashboard                                                               | it is not in this repo — check it, do not guess it                                                                                                                                  |
 | Default colours                                      | `src/context.tsx` (`DEFAULT_BACKGROUND` / `DEFAULT_FOREGROUND`) and `src/styles/globals.css` | two homes by necessity — they must stay in sync; only the comment in `context.tsx` guards that (the first-run e2e test reads the variable the app sets, not the stylesheet default) |
@@ -412,7 +429,9 @@ Named rather than silently dropped, so a future reader knows these were consider
 **Adopted:** this doc, `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`, `docs/DA-REVIEW.md`,
 `docs/SELF-REVIEW.md`, `docs/TESTING.md`, `docs/GIT.md`, `docs/REVIEW-PATTERNS.md`,
 `docs/RATIONALIZATIONS.md`, `docs/GLOSSARY.md`, the `PROGRESS.md` / `docs/history/SESSIONS.md` pair,
-and the three `.claude/agents/` (`da-review`, `copilot-surrogate`, `spec-grill`). **Deferred with a re-entry
+and the three `.claude/agents/` (`da-review`, `copilot-surrogate`, `spec-grill`). On 22 December 2026 the AIOS hub's
+git, review and handoff docs, its reviewer and its skills replaced this repo's own, and `copilot-surrogate` alone of
+the agents stayed. **Deferred with a re-entry
 condition, or dropped outright:**
 
 - **`docs/INDEX.md`.** It routes policy-adjacent edits against real PR history, and on
@@ -429,14 +448,18 @@ condition, or dropped outright:**
 - **`.github/copilot-instructions.md` and the Copilot / CodeRabbit review steps.** No bot reviewer
   is integrated here; `copilot-surrogate` covers the reads-HEAD-not-diff scope in-chat. Re-entry:
   if a bot reviewer is enabled, its dispatch, wait and triage mechanics belong in
-  [§The review gate](#the-review-gate--architectural--da--self--pr).
+  [§The review gate](#the-review-gate).
 - **Mutation testing.** ~~There are no unit tests to mutate; the suite is end-to-end. Re-entry: when
   the pure colour utilities in `src/utils/color-utils.ts` get unit tests, and not before.~~ They got
   them on 17 September 2026 (25 Vitest cases), so the condition is met and the decision is open.
 - **Phase Validation Protocol, auto-merge criteria, HITL trigger taxonomy.** Chief-clancy's
-  autonomous-merge apparatus. Here Alex merges — there is no autonomy to gate.
+  autonomous-merge apparatus. Here Alex merges — there is no autonomy to gate. The hub's merge policy is at
+  `observe`, which merges nothing.
+- **Review checks of the sources:** nas-stacks' watchdog-signal and deploy-reachability audits (nothing here pings a
+  watchdog; the deploy path is one manual upload), and moe's per-line convention list (ESLint, Stylelint and Prettier
+  enforce it here).
 - **`AGENTS.md` generation and sync tables.** `AGENTS.md` is the real file and
-  `CLAUDE.md` imports it: no generator, no second copy to drift, and the budget is a reviewer's `awk` line, not a CI check.
+  `CLAUDE.md` imports it: no generator, no second copy to drift, and the budget is an `awk` line the author runs, not a CI check.
 - **Task-sizing tables in LOC.** The meaningful unit here is which execution context a change
   touches, not how many lines moved; ten lines in `content.js` run in every page on the web.
 
