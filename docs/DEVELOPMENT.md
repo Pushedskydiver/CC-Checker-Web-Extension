@@ -455,6 +455,9 @@ condition, or dropped outright:**
 - **Phase Validation Protocol, auto-merge criteria, HITL trigger taxonomy.** Chief-clancy's
   autonomous-merge apparatus. Here Alex merges — there is no autonomy to gate. The hub's merge policy is at
   `observe`, which merges nothing.
+- **Review checks of the sources:** nas-stacks' watchdog-signal and deploy-reachability audits (nothing here pings a
+  watchdog; the deploy path is one manual upload), and moe's per-line convention list (ESLint, Stylelint and Prettier
+  enforce it here).
 - **`AGENTS.md` generation and sync tables.** `AGENTS.md` is the real file and
   `CLAUDE.md` imports it: no generator, no second copy to drift, and the budget is an `awk` line the author runs, not a CI check.
 - **Task-sizing tables in LOC.** The meaningful unit here is which execution context a change

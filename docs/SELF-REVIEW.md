@@ -20,7 +20,8 @@ Read this repo's [Red flags](DA-REVIEW.local.md#red-flags--stop-and-reassess) fi
 
 Every incident below is this repo's, nearly all from the verification of the Vite migration on 4 September 2026. When
 something slips past the review and CI and shows up as a broken panel on a page nobody tested, it gets a row in
-[REVIEW-ESCAPES.md](REVIEW-ESCAPES.md), and a check here on the second of its class, on Alex's yes.
+[REVIEW-ESCAPES.md](REVIEW-ESCAPES.md). The second of its class becomes a check, on Alex's yes: in
+[REVIEW-PATTERNS.md](REVIEW-PATTERNS.md), or here where it is a line-level one.
 
 **Last reviewed:** 22 December 2026, when the hub's skill took over the method.
 
