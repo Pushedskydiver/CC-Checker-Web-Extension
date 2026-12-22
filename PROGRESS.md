@@ -1,7 +1,58 @@
 # Progress
 
 Living state document: current state and what is next. Newest session first. Protocol: `docs/SESSION-HANDOFF.md`.
-Older entries: `docs/history/SESSIONS.md`.
+It holds the three newest entries. Older ones are in git history (`docs/SESSION-HANDOFF.local.md` §The backlog and the
+archive).
+
+## Session 39 — 22 December 2026 (CC-006: the hub's eighth review, landed here)
+
+**The hub's docs here are up to date with its eighth periodic review, and the session archive is deleted. The next work
+is unchanged: whether a message crosses the relay on Firefox.**
+
+Written by an AIOS session, on `docs/CC-006-hub-sync`. No code changed.
+
+### Decided
+
+- **Alex, for every repo the hub serves (22 December 2026):** the archives of old entries are deleted, since git holds
+  every line; an entry leaves `PROGRESS.md` only once it is on `main`; the hub's periodic review writes the escape rows,
+  not the author of a fix.
+- **Claude, open to Alex:** this repo's own rule that the oldest entry leaves in a session's first commit is dropped. It
+  served the archive, and the core's rule (it leaves when the fourth is written) now holds here too.
+
+### State
+
+- Synced: SESSION-HANDOFF version 13 and DA-REVIEW version 2. `docs/REVIEW-ESCAPES.md` has its first row, on #129.
+- The archive, `docs/history/SESSIONS.md`, is whole at `3146553`. Research notes that link to it keep their links.
+- **Both of Session 38's open items are done:** a new session here saw git-guard deny
+  `gh pr merge 999999 --repo nonexistent/none`, and Alex merged Dependabot #148 (`b7f0c4c`) himself.
+- Merged: #148 and #149. Uploaded to the Web Store: nothing.
+
+### In flight
+
+- Nothing.
+
+### Next
+
+1. **The relay on Firefox:** has a message crossed `background.js`'s relay? The run is item 1 of
+   [docs/BACKLOG.md](docs/BACKLOG.md)'s ports section, and its result rewrites row F2 of
+   `docs/research/03-sources/experiments.md`. Session 37's leftover review findings (item 3 there) go in the same PR.
+   It is the first ordinary change through the hub, so its entry says what the hub got in the way of.
+2. **Research 03 §Proposal,** rewritten for F5, F6 and decision (k), then grilled with `da-review:grill-design` before
+   phase 1a's first PR.
+3. **S6's local half, then the Safari steps for Alex.** Both are in the backlog.
+
+### For Alex
+
+- Optional: the open questions in [docs/BACKLOG.md](docs/BACKLOG.md).
+
+### To start
+
+- The live checks in [docs/SESSION-HANDOFF.local.md](docs/SESSION-HANDOFF.local.md). Opus 5.6 at `high` for Next 1;
+  Next 2 is design judgement, so Fable at `high`.
+
+### Data
+
+- Not a CC-Checker session, so no context or usage figure is recorded.
 
 ## Session 38 — 22 December 2026 (CC-006: this repo takes the AIOS hub)
 
@@ -147,108 +198,3 @@ not on this Mac. `npx playwright install chromium` (`AGENTS.md` §Commands), the
    replacements in five files applied in one call, and a stale target fails loudly instead of editing the wrong line.
 3. **Rewriting a sentence in a rule document strands every quote of it.** `docs/ARCHITECTURE.md`'s Firefox sentence
    was quoted twice in research 03; grep for the old words after the edit, not before.
-
-## Session 36 — 7 December 2026 (CC-007: the DA review's F5 and F6 re-runs on Firefox 159; Session 32 archived)
-
-**Two of Session 35's Firefox readings were wrong in ways that matter to the port, and one re-run script each showed
-it: after a host-permission revoke the first click shows the error popup and the second opens the checker (F5), and
-under the gesture rule `openPopup` after the awaited `setPopup` is refused (F6).** Merged by Claude: Dependabot #138
-and #142, under the delegation. This session's PR is
-[#143](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/143), not merged; [#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144) (the stylelint ignore) merged (Alex, `604c4cd`).
-
-**Setup:** #136 had merged (`522ccb7`, a merge commit, with the DA report and the surrogate confirm round's fold already
-in it), so the loading block's "one more report may be waiting, untracked" was overtaken: the tree was clean and
-`surrogate-s35-confirm.md` was committed and folded (`e8b8b2f`). `gh pr list` showed three Dependabot PRs: #138
-(chroma-js 3.3.0) and #142 (cross-spawn 7.1.2) green, #141 (the dev-dependencies group, 13 updates) red at
-`npm ci` with `ERESOLVE` (stylelint 18.1.0 against `stylelint-use-logical` 2.1.3's peer range `>= 11 < 18`).
-`gh pr merge <n> --merge --admin --delete-branch` merged #138 as `95941a0` and #142 as `a421a33`, each first time,
-with no classifier refusal (decision (j)). Remote branches: the two standing ones besides `main`, plus #141's. One worktree, the
-main checkout. Firefox 159.0. The band was 4 entries and 29,042 bytes. After `npm install` the pre-push suite was
-green on `a421a33` (`Tests  60 passed (60)`, `22 passed (10.9s)`). `get_session self`: Fable 5.2 at `high`,
-permission mode auto; `get_usage` reports a 400k window.
-
-**Done:**
-
-- **Session 32 archived** as `a57b8a9`, the branch's first commit, pushed at once: row 32 in
-  `docs/history/SESSIONS.md`, the band to 3 entries and 22,439 bytes. The one cite of its content (Session 33's
-  review bullet) points at `git show a421a33:PROGRESS.md`.
-- **The DA review's re-runs, as `49f1588`.** `da-review-s35.md`'s four MATERIAL findings, each with the falsifier
-  it named, on Firefox 159.0 from a scratchpad copy of `ff-harness/`: `s36.mjs`, `s36b.mjs`, `s36c.mjs`, run twice,
-  the second pass recorded whole in `docs/research/03-sources/s36-output.txt`.
-    - **F5 (MATERIAL 1), confirmed as the review predicted.** With `<all_urls>` revoked, a ping before any click
-      rejects; the first click's ping rejects, `error.html` opens and `captureVisibleTab` resolves; a ping after
-      that click, with no further click, resolves; the second click opens the checker. Only the listener's arrival
-      was observed, not Firefox's `activateScripts`.
-    - **F6 (MATERIAL 2), the reading reversed.** The pref `extensions.openPopupWithoutUserGesture.enabled` was set
-      `false` from the chrome context rather than in `user.js`, and a no-gesture control (rejected, "openPopup
-      requires a user gesture") showed it live. `openPopup` after an awaited `setPopup` in `onClicked`: rejected,
-      no panel. `setPopup` un-awaited then `openPopup` before any `await`: resolved, panel open. The product's
-      path on `about:blank`: no panel, and its `catch` hides why. This is 159 with the pref off, not a 140-to-148
-      binary.
-    - **The console error (MATERIAL 3) was the harness's.** `nsIScriptError` carried no source, line or stack for
-      it, so it was attributed by elimination: a caught, rejected `tabs.sendMessage` alone logs one such line; the
-      same click with the probe's listener silenced logs none; the background's `unhandledrejection` listener,
-      proved by a control, recorded nothing. Two clicks on `about:blank` each fired `onClicked`, so the popup does
-      not stay bound.
-    - **F8 (MATERIAL 4):** the row's last sentence reworded; the wrap stays required.
-    - Rewritten in place with dated notes: `experiments.md` rows F5, F6 and F8, research 03's two mechanism cells,
-      §The one design change's sentence, a second note above the experiments table, and decision (k). Session 35's
-      entry and "Updated" paragraph carry strikes.
-- **Not done:** the DA review's LOW 1 (F4's iframe half), LOW 2 (the permission and sender reads quoted where rows
-  depend on them; no pick has crossed the relay on Firefox), LOW 4 with the surrogate's LOW 4 (research 03's other
-  open rows) and its five nits; S6's local half; the Safari steps.
-- **Alex's two answers, after the interim message** ("add the stylelint ignore to dependabot.yml and lets go with
-  your recommendations on 2 and 3"):
-    - **[#144](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/144)**, `ci/CC-004-dependabot-stylelint-ignore`, `f92b3d2` and `2b8e30d`: major `stylelint` and
-      `stylelint-use-logical` bumps ignored, with the re-entry condition in the config comment and `docs/GIT.md`.
-      The plugin's own major is ignored too: its 3.0.0 (29 November) declares `> 18`, which semver reads as
-      `>=19.0.0`, so no release accepts stylelint 18 (latest 18.2.0). Suite green on `2b8e30d`. Not reviewed:
-      `copilot-surrogate` is owed for the `docs/GIT.md` paragraph (two reviewers were already running). The key is
-      the coordinator's pick, not Alex's.
-    - **The decisions, recorded in research 03 §Decisions for Alex:** (a), (b), (c), (f), (h) and (i) settled as
-      recommended, the old text struck. (d) settled in form only: the ID string is still Alex's. (e) settled only
-      for when the 99 USD is spent: the channel and iOS scope had no recommendation. (j) settled for Firefox. (k)
-      had no written recommendation when Alex answered, and the interim message listed its options without one;
-      the one recorded (`openPopup` before the first `await` on a restricted URL, README note for what stays
-      invisible, no badge) is the coordinator's, written after his answer and said so in the file.
-- **Review:** the branch diff is over 200 lines (11 files, +225/−104 at `49f1588`), so `da-review` (the confirm
-  round on its own MATERIAL folds, a fresh context) and `copilot-surrogate`, both Fable at `high`, each in its own
-  detached worktree outside the repo (`../cc-da`, `../cc-surrogate`), were dispatched at the handoff with reports
-  going to `docs/research/03-sources/da-review-s36.md` and `docs/research/03-sources/surrogate-s36.md` in the main
-  checkout. Their state at the end of the session is in loading step 1.
-- **Merged:** #138 (`95941a0`) and #142 (`a421a33`), delegated; #144 (`604c4cd`), Alex, after which `@dependabot recreate` was posted on #141. **Uploaded:** no.
-
-**Handoff facts:**
-
-- **Trigger:** 2, the soft line, crossed inside the unit in hand. The re-runs began at 134k and were read at 183k.
-- **Readings (5-hour / weekly / Fable weekly / context):**
-
-    | Moment                                          | 5-hour | Weekly | Fable weekly | Context |
-    | ----------------------------------------------- | ------ | ------ | ------------ | ------- |
-    | Start (after this doc's two first reads)        | 6%     | 9%     | 0%           | 109k    |
-    | Dependabot merged, suite green, archive pushed  | 9%     | 9%     | 1%           | 134k    |
-    | Re-runs done, three scripts                     | 13%    | 10%    | 2%           | 183k    |
-    | Rows rewritten and committed, before this entry | 16%    | 10%    | 2%           | 202k    |
-    | Both reviewers running, #144 opened             | 32%    | 12%    | 5%           | 235k    |
-
-- **Plan usage:** the 5-hour window resets at 23:00Z on 7 December; the weekly windows at 15:00Z on 11 December.
-- **Warning signs:** none new. Step 1's `get_usage` again came after `docs/SESSION-HANDOFF.md` and the loading
-  block were read. Each reviewer had its own worktree outside the repo.
-- **Clarifying question:** none asked. #141 was put to Alex in the interim message and answered.
-- **A parked item's re-entry, named as step 6 asks:** reviewing `docs/SESSION-HANDOFF.md`'s lines. The session
-  started at 109k (MCP tools alone are 26k in this app), so trigger 1's 130k was passed by the loading checks and
-  the archive, before any unit; and §1 says "the window is 1M" where `get_usage` reports 400k. Not changed here.
-
-**Major novel patterns Session 36:**
-
-1. **A negative read at one instant is not a negative.** F5's "no content script" was true when the click sent
-   its message and false a second later; F6's "the gesture survived" was read on a browser with no gesture rule.
-   Each needed one more look (a later ping) or one control (the rule switched on, and a call that must fail).
-   The review named both falsifiers; running them cost ~~one script and about 6k of context~~ three scripts, each run twice, inside the readings table's 134k to 183k (corrected 8 December 2026: Session 36's surrogate, nit 9).
-2. **On Firefox, the console's `uncaught exception: Object { message }` can be a rejection the extension caught.**
-   A rejected `tabs.sendMessage` logs it with no source, line or stack. Attribute by elimination (silence one
-   caller at a time, with a control that proves the detector works), not from the console's fields.
-3. **A pref flipped at runtime, with a control, replaces a relaunch.** `Services.prefs.setBoolPref` from the chrome
-   context plus one call that must be refused showed the pref live, and let both settings run in one launch.
-4. **Save the run's output to a file the first time.** The first pass was read in the session and piped through
-   `cut`; the rows needed evidence a reviewer could open, so every script ran again into `s36-output.txt`.

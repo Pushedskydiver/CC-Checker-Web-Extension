@@ -20,8 +20,8 @@ nobody has loaded. SELF-REVIEW owns the **line layer** — literals, hex values,
 attributes, assertion tightness, copy-paste errors.
 
 Every citation below is a CC Checker incident with its own date. A new check comes from the core's "When a fault
-gets past a review": a row in [REVIEW-ESCAPES.md](REVIEW-ESCAPES.md) for the first case, and a check on the second, on
-Alex's yes. It names the date and the failure, not a generalised principle. What the frames in Alex's other repos hold
+gets past a review": the hub's periodic review writes a row in [REVIEW-ESCAPES.md](REVIEW-ESCAPES.md) for the first
+case, and the second becomes a check, on Alex's yes. It names the date and the failure, not a generalised principle. What the frames in Alex's other repos hold
 that this one does not is in [DEVELOPMENT.md](DEVELOPMENT.md) §Not ported.
 
 **Last reviewed:** 22 December 2026, when it became the local file.
@@ -93,8 +93,8 @@ are the questions to carry through the walk:
 - **Is this machinery for a problem that has not happened?** `stylelint-order` with no order rules configured and a
   `_config/eslint.json` extending a config that was never installed both went on 4 September 2026. A new tool, config
   or abstraction cites the incident it answers.
-- **Is a struck claim being read as a live one?** Entries in `PROGRESS.md` up to Session 37, and
-  `docs/history/SESSIONS.md`, keep superseded reasoning in `~~strikethrough~~`. The `docs/*.md` rule documents are
+- **Is a struck claim being read as a live one?** Entries in `PROGRESS.md` up to Session 37 keep superseded
+  reasoning in `~~strikethrough~~`. The `docs/*.md` rule documents are
   updated in place, so a stale sentence there is a finding, not history.
 
 **For a design under a grill,** the questions are in [DEVELOPMENT.md](DEVELOPMENT.md) §Grilling a design here.

@@ -19,8 +19,8 @@ Read this repo's [Red flags](DA-REVIEW.local.md#red-flags--stop-and-reassess) fi
 (BLOCKING / MATERIAL / LOW) are in [DA-REVIEW.md](DA-REVIEW.md), "Severity".
 
 Every incident below is this repo's, nearly all from the verification of the Vite migration on 4 September 2026. When
-something slips past the review and CI and shows up as a broken panel on a page nobody tested, it gets a row in
-[REVIEW-ESCAPES.md](REVIEW-ESCAPES.md). The second of its class becomes a check, on Alex's yes: in
+something slips past the review and CI and shows up as a broken panel on a page nobody tested, the hub's
+periodic review gives it a row in [REVIEW-ESCAPES.md](REVIEW-ESCAPES.md), so the fix's author writes none. The second of its class becomes a check, on Alex's yes: in
 [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md), or here where it is a line-level one.
 
 **Last reviewed:** 22 December 2026, when the hub's skill took over the method.
