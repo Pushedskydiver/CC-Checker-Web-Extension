@@ -379,7 +379,9 @@ for it, and none of the following has been tried:
   be the first change.
 
 Edge is Chromium and loads the same zip; the restricted-URL list already includes `edge://` and Edge
-Add-ons. Firefox is not a target and nothing has been checked against it.
+Add-ons. Firefox is a target since 7 December 2026 (research 03, decision (h): Firefox first, then Safari). Nothing in
+this tree is adapted for it yet; nine experiments ran against Firefox 159.0
+(`docs/research/03-sources/experiments.md`, rows F1 to F9).
 
 ## Deliberately not changed, and what was not ported
 

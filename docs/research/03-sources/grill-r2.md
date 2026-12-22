@@ -1,4 +1,4 @@
-_Recorded verbatim from the Session 33 `spec-grill` R2 (verification) run on `6a738ac` (Fable 5.1, 17 October 2026): 0 BLOCKING, 1 MATERIAL, 2 LOW, 5 nits; nit-floor not yet. The agent had no Write tool, so the report came back as its reply. Folded in Session 33 with the coordinator's manual pass (round cap of two, `docs/DEVELOPMENT.md` §Verification rounds); see `PROGRESS.md` §Session 33._
+_Recorded verbatim from the Session 33 `spec-grill` R2 (verification) run on `6a738ac` (Fable 5.1, 17 October 2026): 0 BLOCKING, 1 MATERIAL, 2 LOW, 5 nits; nit-floor not yet. The agent had no Write tool, so the report came back as its reply. Folded in Session 33 with the coordinator's manual pass (round cap of two, `docs/DEVELOPMENT.md` §Verification rounds); see `docs/history/SESSIONS.md` row 33 (`git show 6eb0e83:PROGRESS.md` §Session 33)._
 
 SUMMARY: 0 BLOCKING, 1 MATERIAL, 2 LOW, 5 nits; nit-floor: no
 Report file: NOT WRITTEN (no Write tool in this run; harness forbids report files). Full report below.
