@@ -20,9 +20,8 @@ No code before phase 0 is done; phase 1a (Chrome, two PRs) is the first code. In
    `windowUtils.sendMouseEvent` or `EventUtils` as the other route; otherwise it stays "not established". LOW 2's
    other half: quote the permission and sender reads in the rows that rest on them. Its five nits.
 3. **`surrogate-s37-confirm.md`'s findings,** not folded in #146: LOW 2, research 03's "the two struck readings" is
-   now three strikes; LOW 4, `docs/TESTING.md` §What is not tested still calls Safari the next target, and
-   `docs/DA-REVIEW.local.md` §Permission audit still calls it a future concern and `openPopup` Chromium-only; the
-   PARTIAL, research 03 §Proposal's "since nothing automated runs it"; its six nits.
+   now three strikes; LOW 4's half in `docs/TESTING.md`, whose §What is not tested still calls Safari the next target;
+   the PARTIAL, research 03 §Proposal's "since nothing automated runs it"; its six nits.
 4. **Research 03 §Proposal, not yet rewritten for F5, F6 and its decision (k).** Under the status quo a revoked
    Firefox site needs two clicks, which shape 3 removes; (k) as settled moves `openPopup` ahead of the first `await` on
    the restricted-URL path, with a gesture-rule check on Firefox (the call shape showed no panel once in six clicks at
@@ -141,3 +140,6 @@ context on them.
   `git show 2539cfe:PROGRESS.md`, step 5(b).
 - **`CC-005` PR G,** the `deny` hook on `git commit --amend` (`docs/research/01-pcr-workflow-port.md` §8, row G; Alex
   chose `deny` in Session 13). Re-entry: an amend.
+- **Benchmarking Fable against Opus as the reviewer's model** (Alex, Session 14, then Fable 5.1 against Opus 5.5). The
+  reviewer is now the hub's, with its own pin, so a result goes to the hub. Re-entry: a reviewer miss that a different
+  model might have caught.

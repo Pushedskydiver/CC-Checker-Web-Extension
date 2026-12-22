@@ -149,10 +149,10 @@ explicit trigger phrases rather than always-on.
   `.aios/manifest.json`, `public/manifest.json`, `.github/workflows/**`): enumerate affected siblings by hand. `AGENTS.md` is
   the primary file, and `CLAUDE.md` only imports it (`@AGENTS.md`). The files `.aios/lock.json` lists are the AIOS
   hub's: never edit one here.
-- **Instruction-file budget: about 150 prose lines** for the expanded payload, this file plus the
-  `CLAUDE.md` stub. Prose lines are counted with fenced code blocks and blank lines stripped:
-  `awk '/^```/{f=!f; next} f{next} /^[[:space:]]*$/{next} {n++} END{print n}' AGENTS.md CLAUDE.md`.
-  The author runs it whenever either file is touched. A script (as PCR Formulation's
+- **Instruction-file budget: about 150 prose lines** for the expanded payload: this file, the
+  `CLAUDE.md` stub and `.claude/rules/*.md`. Prose lines are counted with fenced code blocks and blank lines stripped:
+  `awk '/^```/{f=!f; next} f{next} /^[[:space:]]*$/{next} {n++} END{print n}' AGENTS.md CLAUDE.md .claude/rules/*.md`.
+  The author runs it whenever one of them is touched. A script (as PCR Formulation's
   `docs-budget.ts`) comes back only if the budget is breached once without anyone noticing.
 
 ## Key docs

@@ -282,8 +282,8 @@ workers. `src/utils/color-utils.test.ts` is 25 Vitest cases since 17 September 2
   (`docs/BACKLOG.md`, decision (l)).
 - **Format the Markdown you touched** with `node_modules/.bin/prettier --write <file>`, and tell the reviewer of any
   table it re-padded, so the padding is not read as an edit.
-- **The instruction-file budget** (`AGENTS.md` §Process directives): run its `awk` line whenever `AGENTS.md` or
-  `CLAUDE.md` changes.
+- **The instruction-file budget** (`AGENTS.md` §Process directives): run its `awk` line whenever `AGENTS.md`,
+  `CLAUDE.md` or a file in `.claude/rules/` changes.
 - **State is recorded.** A change that closes or opens a workstream, or a decision, is in the session's `PROGRESS.md`
   entry, which rides the session's one PR (`docs/SESSION-HANDOFF.local.md`), and an item it finishes leaves
   `docs/BACKLOG.md`.

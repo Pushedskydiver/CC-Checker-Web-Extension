@@ -308,8 +308,9 @@ switches read it: `background.js`, `content.js`, and the `handleMessage` effect 
   from when git does not say: the 2.0.1 write-up first attributed it to `feat/CC-003-apca-3` (the
   nearest 2.x manifest), and Alex corrected it — APCA was never released. Write "unknown".
 - No `minimum_chrome_version` — deliberate; the build target is `browserslist` (`chrome >= 111`).
-- Safari is a future concern, not a plan: `use_dynamic_url` and `chrome.action.openPopup` are
-  Chromium-only, and nothing has been adapted.
+- Firefox, then Safari, are the next goals (Alex, 7 December 2026), and nothing has been adapted yet.
+  `use_dynamic_url` is Chromium-only in effect; `chrome.action.openPopup` exists from Safari 16
+  (`docs/ARCHITECTURE.md` §Safari and other browsers).
 
 ### Cascade and order audit
 
@@ -568,7 +569,7 @@ What each label means, and what the author does, is in the core's "Severity". Wh
 - [DEVELOPMENT.md](DEVELOPMENT.md) — the gate flow, the commands, and what was not ported
 - [TESTING.md](TESTING.md) — what the e2e suite covers and what it cannot
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — recurring findings, with their incidents
-- [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — read the review section before every pass
+- [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — read only when about to dismiss a finding
 - [CONVENTIONS.md](CONVENTIONS.md) — the conventions this checklist enforces
 - [GIT.local.md](GIT.local.md) — commit and branch rules
 - [`../.claude/agents/copilot-surrogate.md`](../.claude/agents/copilot-surrogate.md) — the

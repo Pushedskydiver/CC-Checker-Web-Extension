@@ -263,7 +263,8 @@ gh pr merge <n> --match-head-commit <sha> --merge --admin --delete-branch
 - `<sha>` is the PR's full 40-letter head: `gh pr view <n> --json headRefOid --jq .headRefOid`.
 - **git-guard checks the live PR before it lets this through:** the grant in `gitGuard.merges` in `main`'s
   `.aios/manifest.json`, every commit Dependabot's own, every check finished, `Lint, build, e2e` passed, no review
-  asking for changes, and no file that is Alex's to change.
+  asking for changes, and no file that is Alex's to change, except that a GitHub Actions bump may change
+  `.github/workflows/**` (Alex, 16 December 2026: `"actions": true` in the grant).
 - **A denial goes to Alex,** and so does a refusal by Claude Code's own permission check, which has refused this
   merge twice despite the delegation (#61, and #100 on 6 October 2026). Never look for another way round.
 - `--admin` dates from the 11 September 2026 reading of one required review; at the 29 September reading of 0 it

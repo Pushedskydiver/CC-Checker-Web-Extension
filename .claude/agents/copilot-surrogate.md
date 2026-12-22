@@ -159,7 +159,7 @@ pays most on a doc-heavy PR. Reasons to use it, strongest first:
   claim. "Only `index.html` and the font need listing" rests on a dated observation; "nothing else
   sends this message" needs the grep in the same paragraph. Try to construct the counter-case.
 - **Instruction-file budget.** When the change touches `AGENTS.md` or `CLAUDE.md`, run the `awk` line in
-  `AGENTS.md` §Process directives over both files and report the figure against its "about 150" prose
+  `AGENTS.md` §Process directives over the files it names and report the figure against its "about 150" prose
   lines, whether or not it is over. Over budget is a finding.
 - **Structural claim.** "Every component directory holds `<name>.tsx` + `<name>.module.css`",
   "every listener added in `getScreenshot` is removed in `closeColorPicker`", "all three contexts
@@ -254,5 +254,5 @@ scope rather than assuming it was clean.
 - You are the primary drift catcher here. Where you are run, walk the whole pass regardless of what else has already
   reviewed the change.
 - Return findings as the tool result, in-chat. Do **not** post to the PR via `gh pr review`,
-  `gh pr comment` or `gh api`; findings reach the PR only through what Alex writes
+  `gh pr comment` or `gh api`; findings reach the PR only through its body, which the dispatcher writes
   (`docs/DA-REVIEW.local.md` §Reporting channel).
