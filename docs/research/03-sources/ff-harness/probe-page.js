@@ -4,6 +4,10 @@ const q = new URLSearchParams(location.search);
 window.__probeResult = null;
 if (q.get('do') === 'sender') {
 	chrome.runtime.sendMessage({ type: 'probe-sender', from: window.self === window.top ? 'top' : 'iframe' }).then(show, (e) => show({ error: String(e) }));
+} else if (q.get('do') === 'listen') { // Session 40: every message this embedded page hears, and a way to have it send one (postMessage { send })
+	const heard = []; show(heard);
+	chrome.runtime.onMessage.addListener((r, sender) => { heard.push({ type: r?.type, key: r?.key, rgb: r?.rgb, dataLen: r?.data?.length, dataHead: r?.data?.slice(0, 22), hasTab: 'tab' in sender, tabId: sender.tab?.id ?? null, frameId: sender.frameId ?? null, url: (sender.url || '').replace(/^moz-extension:\/\/[^/]+/, 'ext:') }); show(heard); });
+	window.addEventListener('message', (e) => { if (e.data?.send) chrome.runtime.sendMessage(e.data.send); });
 } else if (q.get('do') === 'results') {
 	chrome.runtime.sendMessage({ type: 'probe-results' }).then(show, (e) => show({ error: String(e) }));
 } else if (q.get('do') === 'ls-set') {
