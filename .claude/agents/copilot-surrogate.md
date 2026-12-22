@@ -1,6 +1,6 @@
 ---
 name: copilot-surrogate
-description: Factual-claim reviewer for Colour Contrast Checker, mandatory wherever `AGENTS.md`'s trigger table routes to it and on any other prose change listed in this file's §Trigger (`PROGRESS.md`, config comment blocks). Reads each touched file at HEAD in full; findings in-band, never PR comments.
+description: Factual-claim reviewer for Colour Contrast Checker, optional. Use it on a doc-heavy PR, beside the one review by da-review:da-reviewer and never in its place. Reads each touched file at HEAD in full; findings in-band, never PR comments.
 tools: Read, Grep, Glob, Bash
 model: fable
 effort: high
@@ -30,8 +30,9 @@ trigger then rather than assuming it now.
 
 ## Trigger
 
-Not a discretionary judgement call. The grep-able routing table lives in `AGENTS.md` §Process
-directives and is the source of truth; in words, dispatch when any of these hold:
+Optional, and the session's call: every PR an agent opens already gets one review by the hub's
+`da-review:da-reviewer` (`docs/DEVELOPMENT.md` §The review gate), and this agent adds to it and never replaces it. It
+pays most on a doc-heavy PR. Reasons to use it, strongest first:
 
 - the change touches any `.md` file, `AGENTS.md`, `CLAUDE.md`, `README.md`,
   `PROGRESS.md`, `docs/**`, or `.claude/agents/**`;
@@ -52,7 +53,7 @@ directives and is the source of truth; in words, dispatch when any of these hold
 
 ## When invoked
 
-1. Read `docs/DA-REVIEW.md` §Claim-extraction pass and §Cross-context consistency — those are your
+1. Read `docs/DA-REVIEW.local.md` §Claim-extraction pass and §Cross-context consistency — those are your
    required disciplines and they live there. §Verification-claim audit and `docs/SELF-REVIEW.md`
    §Before you write the word verified define what counts as evidence for a "verified" sentence.
    The **duplicate-fact** and **strikethrough** passes are defined below in this file and nowhere
@@ -132,11 +133,11 @@ directives and is the source of truth; in words, dispatch when any of these hold
 - **Wiring assertion.** "The relay forwards X to the sender's tab", "the top-frame guard covers Y",
   "the effect removes its listener", "`closeChecker` tears the picker down first". Read the three
   switches and the effect end to end rather than the sentence describing them, and check the
-  message table in `docs/DA-REVIEW.md` §Cross-context consistency and the one in
+  message table in `docs/DA-REVIEW.local.md` §Cross-context consistency and the one in
   `docs/ARCHITECTURE.md` §Message flows against the code, not against each other.
 - **Behaviour claim about Chrome, the store or a build tool.** These usually cannot be grepped.
   Mark them **UNCHECKED** unless the repo itself records the observation that established them,
-  in which case cite it. The observations dated 4 September 2026 in `docs/DA-REVIEW.md`
+  in which case cite it. The observations dated 4 September 2026 in `docs/DA-REVIEW.local.md`
   §Claim-extraction pass and `docs/ARCHITECTURE.md`: unlisted subresources load with HTTP 200
   inside the iframe under `use_dynamic_url`; a `postcss-sort-media-queries` comparator returning
   NaN is a silent no-op; `document.execCommand('copy')` works in the cross-origin iframe without
@@ -193,22 +194,25 @@ grep -rnE '\b18\b' --include='*.md' . --exclude-dir=node_modules --exclude-dir=b
 Note that adding a test would silently falsify this paragraph, which is why the example is dated
 rather than written as live.
 
-**The strikethrough pass.** The convention here is split by surface. `PROGRESS.md` and
-`docs/history/SESSIONS.md` record superseded reasoning with `~~strikethrough~~` and say what
-corrected it and when (`docs/SESSION-HANDOFF.md` §5); text inside `~~...~~` there is a
+**The strikethrough pass.** The convention here is split by surface. Entries in `PROGRESS.md` up to Session 37,
+and `docs/history/SESSIONS.md`, record superseded reasoning with `~~strikethrough~~` and say what
+corrected it and when; text inside `~~...~~` there is a
 historical claim kept on purpose — being wrong is _why_ it is struck. Do not report struck text as
-false; that is the convention working. The `docs/*.md` rule documents, `AGENTS.md` and `CLAUDE.md` are living
+false; that is the convention working. A later entry is not edited after its handoff, but for one dated `Update` line
+(`docs/SESSION-HANDOFF.md` §2). The `docs/*.md` rule documents and `AGENTS.md` are living
 documents updated in place (some carry a **Last reviewed** date), so a superseded sentence there is
 rewritten, not struck. Do report:
 
-- a claim in any file that is now false and was **not** struck or rewritten when it was superseded;
+- a claim in a rule document that is now false and was **not** rewritten when it was superseded (an old entry in
+  `PROGRESS.md` or `SESSIONS.md` is a record of its date, not a live claim);
 - a strikethrough in `PROGRESS.md` or `SESSIONS.md` with no replacement next to it, which leaves the
   reader with a deletion and no answer;
 - a strikethrough whose replacement contradicts a third, unstruck statement elsewhere;
 - a correction whose date or attributed incident does not match what the rest of the repo records
   — the incidents here are all dated 4 September 2026, and a different date is either new evidence
   or a fabrication;
-- struck text inside a `docs/*.md` rule document, which is the wrong convention for that surface.
+- struck text inside a `docs/*.md` rule document, which is the wrong convention for that surface (whether a dated
+  strike should be allowed is decision (u) in `docs/BACKLOG.md`).
 
 ## Finding shape
 
@@ -228,7 +232,7 @@ scope rather than assuming it was clean.
 
 ## Key disciplines
 
-- `docs/DA-REVIEW.md` §Verify subagent claims before acting applies to you — if you cite file
+- `docs/DA-REVIEW.local.md` §Verify subagent claims before acting applies to you — if you cite file
   contents, re-read before reporting.
 - Do **not** report style preferences, writing-clarity nits, or opinions about whether a rule
   should exist. Your scope is factual claims about the repo and the system it describes, not prose
@@ -237,18 +241,18 @@ scope rather than assuming it was clean.
 - If a claim reads natural but you cannot form a query for it — genuinely semantic, historical, or
   forward-looking ("Safari, eventually") — mark it UNCHECKED rather than dismissing it silently.
 - Prose in this repo is operational. `docs/DEVELOPMENT.md` §Merged is not published and
-  `docs/GIT.md` §Releases are followed while a zip is being uploaded to the Chrome Web Store, where
+  `docs/GIT.local.md` §Releases are followed while a zip is being uploaded to the Chrome Web Store, where
   a version that is not greater than the published one is rejected and a wrong one cannot be
-  recalled; `PROGRESS.md`'s loading instructions are read cold at the start of every session.
+  recalled; the newest `PROGRESS.md` entry is read cold at the start of every session.
   Treat a factual error in any of those as at least MATERIAL, and as BLOCKING if following the
   sentence as written would upload a package, widen a permission, or push to `main`.
 - **Recompute every number the change adds** — a count, a byte or token figure, a line citation, a
   sum — with a scratch command, and first make that same command reproduce a figure the tree already
   states. A method that cannot reproduce the known figure is not evidence for the new one: report the
   gap, not a number. Adapted from PCR Formulation's `doc-checker` step 7, and aimed at the count-drift
-  family (decision (l) in `PROGRESS.md`'s loading instructions, three incidents by 22 September 2026).
-- You are the primary drift catcher here. The rest of the review stack is diff-scoped and will not
-  find what you are looking for, so run regardless of what else has already reviewed the change.
+  family (decision (l) in `docs/BACKLOG.md`, four incidents).
+- You are the primary drift catcher here. Where you are run, walk the whole pass regardless of what else has already
+  reviewed the change.
 - Return findings as the tool result, in-chat. Do **not** post to the PR via `gh pr review`,
   `gh pr comment` or `gh api`; findings reach the PR only through what Alex writes
-  (`docs/DA-REVIEW.md` §Reporting channel).
+  (`docs/DA-REVIEW.local.md` §Reporting channel).
