@@ -1,10 +1,11 @@
 # Session archive
 
-Historical one-line session headlines, and retired record blocks, compressed from `PROGRESS.md`. The full retrospective for any session
-survives in `git log -p PROGRESS.md` at that session's compression commit.
+Session entries and retired record blocks from `PROGRESS.md`. The full retrospective for a session in the table survives in
+`git log -p PROGRESS.md` at that session's compression commit.
 
-`PROGRESS.md` archives its oldest entry here once its detail band holds more than 5 sessions or exceeds 24,000
-bytes (see `docs/SESSION-HANDOFF.md` §6).
+`PROGRESS.md` holds its three newest entries; an older one moves here whole, below the retired
+sections (`docs/SESSION-HANDOFF.local.md` §The backlog and the archive). The table holds the sessions archived before
+22 December 2026, one line each.
 
 | Session | Date                 | Headline                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -63,3 +64,100 @@ The full text survives in `git log -p PROGRESS.md` at that commit, as an archive
       Dependabot's #55 brought React 19.3.0 on its own (17 September 2026).
     - **(e)** whether rebase merges are accepted — settled 17 September 2026: Alex confirmed rebase as the
       default, in use since #50 on 13 September, and #56 wrote it down.
+- **`PROGRESS.md`'s workstream, plan and loading sections**, retired on 22 December 2026 when this repo took the AIOS
+  hub's handoff shape: §Next workstreams with its dated "Updated" paragraphs, §The approved plan (CC-004), whose rows
+  1 to 11 are merged, §Row 11's slice plan, built as #126, and §Next session loading instructions with its lettered
+  decisions. What was still open moved to `docs/BACKLOG.md`. Full text: `git show dd868ca:PROGRESS.md`.
+
+## Entries moved whole
+
+Since 22 December 2026 an entry moves here verbatim, newest last.
+
+### Session 35 — 1 November 2026 (CC-007: phase 0's Firefox rows F1 to F9 run on Firefox 159; Sessions 30 and 31 archived)
+
+**Every Firefox row of phase 0 ran in one session, because the launch that blocked Session 34 needed only the session
+shell's sandbox off; the readings are in `docs/research/03-sources/experiments.md`, with a dated note above research
+03's table.** Nothing merged by Claude: Alex merged Dependabot #134 and #135 himself while the loading checks ran.
+This session's PR is [#136](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/136).
+
+**Setup:** #132 had merged (`0fae782`), so `main` held the Session 34 handoff. `gh pr list` showed #134 and #135 open
+and green; the delegated `gh pr merge 134` answered "already merged", and Alex's message "Merged dependabot PRs"
+arrived with it (`6c42f70`, `a8463b8`). The tree was clean apart from the untracked confirm report, the remote
+branches were the three standing ones, and `git worktree list` had the main checkout plus `../cc-surrogate` at
+`5efa3db`. The band was 5 entries and 31,237 bytes. After `npm install` for #135's seven bumps the pre-push suite
+was green on `a8463b8` (`Tests  60 passed (60)`, `22 passed (14.3s)`). `get_session self`: Fable 5.1 at `high`, permission mode auto.
+Firefox on this Mac is 159.0, not the 152.0.3 the handoff recorded.
+
+**Done:**
+
+- **Sessions 30 and 31 archived** as `66f2fa9`, the branch's first commit, pushed at once: rows 30 and 31 in
+  `docs/history/SESSIONS.md`; Session 30 alone left the band at 26,211 bytes, so both went, to 3 entries and
+  20,331. The one cite of Session 31's content (decision (l)'s fourth incident, loading step 7) points at
+  `git show 0fae782:PROGRESS.md`.
+- **The Session 34 confirm round** committed verbatim as `4e70daa` (4 of 4 R1 findings resolved, 2 LOW, 4 nits,
+  nit-floor), and `../cc-surrogate` removed. LOW 1 (the `data_collection_permissions` sentence in Session 34's
+  Review bullet, in `git show 6eb0e83:PROGRESS.md`, upgraded an unchecked claim to fact) was struck there with this session's F3 reading; LOW 2 (loading
+  step 1 said "fold anything it confirms") is overtaken by this block's rewrite. Its nit 1 (the "S1 to S9" sentence
+  including S6) is gone from `experiments.md`'s rewrite; nits 2 to 4 are records, left.
+- **Phase 0, Firefox, as `993f49f`.** The launch: `launch-ff.sh` through the Bash tool with
+  `dangerouslyDisableSandbox: true` had Marionette on 2828 within a second; four of Session 34's five routes ran inside
+  the sandbox, and the fifth, `open -a Firefox --args`, dropped its arguments. Firefox 159 refused the first chrome-context script until `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1` was
+  exported (the flag Session 34 wrote for 152 was never seen to work there, so whether it ever granted it is unchecked). Then `smoke.mjs` (session, `Services.appinfo.version`,
+  `Addon:Install`), `f1.mjs`, `run.mjs` (F2 to F8 and F9's write, one batched script) and `f9.mjs` (F9's read-back
+  after a relaunch, plus retests of F4, F6 and F8). The rows, in short: F1 every callback-less call a `Promise`, the
+  background a document; F2 `sender.tab` set from the iframe; F3 `use_dynamic_url` a warning; F4 `execCommand` and
+  `writeText` both work on the top-level page, the iframe half not established (a Marionette click inside the
+  embedded `moz-extension://` frame fired nothing); ~~F5 a temporary install grants `<all_urls>`, and after revoking it
+  a fresh document gets no content script while the click's `captureVisibleTab` still resolves; F6 the error popup
+  opens after the awaited `setPopup`;~~ (F5 and F6 re-run in Session 36, 7 December 2026: after a revoke the first click shows the error popup, a listener arrives after it and the second click opens the checker; under the gesture rule `openPopup` after the `await` is refused; F8's reading of the wrap is reworded too); F7 the capture is `innerWidth × devicePixelRatio` wide and the colours sample
+  exactly; F8 shape 3 works (ping rejects in 1 ms, inject 9 ms, second ping 6 ms) and a second `executeScript` on
+  the same document throws "redeclaration of let scrollStopDelay"; F9 the three keys read back after quit,
+  relaunch and reinstall, the UUID kept by `extensions.webextensions.uuids`, while an uninstall-then-reinstall in
+  one session changes it. The runner's one failure: `Addon:Uninstall` destroys tabs showing the extension's pages,
+  so `lib.mjs`'s `install` parks the tab on `about:blank` first.
+- **Not done:** S6's local half, the Safari rows, the decisions. Alex's only message this session was the Dependabot
+  one; (a) to (f) and (h) to (k) are re-asked in the closing message.
+- **Review:** the diff is over 200 lines without `package-lock.json` (`PROGRESS.md` alone is +133/−172), so
+  `copilot-surrogate` and `da-review` (both Fable, `high`, each in its own detached worktree outside the repo) were
+  dispatched at the handoff, past the soft line, with reports going to `docs/research/03-sources/surrogate-s35.md`
+  and `docs/research/03-sources/da-review-s35.md` in the main checkout, untracked. The surrogate's report arrived
+  before the session ended (~115 claims, 12 falsified; 0 BLOCKING, 3 MATERIAL, 9 LOW, 5 nits) and is committed
+  verbatim with its fold: MATERIAL 1 (the dated note had landed between research 03's table header and delimiter,
+  so the table no longer rendered) moved above the header; MATERIAL 2 (`f1.mjs` was not in the repo, so F1 was the
+  one row no committed script could have produced) copied in; MATERIAL 3 (loading step 1's re-dispatch range
+  skipped the archive commit) fixed; LOW 1, 2, 3, 5, 6, 7, 8 and 9 folded (entry count, the diff figure, the
+  README's flag, the fifth launch route, "Alex updated it", 27.0.1, the UUID sentence, the suite's printed lines);
+  LOW 4 (research 03's open rows still read as open, not rewritten in place) left to Session 36, step 5. A fresh
+  `copilot-surrogate` confirm round on the fold was dispatched to `surrogate-s35-confirm.md`; the `da-review` report arrived last (0 BLOCKING, 4 MATERIAL, 4 LOW, 5 nits, not nit-floor: F5, F6 and F8 read more than their evidence holds, each with a cheap re-run) and is committed verbatim, unfolded, at 225k; it and the confirm round are Session 36's (loading step 1). Until the re-runs, F5, F6 and F8 above are contested readings. _Re-run in Session 36; its entry has the results._
+- **Merged:** none by Claude; #134 and #135 by Alex. **Uploaded:** no.
+
+**Handoff facts:**
+
+- **Trigger:** 2, the soft line, read at 173k after the F2 to F9 batch; the reading before it was 142k after F1.
+  The unit in hand (recording the results) finished at 188k.
+- **Readings (5-hour / weekly / Fable weekly / context):**
+
+    | Moment                                    | 5-hour | Weekly | Fable weekly | Context |
+    | ----------------------------------------- | ------ | ------ | ------------ | ------- |
+    | Start (after the loading block was read)  | 13%    | 3%     | 1%           | 84k     |
+    | Smoke and F1 done                         | 19%    | 4%     | 2%           | 142k    |
+    | F2 to F9 run                              | 24%    | 5%     | 2%           | 173k    |
+    | Results recorded, before this entry       | 26%    | 5%     | 3%           | 188k    |
+    | Surrogate fold pushed, confirm dispatched | 48%    | 8%     | 7%           | 219k    |
+
+- **Plan usage:** the three Fable reviewers cost 22 points of the 5-hour window (26% to 48%). The 5-hour window resets at 05:30Z on 1 November, and the weekly windows at 15:00Z on 6 November.
+- **Warning signs:** none new. Step 1's `get_usage` came after the loading block was read (the same slip as
+  Sessions 22 to 31). Each reviewer had its own worktree outside the repo.
+- **Clarifying question:** none; Alex's mid-session message answered the Dependabot question before it was asked.
+
+**Major novel patterns Session 35:**
+
+1. **"Cannot launch" asks who the parent process is before anything else.** Session 34 (in `git show 6eb0e83:PROGRESS.md`) spent 108k of context on
+   five launch routes, four of them children of the sandboxed shell, and the log said so
+   (`sandbox_extension_issue_file_to_process`). One Bash-tool flag, `dangerouslyDisableSandbox: true`, was the
+   whole fix; Terminal.app opened from that shell inherited the sandbox too.
+2. **Batch the experiments, print compact results.** F2 to F9 cost about 30k of context for eight rows in one
+   script with one-line JSON per result; the same rows as single-result tool calls would have cost what Session
+   34's attempts did. Read the ~1.5k output, not the harness.
+3. **A browser update between sessions changes the harness's contract.** the harness was written for a flag on 152, untested there, and 159 takes an environment variable, and the handoff's "152.0.3 is installed" was stale before the session began. Read the version
+   (`firefox --version`) in the loading checks when a harness depends on it.
