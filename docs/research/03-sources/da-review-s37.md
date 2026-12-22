@@ -1,4 +1,4 @@
-_Coordinator's note (Session 37): the reviewer could not write this file, so the report below is its reply, extracted from the agent transcript verbatim from its first heading on. Its fold is in the same commit and in `PROGRESS.md` §Session 37._
+_Coordinator's note (Session 37): the reviewer could not write this file, so the report below is its reply, extracted from the agent transcript verbatim from its first heading on. Its LOW 1 and LOW 2 were folded in `825f1f4`, the rest in this report's own commit, `88de44c`; the account is in `git show dd868ca:PROGRESS.md`, §Session 37. MATERIAL 1's falsifier ran on 22 December 2026 and the relay held (`experiments.md`, row F2)._
 
 # da-review — PR #146 (`docs/CC-007-session-37`, head `5ef4eac`, base `6eb0e83`)
 

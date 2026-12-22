@@ -359,8 +359,8 @@ npx playwright install chromium     # once per machine, and again after a @playw
 
 ## Safari and other browsers
 
-Safari support (Safari Web Extensions) is the stated future goal. Nothing in the code has been adapted
-for it, and none of the following has been tried:
+Firefox, then Safari (Safari Web Extensions), are the next goals. Nothing in the code has been adapted for Safari, and
+none of the following has been tried:
 
 - `chrome.action.openPopup` exists from Safari 16 (`docs/research/03-safari-firefox-ports.md`, 17 October
   2026; this bullet said "not available" until then). `showErrorPopup` guards it with `typeof` for older

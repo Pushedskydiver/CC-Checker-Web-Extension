@@ -12,29 +12,23 @@ open. The full text is `git show dd868ca:PROGRESS.md`.
 The plan is `docs/research/03-safari-firefox-ports.md`, and its lettered decisions are its own, not the letters below.
 No code before phase 0 is done; phase 1a (Chrome, two PRs) is the first code. In order:
 
-1. **First Firefox run: has a message crossed the relay?** (`da-review-s37.md` MATERIAL 1.) Add a `do=listen` mode to
-   `probe-page.js`, have the background `tabs.sendMessage` the tab a `colorPicked`, and read whether the embedded page
-   receives it and without `sender.tab`; then, with the checker open, send `getScreenshot` from the embedded page and
-   read `[data-cc-canvas-wrapper]`'s `display`. Rewrite row F2 and the five "has not run" sentences with the result.
-2. **`da-review-s35.md`'s other LOWs.** LOW 1, a harness-layout candidate for F4's iframe half: one attempt, with
-   `windowUtils.sendMouseEvent` or `EventUtils` as the other route; otherwise it stays "not established". LOW 2's
-   other half: quote the permission and sender reads in the rows that rest on them. Its five nits.
-3. **`surrogate-s37-confirm.md`'s findings,** not folded in #146: LOW 2, research 03's "the two struck readings" is
-   now three strikes; LOW 4's half in `docs/TESTING.md`, whose §What is not tested still calls Safari the next target;
-   the PARTIAL, research 03 §Proposal's "since nothing automated runs it"; its six nits.
-4. **Research 03 §Proposal, not yet rewritten for F5, F6 and its decision (k).** Under the status quo a revoked
+1. **`da-review-s35.md`'s other LOWs.** LOW 1, a harness-layout candidate for F4's iframe half: one attempt, with
+   `windowUtils.sendMouseEvent` or `EventUtils` as the other route; otherwise it stays "not established".
+   `ElementClick` does work on the checker's own buttons, in its iframe at the foot of the page (Session 40), which fits
+   the layout candidate. LOW 2's other half: quote the permission and sender reads in the rows that rest on them. Its five nits.
+2. **Research 03 §Proposal, not yet rewritten for F5, F6 and its decision (k).** Under the status quo a revoked
    Firefox site needs two clicks, which shape 3 removes; (k) as settled moves `openPopup` ahead of the first `await` on
    the restricted-URL path, with a gesture-rule check on Firefox (the call shape showed no panel once in six clicks at
-   the default pref, and ran once under the rule). The rewrite also owes a Chrome hand check of the reorder, the
-   product's reset order on a restricted URL, whether a `149.0` floor is put to Alex instead, and whether phase 1b's
+   the default pref, and has one recorded click under the rule, of two). The rewrite also owes a Chrome hand check of the
+   reorder, the product's reset order on a restricted URL, whether a `149.0` floor is put to Alex instead, and whether phase 1b's
    definition of done uses the harness. Then grill it, before phase 1a's first PR.
-5. **S6's local half needs no Safari UI:** `xcrun safari-web-extension-packager --no-open --no-prompt` on `build/`,
+3. **S6's local half needs no Safari UI:** `xcrun safari-web-extension-packager --no-open --no-prompt` on `build/`,
    then `xcodebuild`, from a copy outside the repo. Record it in `experiments.md` with the Xcode and Safari versions.
-6. **S1 to S5 and S7 to S9 need Alex's hands** (the Develop menu, "Add Temporary Extension…"). Write the exact steps
+4. **S1 to S5 and S7 to S9 need Alex's hands** (the Develop menu, "Add Temporary Extension…"). Write the exact steps
    and the readings to take for each, as one message, rather than drive Safari. `probe-page.js` and `probe-bg.js` are
    reusable there if the build is patched the Safari way.
 
-**If a Firefox row needs re-reading:** read `firefox --version` first (159.0 at the end of Session 37), launch with the
+**If a Firefox row needs re-reading:** read `firefox --version` first (159.0 in Session 40), launch with the
 Bash tool's `dangerouslyDisableSandbox: true` (`docs/research/03-sources/ff-harness/README.md`), from a copy of
 `ff-harness/` in the scratchpad, with `node server.mjs &` first, and send each run's output to a file. Never ask Alex to
 launch it.

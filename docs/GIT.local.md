@@ -93,7 +93,7 @@ As read on 11 September 2026, the `chore/CC-004` row on 22 December. Both unmerg
 | `main`                             | Trunk; the migration merged into it on 11 September 2026 (PR #28, `08542e6`). Protected: a pull request and the `Lint, build, e2e` check; no approving review (0 on the 29 September 2026 reading).           |
 | `feat/vite-migration`              | The CRA → Vite migration, the 4 September 2026 fixes and these docs. Merged and deleted, 11 September 2026.                                                                                                   |
 | `feat/CC-003-apca-3`               | APCA contrast experiment. Pushed; last commit `chore: CC-003 - 🎨 Update app`, 13 August 2024. Needs rebasing onto post-migration `main` before it can be reviewed.                                           |
-| `chore/CC-004-copy-to-clipboard-4` | Pushed, not merged; Session 37's handoff says not to delete it.                                                                                                                                               |
+| `chore/CC-004-copy-to-clipboard-4` | Pushed, not merged; Session 37's handoff says not to delete it (`git show dd868ca:PROGRESS.md`).                                                                                                              |
 | `dependabot/*`                     | **Bot-owned.** One remote branch per open Dependabot PR (`npm_and_yarn/*`, `github_actions/*`). Never commit to them; ask the bot (`@dependabot rebase` / `recreate`) instead. See [Dependabot](#dependabot). |
 
 ### What needs a PR

@@ -299,9 +299,10 @@ of them:
   copy, both since 12 September 2026. The `CopyCta` inside `TextInput` is not: it is the same
   component with a different `value`, so the risk is low, but it is untested. Note the refused-copy
   test reaches its case by stubbing `document.execCommand` — a real refusal cause would be an
-  enterprise clipboard policy or a browser that does not implement the command (Safari, the stated
-  next target). **Not** `Permissions-Policy`: that governs `navigator.clipboard`, and the
-  `execCommand` path works in this iframe with no `allow` attribute at all.
+  enterprise clipboard policy or a browser that does not implement the command. Neither port target is known to be
+  one: on Firefox 159.0 it worked on a top-level extension page, with the iframe not established, and on Safari it
+  is untried (`docs/research/03-sources/experiments.md`, rows F4 and S4). **Not** `Permissions-Policy`: that governs
+  `navigator.clipboard`, and the `execCommand` path works in this iframe with no `allow` attribute at all.
 - **The Web Store package.** `npm run package` and what the store accepts are checked by hand.
 - **Safari.** Nothing has been adapted for it and nothing runs it.
 - **Visual regression.** No screenshots are compared; layout — including the 3-column desktop grid
