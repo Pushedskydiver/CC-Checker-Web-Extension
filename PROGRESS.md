@@ -7,7 +7,7 @@ archive).
 ## Session 40 — 22 December 2026 (CC-007: a pick crosses the relay on Firefox)
 
 **On Firefox 159.0 every message in `background.js`'s relay reaches the embedded page, and a pick completes through the
-product's own UI, with `activeTab` alone. The next work is research 03's Proposal.**
+product's own UI, with no host access on the shape 3 build. The next work is research 03's Proposal.**
 
 ### Decided
 
@@ -22,11 +22,15 @@ product's own UI, with `activeTab` alone. The next work is research 03's Proposa
   reading in row F2 of `experiments.md`. Two passes agreed. Research 03's four passages that rested on F2 are rewritten.
 - **New, and different from Chrome:** the content script's direct `colorPicked` never reached the embedded page, so on
   Firefox the relay is a pick's only route.
-- **Not covered:** a private window, a signed install, a real resize or scroll, any version but 159.0.
+- **Not covered:** the status quo build with its host access revoked, a private window, a signed install, a real resize
+  or scroll, any version but 159.0.
 - **Session 37's leftover findings** are settled; line 1 of `surrogate-s37-confirm.md` says which way each went.
 - Nothing in `src/` or `public/` changed. Merged: nothing. Uploaded to the Web Store: nothing.
-- **What the hub got in the way of:** nothing up to the review: this entry is written before it, so that the review
-  covers it. The PR's body says how the review and the gate went.
+- **Review:** `da-review:da-reviewer` on the branch before its last commit: ready, 2 LOW, both fixed in that commit and
+  checked by this session, not by a fresh context.
+- **What the hub got in the way of:** nothing was blocked up to that commit. One cost: a fix after the review moves the
+  head past the reviewed commit, and `docs/GIT.md` has git-guard ask before the PR opens, even for two LOWs. The PR's
+  body says what the gate did.
 
 ### In flight
 
