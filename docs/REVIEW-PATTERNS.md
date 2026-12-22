@@ -1,8 +1,8 @@
 # Review Patterns
 
 Defect classes that have actually occurred in this repo, each with the dated instance, how to
-detect it, and the structural fix where one exists. `.claude/agents/da-review.md` reads this file
-as part of its standard brief, alongside `docs/DA-REVIEW.md` and the `docs/CONVENTIONS.md` sections
+detect it, and the structural fix where one exists. The hub's `da-review:da-reviewer` reads this file
+on every review, alongside `docs/DA-REVIEW.md`, `docs/DA-REVIEW.local.md` and the `docs/CONVENTIONS.md` sections
 the diff touches. That instruction is best-effort — nothing mechanically enforces it.
 
 This is a **living document**, and deliberately empirical. Every entry happened here and names the
@@ -199,12 +199,10 @@ finders plus hands-on reproduction had already found everything that mattered; t
 added nothing to the list. `docs/DEVELOPMENT.md` §Scale the fan-out to the repo is the rule.
 
 - **Detect:** the agents about to be dispatched outnumber the files in `src/`; a verifier per
-  finding rather than one verification round over the diff; findings arriving faster than they can
+  finding rather than one review over the diff; findings arriving faster than they can
   be reproduced.
-- **Structural fix:** the round cap — discovery rounds until findings converge to nits, one verification
-  round with a confirm-or-disprove brief after a BLOCKING or MATERIAL fold or any code, config or test
-  fold, default cap of 2 then a manual pass. Report "nit-floor reached" honestly rather than manufacture
-  findings to prove a round ran.
+- **Structural fix:** the hub's process — one review per change, and a further round only where a fix
+  changed a decision, three at most. Zero findings is a legitimate outcome; none is manufactured to prove a round ran.
 
 ## 11. Range inputs without `min` snap to the initial value
 
@@ -248,24 +246,26 @@ the commit written to fix the previous round introduced the next round's worst f
 diagnosis is a habit, not bad code — write the narrowest change that closes a named finding, then
 claim more was checked than was run.
 
-**Not yet observed here in that form.** There has been one review round on this repo and its fixes
-have not been through a second. The nearest cousin is pattern 2: a refactor rather than a review
-fix, whose "typed" rewrite of a harmless no-op shipped the defect the no-op had been masking, with a
-type shim written to make it compile. Treat that as the warning. A fix commit deserves more review
-than the commit it fixes, not less — `docs/DEVELOPMENT.md` §Verification rounds says why the last
-discovery round is the least independent check, and `docs/SELF-REVIEW.md` says what to re-check
-after a fix lands. When the first real instance appears, replace this paragraph with it.
+**Instance (22 September 2026, PR #65).** The poor-contrast e2e test compared colour spellings, so the fix painted each
+value onto a probe and compared colours. An unparsable value then made the probe inherit the body's colour, which at the
+default pair is the expected foreground, so `notacolor` passed. The fix to a LOW had opened a hole the finding did not
+have, and only a second look at the fix saw it (Session 8 pattern 2, in `git show 2d63577^:PROGRESS.md`). Pattern 2 is
+the nearest cousin: a refactor rather than a review fix, whose "typed" rewrite of a harmless no-op shipped the defect the
+no-op had been masking.
+
+- **Detect:** after a fix, attack the fix, not only the finding: plant the wrong input again. `docs/DEVELOPMENT.md`
+  §Review rounds, fan-out and worktrees has the rule, and `docs/SELF-REVIEW.md` says what to re-check.
 
 ---
 
 ## How this file is used
 
-- `.claude/agents/da-review.md` reads this file as part of the standard review brief.
+- The hub's reviewer reads this file on every review.
   `docs/RATIONALIZATIONS.md` is consulted at a different moment — only when about to **dismiss** a
   finding.
-- Add a pattern when a class is caught on real work, with the date and the file. A second instance
-  of any n=1 entry above is the trigger to promote it.
+- A fault that got past a review is a row in `docs/REVIEW-ESCAPES.md` first. The second of its class becomes a
+  pattern here, on Alex's yes. A second instance of any n=1 entry above goes to him the same way, as a rule to promote.
 - Patterns that harden into rules move to `docs/CONVENTIONS.md`, `docs/TESTING.md` or
-  `docs/DA-REVIEW.md` and are removed from here. A pattern that has become a gate belongs in
+  `docs/DA-REVIEW.local.md` and are removed from here. A pattern that has become a gate belongs in
   neither: pattern 1 is the `quality` job, pattern 3 is two `react-hooks` rules.
 - Do not seed a pattern from a hypothetical. Unexercised is not evidence.

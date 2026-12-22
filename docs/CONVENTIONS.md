@@ -36,6 +36,7 @@ the day the CRA → Vite migration was verified end to end, and later ones carry
 | `.github/workflows/ci.yml`                                | What must be green before a merge (a required check on `main` since 11 September 2026 — see below). |
 | `docs/`                                                   | Rules and process: how work is done, reviewed, tested, released.                                    |
 | `PROGRESS.md` / `docs/history/SESSIONS.md`                | State: what is finished, what is next, how the next session loads. Never rules.                     |
+| `docs/BACKLOG.md`                                         | Work carried but not next, and decisions open for Alex.                                             |
 | `AGENTS.md` (`CLAUDE.md` imports it)                      | Only what an agent must know before touching anything; the rest is a pointer.                       |
 
 `public/manifest.json` is JSON and cannot carry a comment, so the reasoning behind every manifest
@@ -312,7 +313,7 @@ sail through `npm run build`; only the e2e suite or a manual reload would report
   project rules, then `eslint-config-prettier` last so no formatting rule fights Prettier. ESLint
   10 was tried and rejected on 4 September 2026 because `eslint-plugin-jsx-a11y` 6.10 does not
   declare it as a peer, and `eslint-plugin-react` 7.37 does not either (11 September 2026); retry
-  when both do — `docs/GIT.md` §Dependabot has the check.
+  when both do — `docs/GIT.local.md` §Dependabot has the check.
 - **`eslint-disable` is almost never the answer.** There are zero `eslint-disable`,
   `stylelint-disable`, `@ts-ignore` or `@ts-expect-error` comments in the tree (grep,
   4 September 2026). The only relaxations are in `eslint.config.mjs`, scoped to `test/**` and
@@ -334,7 +335,7 @@ npm run lint && npm run test:unit && npm run build && npm run test:e2e
 `.github/workflows/ci.yml` runs the same four on `ubuntu-latest` (plus `npm ci` and
 `npx playwright install --with-deps chromium`) on every PR and push to `main`. Its display name,
 `Lint, build, e2e`, has been a required status check on `main` since 11 September 2026 (first green
-run: PR #28). No approving review is required (`docs/GIT.md` §What actually enforces any of this).
+run: PR #28). No approving review is required (`docs/GIT.local.md` §What actually enforces any of this).
 
 Worth knowing about the members:
 
@@ -405,7 +406,7 @@ rather than implying coverage.
 - `docs/ARCHITECTURE.md` — the three execution contexts and the manifest reasoning
 - `docs/DEVELOPMENT.md` — how a change moves from edit to the Web Store
 - `docs/TESTING.md` — the e2e suite, what it proves and what it cannot
-- `docs/GIT.md` — commit format (`<type>: CC-<n> - <gitmoji> Description`) and branches
+- `docs/GIT.local.md` — commit format (`<type>: CC-<n> - <gitmoji> Description`) and branches
 - `docs/REVIEW-PATTERNS.md` — the 4 September 2026 findings these rules cite
 - `docs/RATIONALIZATIONS.md` — the excuses that precede breaking one
 - `docs/SELF-REVIEW.md` — the pass these conventions feed

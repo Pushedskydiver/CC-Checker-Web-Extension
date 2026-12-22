@@ -1,33 +1,41 @@
 # Self-Review Checklist
 
-The line-level pass, walked by the author **after** `da-review` has reported and its findings have
-been acted on, and **before** the PR is opened. Read every changed file in full — `git diff
+This repo's part of `da-review:review-change`: what the author checks and gathers as evidence here, and which reviewers
+there are. The skill holds the method and the order. Walk this **before** the independent review, and walk the changed
+lines again after its fixes. Read every changed file in full — `git diff
 main...HEAD`, or `git diff` plus `git status --short` on an uncommitted working tree — and look for
-the detail-level defects the DA pass is not shaped to catch. Read the diff, not your memory of
-writing it.
+detail-level defects. Read the diff, not your memory of writing it.
 
-Ownership split with [DA-REVIEW.md](DA-REVIEW.md):
+Ownership split with [DA-REVIEW.local.md](DA-REVIEW.local.md):
 
-- **DA-REVIEW** owns the **structural layer** — silent-failure paths in the message relay, message
+- **The review frame** owns the **structural layer** — silent-failure paths in the message relay, message
   sequencing across the three contexts, stale reasoning in comments and docs, unverified claims about
   what Chrome does.
 - **SELF-REVIEW** owns the **line layer** — a message name spelt differently in one context, a
   manifest entry the code no longer needs, a `styles.` key with no CSS behind it, a version bumped in
   one file, a test that passes before the change it claims to cover.
 
-The Red Flags list and the severity labels (BLOCKING / MATERIAL / LOW) live in
-[DA-REVIEW.md](DA-REVIEW.md) — read them first rather than duplicating them here.
+Read this repo's [Red flags](DA-REVIEW.local.md#red-flags--stop-and-reassess) first. The severity labels
+(BLOCKING / MATERIAL / LOW) are in [DA-REVIEW.md](DA-REVIEW.md), "Severity".
 
-**Adapted from the `docs/SELF-REVIEW.md` in chief-clancy, moe, nas-stacks and tamaclaude** — the
-structure and the disciplines, not the subject matter: their shell, Python, compose, monorepo and
-mutation-gate sections have no equivalent in a three-context browser extension whose tests are an
-e2e suite and 60 Vitest cases over the colour utilities, the hex-input parser and the picked-colour validator. nas-stacks attached a real incident to every rule it could; this checklist does the
-same, and every incident below is from the verification of the Vite migration on 4 September 2026.
+Every incident below is this repo's, nearly all from the verification of the Vite migration on 4 September 2026. When
+something slips past the review and CI and shows up as a broken panel on a page nobody tested, it gets a row in
+[REVIEW-ESCAPES.md](REVIEW-ESCAPES.md), and a check here on the second of its class, on Alex's yes.
 
-This is a **living document**. When something slips past DA + self-review + CI and shows up as a
-broken panel on a page nobody tested, add the specific check here the same day, with its date.
+**Last reviewed:** 22 December 2026, when the hub's skill took over the method.
 
-**Last reviewed:** 11 September 2026.
+---
+
+## Reviewers
+
+- **`da-review:da-reviewer`,** by `da-review:review-change`: the one independent review a change gets. A change that
+  touches `public/manifest.json`, page injection (`public/app/content.js`) or captured screenshots
+  (`captureVisibleTab` in `public/app/background.js`) takes the skill's deep row: it handles user data, and a bad upload
+  cannot be recalled. Without the plugin, stop and say so.
+- **`da-review:grill-design`,** for a design, before it is built
+  ([DEVELOPMENT.md](DEVELOPMENT.md#grilling-a-design-here)).
+- **`copilot-surrogate`,** this repo's own, optional, on a doc-heavy PR: it reads each touched file whole and tries to
+  falsify its factual claims.
 
 ---
 
@@ -40,7 +48,7 @@ NOTICED BUT NOT TOUCHING:
 - src/components/01-atoms/copy-cta/copy-cta.tsx imports sibling atoms relatively while
   saved-colors.tsx reaches the same tier via `~/` (unrelated to this change)
 - the loupe's 66ms scroll-stop delay in public/app/content.js is a magic number (separate change)
-→ Want me to add these to PROGRESS.md?
+→ Want me to add these to docs/BACKLOG.md?
 ```
 
 Drive-by fixes mixed into a change are harder to review, harder to revert, and hide the real defect
@@ -48,7 +56,7 @@ in noise. In a repo whose content script runs on every page the user opens, "whi
 `public/app/content.js` is expensive. Surface it and move on.
 
 The narrow exception: if the thing you noticed is **dead machinery** — a CSS class nothing composes,
-a `@value` nothing imports, a branch of a `switch` no message reaches — list it under DA's dead-code
+a `@value` nothing imports, a branch of a `switch` no message reaches — list it under the review frame's dead-code
 rule and ask. Don't silently delete it, and don't silently keep it. The 4 September 2026 sweep
 removed `.containerbleed*`, an `:export` block and an unused `@value` this way, as their own item.
 
@@ -267,9 +275,17 @@ workers. `src/utils/color-utils.test.ts` is 25 Vitest cases since 17 September 2
   `postcss.config.js` are gone; a reference to any of them is stale. Every path in prose resolves
   from the repo root, with the same prefix throughout a document.
 - **Numbers you moved are numbers you re-derived.** "18 tests", "475px", "max 5" saved pairs,
-  "chrome >= 111" — read the source, not the last doc that quoted it.
-- **`PROGRESS.md` updated.** A change that closes or opens a workstream, or changes the loading
-  instructions for the next session, edits `PROGRESS.md` in the same PR.
+  "chrome >= 111" — read the source, not the last doc that quoted it. A count is restated in several files on purpose:
+  after changing one, grep the number and its spelled-out form ("22 e2e", "twenty-two") across `AGENTS.md`,
+  `README.md`, `docs/**` and `.claude/agents/**`. It has gone stale in several files at once four times
+  (`docs/BACKLOG.md`, decision (l)).
+- **Format the Markdown you touched** with `node_modules/.bin/prettier --write <file>`, and tell the reviewer of any
+  table it re-padded, so the padding is not read as an edit.
+- **The instruction-file budget** (`AGENTS.md` §Process directives): run its `awk` line whenever `AGENTS.md` or
+  `CLAUDE.md` changes.
+- **State is recorded.** A change that closes or opens a workstream, or a decision, is in the session's `PROGRESS.md`
+  entry, which rides the session's one PR (`docs/SESSION-HANDOFF.local.md`), and an item it finishes leaves
+  `docs/BACKLOG.md`.
 - **After a rename, `grep -rn` the old name** across `src`, `public`, `test`, `docs`, `README.md`
   `AGENTS.md` and `CLAUDE.md`. It is in more places than the diff shows.
 - **When your change adds a rule, apply it to your own diff before landing**, exhaustively, as the
@@ -310,23 +326,24 @@ workers. `src/utils/color-utils.test.ts` is 25 Vitest cases since 17 September 2
 ## PR
 
 - **Title** matches a commit subject: `<type>: CC-<n> - <gitmoji> Description`, ticket key between
-  the type and the gitmoji, gitmoji copied from `docs/GIT.md`. Five commits of 17 March 2026 on the migration branch
+  the type and the gitmoji, gitmoji copied from `docs/GIT.local.md`. Five commits of 17 March 2026 on the migration branch
   dropped the gitmoji; that is drift, not a precedent.
 - **Template filled.** `PULL_REQUEST_TEMPLATE.md` at the repo root asks what kind of change, whether
   tests were added, the motivation, whether anything breaks, and the environment. Answer each
-  heading; "see commits" is not an answer. Say what changed and why, not a file listing.
+  heading; "see commits" is not an answer. Say what changed and why, not a file listing. The reviewer's `Reviewed:`
+  line goes under Summary, on a line of its own.
 - **Pre-push suite green, pasted**, in the PR body:
 
     ```bash
     npm run lint && npm run test:unit && npm run build && npm run test:e2e
     ```
 
-- **CI green** on the PR before asking for review — it is the only run on a case-sensitive
+- **CI green** on the PR before asking Alex to merge — it is the only run on a case-sensitive
   checkout, and `Lint, build, e2e` has been a required check on `main` since 11 September 2026, so
-  a red run blocks the merge button as well as the review.
-- **Alex merges.** Claude never does, and never posts review comments on the PR — findings go in
-  chat. Which merge button is Alex's call per PR; rebase is the default (`docs/GIT.md`
-  §Merge strategy).
+  a red run blocks the merge button.
+- **Alex merges.** Claude never does, apart from a delegated Dependabot PR (`docs/GIT.local.md` §Who merges), and
+  never posts review comments on the PR — findings go in chat. Which merge button is Alex's call per PR; rebase is the
+  default (`docs/GIT.local.md` §Merge strategy).
 - **Merged is not published.** If the PR is meant to ship, the version bump is in both files and
   `PROGRESS.md` says the release step is still to do.
 
@@ -350,11 +367,11 @@ Sections in the source checklists with no equivalent here, and what would bring 
 
 ## See also
 
-- [DA-REVIEW.md](DA-REVIEW.md) — the structural pass, walked first; owns Red Flags and severity
+- [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half; owns Red flags
 - [DEVELOPMENT.md](DEVELOPMENT.md) — the full gate flow, release and merge policy
 - [TESTING.md](TESTING.md) — what the e2e suite covers and what it cannot
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from
 - [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — what it sounds like when you are about to skip one
 - [CONVENTIONS.md](CONVENTIONS.md) — the conventions being checked
-- [GIT.md](GIT.md) — commit and branch format, the gitmoji table
+- [GIT.local.md](GIT.local.md) — commit and branch format, the gitmoji table
 - [ARCHITECTURE.md](ARCHITECTURE.md) — the three contexts and the message sequences
