@@ -1,4 +1,4 @@
-<!-- synced-docs: SESSION-HANDOFF version 12 -->
+<!-- synced-docs: SESSION-HANDOFF version 13 -->
 # Session handoff
 
 **The goal:** a new session can carry the work on from the newest `PROGRESS.md` entry alone, without asking Alex anything he has already decided, and without redoing work that is done.
@@ -23,7 +23,7 @@ Do not hand off for a count of tokens above load. Three limits are hard boundari
 | **The five-hour window at 85% or more** | Start no new subagent or side session. Do work that needs none and tell Alex the reset time. When the reset is near, offer to wait for it on a background timer. Otherwise write the handoff. |
 | **Either weekly figure at 85% or more** | Ask Alex before starting any subagent or side session. |
 
-Read these with `get_usage` (in the desktop app, a deferred tool: load `mcp__ccd_session_mgmt__get_usage` with ToolSearch) before starting a large piece of work or a subagent, and when the session feels long. On the CLI, ask Alex for `/usage`. There is no usage check to run at load.
+Read these with `get_usage` (in the desktop app, a deferred tool: load `mcp__ccd_session_mgmt__get_usage` with ToolSearch) when a unit of work ends, and before a batch of subagents or a side session, not before each subagent. On the CLI, ask Alex for `/usage`. There is no usage check to run at load.
 
 After an automatic compaction, re-read the newest entry and `git status` before the next step, since detail may be gone.
 
@@ -52,12 +52,12 @@ Aim for under 40 lines, not counting blank ones (AIOS's Session 269 entry, the f
 5. **Next:** an ordered list. A carried item is written by name with a pointer to its scope, never only as "see the earlier entry". Work that is not among the next few steps lives in the project's backlog file, which the local file names, and the entry points to it.
 6. **For Alex:** the open questions, each marked as blocking or optional. A fault found in a hub file is never fixed in the copy: it is named here, marked "hub fault", and Alex carries it to the hub.
 7. **To start:** what to read first, and the model and effort if they differ from the local file's default. No rule is restated here.
-8. **Lesson,** only if something went wrong that could happen again: one line, and whether it has happened before (section 6).
+8. **Lesson,** only if something went wrong that could happen again: one line saying what happened. Whether it has happened before is the periodic review's to find (section 6).
 9. **One line of data:** the context at handoff, from `get_usage`, and which boundary or limit ended the session.
 
 ## 5. Keeping the file small
 
-`PROGRESS.md` holds its three newest entries. When a fourth is written, the oldest leaves the file in the same commit. Git keeps it, and anything in it still to be done is in the backlog by then. A project whose local file names an archive file moves the entry there instead, verbatim. An archived entry is history: it is read only when a newer entry points to it, and its text is never changed.
+`PROGRESS.md` holds its three newest entries, in every repo. When a fourth is written, the oldest leaves the file in the same commit, and anything in it still to be done is in the backlog by then. An entry leaves only once it is on the default branch, because a squash merge keeps no copy of one written and removed inside the same PR; until then the file may hold more than three. No repo keeps an archive file. An entry that has left is history, read only when a newer one points to it, and git holds it: in `git log -p -- PROGRESS.md` or, where the repo once had an archive, in that file at the commit the local file names.
 
 ## 6. How work is done between handoffs
 
@@ -67,7 +67,7 @@ These are defaults with their reasons, so a session can tell when one does not a
 - **Delegate when it pays.** A subagent is worth its cost when the work needs a lot of reading the main session will not need afterwards, can run in parallel, or needs a context that did not write the change, as a review does. A small fix is cheaper done in the main session. A brief gives the goal, the reason and the done criteria, and names what must not be touched. Judge a worker by its result, the diff and the tests, not by how it worked.
 - **Check what others will act on.** A fact in a brief, an entry or a PR body is read at its source before it goes out, because the reader acts on it.
 - **Review once, at a depth the risk sets.** Finished work gets one review from a fresh context. Its fixes are checked by tests, or for a doc by re-reading each fixed line against its finding. A further round follows only where a fix changed a decision, and after three rounds the question goes to Alex. Code that guards something, such as a hook that blocks commands, earns the deepest review. A doc or a test file earns one pass.
-- **A lesson becomes a rule on its second case.** A first case is one line in the entry. On the second, propose a rule to Alex, saying where it would live. It becomes a rule on his yes. A rule that has not been needed for a long while is proposed for removal the same way.
+- **A lesson becomes a rule on its second case, and the periodic review finds it.** A session writes its lesson as one line in the entry and stops there: it searches for no earlier case and proposes no rule. The hub's periodic review reads the lessons of every repo the hub serves, and puts each second case to Alex with the rule it would become and where that would live. It becomes a rule on his yes. A rule that has not been needed for a long while is proposed for removal the same way.
 - **Session names.** A project's lead session is pinned and titled `<Project> · Main`. A session it starts is titled `<Project> · <task>`, the task in plain words, under 60 characters in all.
 - **A session chain is an option, not the default.** A coordinator that starts one worker session after another suits work that is truly long and needs no decision from Alex on the way. Alex may ask for one, or a lead may recommend one with its reason. It starts on his word.
 - **Model choice.** The local file gives the default. Use Fable when judgement matters more than volume: shaping a design or a spec before a build; the one deep review of code that guards something (git-guard, auth, data); a problem that has beaten another model twice; reviewing or changing the workflow itself. Use Opus or Sonnet for building, routine review and anything long-running. A lead may suggest a Fable session and say why; Alex starts it. This guidance is a starting point from AIOS research/240 §7, to adjust after use.

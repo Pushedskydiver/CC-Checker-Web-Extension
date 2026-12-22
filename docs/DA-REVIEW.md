@@ -1,4 +1,4 @@
-<!-- synced-docs: DA-REVIEW version 1 -->
+<!-- synced-docs: DA-REVIEW version 2 -->
 # Review frame
 
 **The goal:** a fault that would cost something is found before the change lands, by someone who did not write it, and the report says what it would cost.
@@ -110,7 +110,7 @@ The verdict is "not ready" while a BLOCKING or MATERIAL finding is neither fixed
 
 ## When a fault gets past a review
 
-The author of the fix adds a row to `docs/REVIEW-ESCAPES.md` in the same change. A reviewer who finds one says so in the report and writes nothing:
+The hub's periodic review finds these in the repo's history and adds a row for each to `docs/REVIEW-ESCAPES.md`. The author of the fix owes no row. A reviewer who finds one says so in the report and writes nothing:
 
 ```text
 | Found | PR and reviewed commit | The fault | What found it | Kind | What it became |
