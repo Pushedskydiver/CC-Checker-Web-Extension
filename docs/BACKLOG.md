@@ -125,7 +125,8 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
     - A count is restated in several files on purpose (`docs/SELF-REVIEW.md` §Claims and consistency, and
       `copilot-surrogate.md`), against rule 3. Decision (l) is close to it.
     - A rule becomes a gate only once it has been broken (`docs/DEVELOPMENT.md` §Process-rule promotion,
-      `docs/GLOSSARY.md` §Process, and `AGENTS.md` §Process directives, on the budget script), against rule 9.
+      `docs/GLOSSARY.md` §Process, `AGENTS.md` §Process directives, on the budget script, and §Deliberately not adopted
+      in `docs/GIT.local.md`, on commit subjects, and in `docs/CONVENTIONS.md`, on import tiers), against rule 9.
     - A taste-shaped rule need not be one a reviewer can tick (`docs/CONVENTIONS.md` §Authoring these rules), against
       rule 8.
     - Where past commits broke a rule, the doc calls that out as drift, with the correction (`docs/GIT.local.md`,
