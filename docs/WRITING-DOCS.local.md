@@ -23,6 +23,8 @@ there is struck through, with what replaced it beside it, as Decision 1 in
 ## What the rules use here
 
 - **Rule 10's backlog** is [BACKLOG.md](BACKLOG.md). The next few steps are in `PROGRESS.md`'s newest entry.
+- **Five rules here that go against the core** wait for the docs trim: [BACKLOG.md](BACKLOG.md), decision (v). Until
+  then the core's rule holds.
 - **The one size cap** is the instruction-file budget, in `AGENTS.md` §Process directives with the command that counts
   it.
 - **What goes in which file** is in [CONVENTIONS.md](CONVENTIONS.md) §Where a thing gets written down, and which file
