@@ -543,8 +543,7 @@ This frame owns the prose layer; [SELF-REVIEW.md](SELF-REVIEW.md) owns literals 
 - [ ] Paths and identifiers exist, in the repo's case: kebab-case, numbered tiers, `~/` alias.
 - [ ] Commit messages follow `<type>: CC-<n> - <gitmoji> Description`. Five commits of 17 March
       2026 on the migration branch dropped the gitmoji; that is drift, not a new convention.
-- [ ] Citations name sections, not line numbers; British spelling in prose while code identifiers
-      keep their existing `color` spelling.
+- [ ] Citations and spelling follow [WRITING-DOCS.local.md](WRITING-DOCS.local.md) §This repo's own rules.
 
 ---
 
