@@ -399,13 +399,13 @@ cheaper-looking wrapper.
 
 ## State-surface ownership
 
-Each fact has exactly one home. Other surfaces point at it rather than copying it; when a fact
+Each fact has one home ([`WRITING-DOCS.md`](WRITING-DOCS.md), rule 3), and the table says which it is here. When a fact
 moves, the pointer and the old copy are updated in the same commit.
 
 | Fact kind                                            | Home                                                                                         | Why there                                                                                                                                                                           |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Stable process rules, review discipline, conventions | `docs/*.md`, `AGENTS.md`                                                                     | reviewed and versioned. `CLAUDE.md` only imports `AGENTS.md`, not a second home                                                                                                     |
-| Git, review and handoff rules shared by Alex's repos | the AIOS hub; its copies here are the files `.aios/lock.json` lists                          | never edited here: a change goes to the hub and comes back by a sync. What is this repo's is in the `.local.md` beside each                                                         |
+| Git, review, handoff and doc rules of Alex's repos   | the AIOS hub; its copies here are the files `.aios/lock.json` lists                          | never edited here: a change goes to the hub and comes back by a sync. What is this repo's is in the `.local.md` beside each                                                         |
 | Session state, what shipped, what is next            | `PROGRESS.md`                                                                                | read first at session start; older entries are in git history                                                                                                                       |
 | Work carried but not next, and open decisions        | `docs/BACKLOG.md`                                                                            | the newest entry points to it and does not copy it                                                                                                                                  |
 | What each path risks, for a reviewer                 | `docs/DA-REVIEW.local.md` §Reviewer instructions                                             | the hub's reviewer reads it first and whole                                                                                                                                         |

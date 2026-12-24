@@ -417,8 +417,8 @@ whole human gate:
 
 - `AGENTS.md`, and `CLAUDE.md`, which imports it
 - `docs/**`, less the hub's copies below — this file, `ARCHITECTURE.md`, `DEVELOPMENT.md`, `TESTING.md`,
-  `CONVENTIONS.md`, `SELF-REVIEW.md`, `DA-REVIEW.local.md`, `SESSION-HANDOFF.local.md`, `REVIEW-PATTERNS.md`,
-  `RATIONALIZATIONS.md`, `GLOSSARY.md`
+  `CONVENTIONS.md`, `SELF-REVIEW.md`, `DA-REVIEW.local.md`, `SESSION-HANDOFF.local.md`, `WRITING-DOCS.local.md`,
+  `REVIEW-PATTERNS.md`, `RATIONALIZATIONS.md`, `GLOSSARY.md`
 - `.claude/agents/**` — `copilot-surrogate.md`; an agent file is executed as instructions, so a change here changes
   behaviour the way a code change does
 - `.aios/manifest.json` — which commands a session runs unasked, and which merges it may make
@@ -428,7 +428,7 @@ whole human gate:
 
 This list is the source of truth; re-check it rather than reciting it from memory. The hub's copies are not on it
 because they are never edited here: `docs/GIT.md`, `docs/SESSION-HANDOFF.md`, `docs/DA-REVIEW.md`,
-`.claude/rules/aios-hub.md`, and in `.claude/settings.json` the keys `.aios/settings.owned.json` lists. A change to
+`docs/WRITING-DOCS.md`, `.claude/rules/aios-hub.md`, and in `.claude/settings.json` the keys `.aios/settings.owned.json` lists. A change to
 one goes to the hub.
 
 ## Deliberately not adopted
