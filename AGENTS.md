@@ -124,9 +124,6 @@ names, sequences and the Safari gap list: `docs/ARCHITECTURE.md`.
 
 ## Process directives
 
-Minimal actionable rules only. Patterns and philosophy live in the on-demand docs below, loaded via
-explicit trigger phrases rather than always-on.
-
 - **TDD: vertical slices.** One test → implement → next test, never all tests first. Today that means
   one Playwright test in `test/e2e/`, or one Vitest case in `src/**/*.test.ts` — the colour
   utilities have 25 as of 18 September 2026 (`docs/TESTING.md`).
@@ -161,6 +158,7 @@ explicit trigger phrases rather than always-on.
 - **Before reviewing a PR:** read `docs/DA-REVIEW.local.md`, then `docs/DA-REVIEW.md`.
 - **Before grilling a design or building a planned item:** read `docs/DEVELOPMENT.md` §The review gate.
 - **Before writing a commit message or naming a branch:** read `docs/GIT.local.md`, then `docs/GIT.md`.
+- **Before writing or changing a doc, this file included:** read `docs/WRITING-DOCS.local.md`, then `docs/WRITING-DOCS.md`.
 - **Before writing tests:** read `docs/TESTING.md`.
 - **Before changing code style or adding a component:** read `docs/CONVENTIONS.md`.
 - **Before a design decision, or when justifying a shortcut:** read `docs/RATIONALIZATIONS.md`.

@@ -46,7 +46,9 @@ read on every review as well, because their faults show in any diff:
   type. Reading all twelve disciplines and six file-type sections up front is the checklist not getting finished.
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md): dated incidents, not principles.
 
-Read only the `docs/CONVENTIONS.md` sections the change touches.
+Read only the `docs/CONVENTIONS.md` sections the change touches. For a change to a doc, read
+[WRITING-DOCS.md](WRITING-DOCS.md) and check against it, with [WRITING-DOCS.local.md](WRITING-DOCS.local.md), which
+adds this repo's exceptions: whose each doc is, and which are let off rule 2.
 
 **Where a fault costs most, by path.** This says how hard to look. It does not say whether to review: every PR an
 agent opens gets one review ([DEVELOPMENT.md](DEVELOPMENT.md) §The review gate).
@@ -94,8 +96,8 @@ are the questions to carry through the walk:
   `_config/eslint.json` extending a config that was never installed both went on 4 September 2026. A new tool, config
   or abstraction cites the incident it answers.
 - **Is a struck claim being read as a live one?** Entries in `PROGRESS.md` up to Session 37 keep superseded
-  reasoning in `~~strikethrough~~`. The `docs/*.md` rule documents are
-  updated in place, so a stale sentence there is a finding, not history.
+  reasoning in `~~strikethrough~~`. The `docs/*.md` rule documents
+  follow rule 2 of [WRITING-DOCS.md](WRITING-DOCS.md), so a stale sentence there is a finding, not history.
 
 **For a design under a grill,** the questions are in [DEVELOPMENT.md](DEVELOPMENT.md) §Grilling a design here.
 
@@ -543,8 +545,7 @@ This frame owns the prose layer; [SELF-REVIEW.md](SELF-REVIEW.md) owns literals 
 - [ ] Paths and identifiers exist, in the repo's case: kebab-case, numbered tiers, `~/` alias.
 - [ ] Commit messages follow `<type>: CC-<n> - <gitmoji> Description`. Five commits of 17 March
       2026 on the migration branch dropped the gitmoji; that is drift, not a new convention.
-- [ ] Citations name sections, not line numbers; British spelling in prose while code identifiers
-      keep their existing `color` spelling.
+- [ ] Citations and spelling follow [WRITING-DOCS.local.md](WRITING-DOCS.local.md) §This repo's own rules.
 
 ---
 

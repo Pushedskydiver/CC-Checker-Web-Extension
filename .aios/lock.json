@@ -1,13 +1,14 @@
 {
   "hub": {
     "ref": "main",
-    "commit": "0a240e439e877b183c65463483c6776d652fbbbd"
+    "commit": "1c58d6f41f10763e8ed30ccf40f028aa435da720"
   },
   "managed": {
     ".aios/settings.owned.json": "712b66fef93d59957ce72233f0443e1393d0aa8de3db88083d73ff8fb46ae420",
     ".claude/rules/aios-hub.md": "c6ba22516089ff23b1c6ab2cc0eabbc31989ac537f94a1e8ae56bd571ceaf023",
     "docs/DA-REVIEW.md": "02463a735a5b762dac5ecb4e7b80119c27b4972d28bbfe03181ba67fc5f36e5a",
     "docs/GIT.md": "c8687fba6087e2e1352a198b45af272b788c614c411c11fd299a37701e8afdbf",
-    "docs/SESSION-HANDOFF.md": "2cb00c50de8cc8aa43994d67b27dde3c34b61b96c12b36c645cd0650ec5608bc"
+    "docs/SESSION-HANDOFF.md": "2cb00c50de8cc8aa43994d67b27dde3c34b61b96c12b36c645cd0650ec5608bc",
+    "docs/WRITING-DOCS.md": "2db487dda94ac808f92dce4716ac0a89a0662adc58d869be14dd86e9b0251437"
   }
 }

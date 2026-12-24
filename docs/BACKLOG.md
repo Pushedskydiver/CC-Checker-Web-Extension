@@ -91,7 +91,7 @@ shape with him before starting. `docs/TESTING.md` calls this "workstream 5".
 ## Decisions open for Alex
 
 The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter missing here is settled: its text is in
-`git show dd868ca:PROGRESS.md`, step 7. The next new one is (v).
+`git show dd868ca:PROGRESS.md`, step 7. The next new one is (w).
 
 - **(b)** When the sibling's five fixes start. It was "before or after `CC-004` finishes", and only row 12 is left.
 - **(f)** Whether to adopt a mutation gate, whose re-entry condition fired when the colour utilities got unit tests.
@@ -117,6 +117,20 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 - **(u)** `copilot-surrogate.md` says a superseded sentence in a `docs/*.md` rule document is rewritten, not struck, and
   reports struck text there. But `docs/GIT.local.md`, `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md`
   each strike one with a dated correction beside it. Allow a dated strike, or rewrite them?
+- **(v)** Five rules here go against `docs/WRITING-DOCS.md`. Each stays as it is until the docs trim, and the core's
+  rule holds where the two differ (Alex, 24 December 2026). At the trim, for each: name it in
+  `docs/WRITING-DOCS.local.md` as this repo's exception, with why, or cut it.
+    - A corrected definition keeps its struck text (`docs/GLOSSARY.md`, opening), against rule 2. Decision (u) is the
+      same question for three more docs.
+    - A count is restated in several files on purpose (`docs/SELF-REVIEW.md` §Claims and consistency, and
+      `copilot-surrogate.md`), against rule 3. Decision (l) is close to it.
+    - A rule becomes a gate only once it has been broken (`docs/DEVELOPMENT.md` §Process-rule promotion,
+      `docs/GLOSSARY.md` §Process, `AGENTS.md` §Process directives, on the budget script, and §Deliberately not adopted
+      in `docs/GIT.local.md`, on commit subjects, and in `docs/CONVENTIONS.md`, on import tiers), against rule 9.
+    - A taste-shaped rule need not be one a reviewer can tick (`docs/CONVENTIONS.md` §Authoring these rules), against
+      rule 8.
+    - Where past commits broke a rule, the doc calls that out as drift, with the correction (`docs/GIT.local.md`,
+      opening), against rule 2.
 - **Labels,** with no letter: `docs/GIT.local.md` §Labels set thirty human PRs as the point to reconsider, and it has
   passed. Adopt a taxonomy, or drop the condition?
 
