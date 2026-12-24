@@ -7,3 +7,4 @@ This file is the AIOS hub's, copied here byte for byte and recorded in `.aios/lo
 - Before calling a change done, use the `da-review:review-change` skill.
 - How git is used here: `docs/GIT.md`, with this repo's settings in `docs/GIT.local.md`.
 - How a session hands off: `docs/SESSION-HANDOFF.md`, with this repo's settings, the model table among them, in `docs/SESSION-HANDOFF.local.md`.
+- Before writing or changing a doc, read `docs/WRITING-DOCS.md`, with this repo's settings in `docs/WRITING-DOCS.local.md`.
