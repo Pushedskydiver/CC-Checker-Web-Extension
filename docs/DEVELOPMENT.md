@@ -124,6 +124,7 @@ Releasing, in order:
    this repo, and the store rejects a version that is not greater than the one it already has. The
    public listing page shows it without the dashboard (URL in `docs/GIT.local.md` §Releases).
 3. `npm run package`, then upload `cc-checker-<version>.zip` by hand.
+4. Once the store accepts it, tag the commit the zip was built from (`docs/GIT.local.md` §Releases).
 
 The version bump is part of a release, not of every PR — a feature PR that bumps the manifest
 version is claiming a release it cannot perform.

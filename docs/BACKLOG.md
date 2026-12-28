@@ -97,8 +97,12 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 - **(f)** Whether to adopt a mutation gate, whose re-entry condition fired when the colour utilities got unit tests.
 - **(g)** Whether to adopt `docs/INDEX.md`, whose "after roughly ten PRs" condition fired at 28 merged, 21 of them
   human-authored.
-- **(h)** Which button a delegated Dependabot merge uses. `AGENTS.md` §PR workflow and `docs/GIT.local.md` §Who merges
-  both prescribe `--merge`, written before rebase became the default. Not changed without Alex.
+- **(h)** Which merge button is the default, and so which a delegated Dependabot merge uses. Alex named rebase on
+  17 September 2026 (`b729416`), but #71, on 27 September, was the last PR to go in that way, and each since is a merge
+  commit. The Dependabot command in `AGENTS.md` §PR workflow uses `--merge`. If merge commits are the default now,
+  "rebase is the default" goes from `AGENTS.md`, `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md`,
+  and `docs/GIT.local.md` §Merge strategy names the new one. The command's `--admin` dates from when `main` required an
+  approving review, and bypasses nothing on a green run now. Not changed without Alex.
 - **(i)** `docs/TESTING.md` cites `test/e2e/fixtures.ts` by line number (28–43 and 87), which will drift the first time
   that file changes. (Its other half, the surrogate's trigger list, went with the trigger table.)
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
@@ -116,20 +120,20 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 - **(o)** `f91c844` reached `main` with 🏷️ as a `refactor` gitmoji, where the table pins ♻️. Should the table admit 🏷️
   for type-only renames? Default: a slip.
 - **(u) Settled, not yet done** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck, in every doc.
-  `docs/GIT.local.md`, `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md` still hold struck text, which
-  goes with their group. So does what still says that struck text or a doc's history is kept:
+  `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md` still hold struck text, which goes with their
+  group. So does what still says that struck text or a doc's history is kept:
   `docs/SESSION-HANDOFF.local.md` §The entry.
 - **(v) Settled, not yet done** (Alex, 28 December 2026): where a rule here went against `docs/WRITING-DOCS.md`, the
   core's rule now holds, with one exception, for code style, in `docs/WRITING-DOCS.local.md`. What is left to change, each
   with its group:
     - Struck text beside a corrected definition goes (`docs/GLOSSARY.md`, opening).
     - "A rule becomes a gate only once it has been broken" goes. A rule with no exceptions gets a check wherever one can
-      catch it (`docs/DEVELOPMENT.md` §Process-rule promotion, `docs/GLOSSARY.md` §Process, §Deliberately not adopted in
-      `docs/GIT.local.md`, on commit subjects, and in `docs/CONVENTIONS.md`, on import tiers). The checks proposed so far
-      are in `docs/research/04-docs-trim-1-loaded-files.md`, for Alex.
-    - Past commits that broke a rule are no longer called out (`docs/GIT.local.md`, opening).
-- **Labels,** with no letter: `docs/GIT.local.md` §Labels set thirty human PRs as the point to reconsider, and it has
-  passed. Adopt a taxonomy, or drop the condition?
+      catch it (`docs/DEVELOPMENT.md` §Process-rule promotion, `docs/GLOSSARY.md` §Process, and §Deliberately not
+      adopted in `docs/CONVENTIONS.md`, on import tiers). The checks proposed so far are in
+      `docs/research/04-docs-trim-1-loaded-files.md`, for Alex.
+    - Past commits that broke a rule are no longer called out (`docs/SELF-REVIEW.md` §PR).
+- **Labels,** with no letter: whether to adopt a taxonomy for PRs. There is none, and the point set to reconsider it,
+  thirty human PRs, has passed.
 
 ## Parked, with re-entry on pain (Alex, Session 29)
 
