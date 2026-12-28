@@ -101,9 +101,8 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   both prescribe `--merge`, written before rebase became the default. Not changed without Alex.
 - **(i)** `docs/TESTING.md` cites `test/e2e/fixtures.ts` by line number (28–43 and 87), which will drift the first time
   that file changes. (Its other half, the surrogate's trigger list, went with the trigger table.)
-- **(l)** The "N Vitest cases" staleness. Counts restated in several files have gone stale four times (22 → 25,
-  25 → 36, 20 → 21 e2e, and `docs/TESTING.md:12` in #126), and a sweep's own grep missed two. Derive the count from
-  the script's or CI's output, or accept the drift?
+- **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
+  the number out. `AGENTS.md` is done; the other docs follow with their group of the docs trim (`CC-008`).
 - **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
   history shows the 18th (`4799394`): `README.md`, `docs/CONVENTIONS.md`, `docs/GLOSSARY.md`, `docs/DEVELOPMENT.md` and
   `docs/SELF-REVIEW.md`. Two passages in `docs/TESTING.md` put 17 September beside the 25 in a sentence that is
@@ -114,23 +113,18 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   nothing on that branch.
 - **(o)** `f91c844` reached `main` with 🏷️ as a `refactor` gitmoji, where the table pins ♻️. Should the table admit 🏷️
   for type-only renames? Default: a slip.
-- **(u)** `copilot-surrogate.md` says a superseded sentence in a `docs/*.md` rule document is rewritten, not struck, and
-  reports struck text there. But `docs/GIT.local.md`, `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md`
-  each strike one with a dated correction beside it. Allow a dated strike, or rewrite them?
-- **(v)** Five rules here go against `docs/WRITING-DOCS.md`. Each stays as it is until the docs trim, and the core's
-  rule holds where the two differ (Alex, 24 December 2026). At the trim, for each: name it in
-  `docs/WRITING-DOCS.local.md` as this repo's exception, with why, or cut it.
-    - A corrected definition keeps its struck text (`docs/GLOSSARY.md`, opening), against rule 2. Decision (u) is the
-      same question for three more docs.
-    - A count is restated in several files on purpose (`docs/SELF-REVIEW.md` §Claims and consistency, and
-      `copilot-surrogate.md`), against rule 3. Decision (l) is close to it.
-    - A rule becomes a gate only once it has been broken (`docs/DEVELOPMENT.md` §Process-rule promotion,
-      `docs/GLOSSARY.md` §Process, `AGENTS.md` §Process directives, on the budget script, and §Deliberately not adopted
-      in `docs/GIT.local.md`, on commit subjects, and in `docs/CONVENTIONS.md`, on import tiers), against rule 9.
-    - A taste-shaped rule need not be one a reviewer can tick (`docs/CONVENTIONS.md` §Authoring these rules), against
-      rule 8.
-    - Where past commits broke a rule, the doc calls that out as drift, with the correction (`docs/GIT.local.md`,
-      opening), against rule 2.
+- **(u) Settled, not yet done** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck, in every doc.
+  `docs/GIT.local.md`, `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md` still hold struck text, which
+  goes with their group.
+- **(v) Settled, not yet done** (Alex, 28 December 2026): where a rule here went against `docs/WRITING-DOCS.md`, the
+  core's rule now holds, with one exception, for code style, in `docs/WRITING-DOCS.local.md`. What is left to change, each
+  with its group:
+    - Struck text beside a corrected definition goes (`docs/GLOSSARY.md`, opening).
+    - "A rule becomes a gate only once it has been broken" goes. A rule with no exceptions gets a check wherever one can
+      catch it (`docs/DEVELOPMENT.md` §Process-rule promotion, `docs/GLOSSARY.md` §Process, §Deliberately not adopted in
+      `docs/GIT.local.md`, on commit subjects, and in `docs/CONVENTIONS.md`, on import tiers). The checks proposed so far
+      are in `docs/research/04-docs-trim-1-loaded-files.md`, for Alex.
+    - Past commits that broke a rule are no longer called out (`docs/GIT.local.md`, opening).
 - **Labels,** with no letter: `docs/GIT.local.md` §Labels set thirty human PRs as the point to reconsider, and it has
   passed. Adopt a taxonomy, or drop the condition?
 

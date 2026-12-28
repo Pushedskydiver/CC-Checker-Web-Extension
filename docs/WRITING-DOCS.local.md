@@ -14,17 +14,21 @@ reads":
 - **`CODE_OF_CONDUCT.md`, `PULL_REQUEST_TEMPLATE.md`** and the issue template in `.github/ISSUE_TEMPLATE/` are for
   contributors.
 
-## Design records that keep their history
+## Where this repo differs from the core
 
-`docs/research/`, whose three proposals each open by saying they are a record, not instructions. A reversed decision
-there is struck through, with what replaced it beside it, as Decision 1 in
-[02-workflow-optimisation.md](research/02-workflow-optimisation.md) is.
+- **Rule 8, for code style only.** `CONVENTIONS.md` may hold a rule that rests on judgement, such as when a comment
+  earns its length, because rewording it so that it can be ticked would lose what it asks for. Every other rule here
+  can be checked (Alex, 28 December 2026).
+
+Nothing here keeps its history. That covers `docs/research/` too, and struck-through text: "I'm happy for docs to be
+trimmed even if history is lost" (Alex, 28 December 2026). A research record goes once its work is finished, its answer
+is in a live doc with the reason, and nothing still runs or loads it. Alex approves the list first (the core's rule 4).
 
 ## What the rules use here
 
 - **Rule 10's backlog** is [BACKLOG.md](BACKLOG.md). The next few steps are in `PROGRESS.md`'s newest entry.
-- **The rules here that go against the core** wait for the docs trim: [BACKLOG.md](BACKLOG.md), decision (v). Until
-  then the core's rule holds.
+- **Docs that still go against the core** are being brought into line, one group at a time, under `CC-008`. Until
+  then the core's rule holds: [BACKLOG.md](BACKLOG.md), decisions (l), (u) and (v).
 - **The one size cap** is the instruction-file budget, in `AGENTS.md` §Process directives with the command that counts
   it.
 - **What goes in which file** is in [CONVENTIONS.md](CONVENTIONS.md) §Where a thing gets written down, and which file
