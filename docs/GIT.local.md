@@ -114,11 +114,10 @@ Alex merges human PRs. No session merges, approves or comments on one. The one e
 
 ## Merge strategy
 
-All three buttons are on, and Alex picks one for each PR. He named rebase the default on 17 September 2026, but
-every PR since #71 on 27 September has been a merge commit: decision (h) in [BACKLOG.md](BACKLOG.md).
+All three buttons are on, and Alex picks one for each PR. A merge commit is the default (Alex, 28 December 2026).
 
-- **Rebase** replays each commit onto `main`, with its own body and a new hash.
 - **A merge commit** keeps the branch's commits and hashes, under one with the PR's title and body.
+- **Rebase** replays each commit onto `main`, with its own body and a new hash.
 - **Squash** makes one commit with the PR's title and body, and drops the branch commits' own, so it is not the only
   button. If `git log --oneline main` stops reading as a list of changes, turn off both others.
 

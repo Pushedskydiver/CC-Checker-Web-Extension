@@ -29,7 +29,7 @@ reaches users_; everything keyed to npm publishing or container deploys is named
 4. **Push and open the PR.** CI runs `quality` on Linux — the only case-sensitive checkout in the
    loop. Watch it.
 5. **Alex merges.** Claude never merges a human PR; green Dependabot PRs are delegated
-   (`docs/GIT.local.md` §Who merges). Which button is his call per PR; rebase is the default
+   (`docs/GIT.local.md` §Who merges). Which button is his call per PR; a merge commit is the default
    (`docs/GIT.local.md` §Merge strategy).
 6. **(Release only) `npm run package`, then upload the zip in the Web Store dashboard.** Merged is
    not published — [§Merged is not published](#merged-is-not-published).
@@ -256,8 +256,8 @@ adds to the skill:
 
 - **A choice that is Alex's stops the worker:** a permission, a manifest entry, a dependency, a release, a policy line
   or a ticket key.
-- **One green commit per slice.** The red run goes in the report and is never committed, so a rebase merge replays no
-  red commit onto `main`.
+- **One green commit per slice.** The red run goes in the report and is never committed, so no red commit
+  reaches `main`.
 - **A mutation table** for every behaviour change or guarded refactor in `src/**` or `public/app/**`
   ([`TESTING.md`](TESTING.md#the-mutation-table)).
 - **A fresh worktree has no `node_modules`:** run `npm ci` before any other command there.

@@ -12,6 +12,7 @@ and its pull request waits for Alex to merge it. Groups 4 to 6 are not started.*
   Judgement rules are allowed for code style only. History goes from every doc.
 - **Alex, 28 December 2026:** the trim may edit `docs/ARCHITECTURE.md` and `docs/TESTING.md`, although
   `chore/CC-004-copy-to-clipboard-4` changes them too. Keep that branch.
+- **Alex, 28 December 2026:** a merge commit is the default button, not a rebase. Every live doc says so.
 - **Claude, open to Alex:** the lists and these handoffs are `docs/research/04-docs-trim-*`.
 
 ## State
@@ -45,7 +46,6 @@ pull request. The prompt audit is for groups 1 and 2 only, so the later groups d
 
 ## For Alex
 
-- Decision (h) in `docs/BACKLOG.md`: which merge button is the default. Five docs wait on the answer.
 - Optional: which of the eight proposed checks in group 1's list to build.
 
 ## To start
