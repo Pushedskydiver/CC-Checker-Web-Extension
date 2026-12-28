@@ -2,7 +2,8 @@
 
 For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched.
 
-**Group 1, the files every session loads, is trimmed and in a pull request. Groups 2 to 6 are not started.**
+**Group 1, the files every session loads, is trimmed, committed and pushed. It has had no independent review, and its pull
+request is not open. Groups 2 to 6 are not started.**
 
 ## Decided
 
@@ -17,19 +18,24 @@ For the next session of this trim. It is a side session's file, so `PROGRESS.md`
 
 ## In flight
 
-- This session's pull request, on `docs/CC-008-trim-loaded-files`, for Alex to merge. Its worktree is
-  `CC-Checker-docs-trim`, beside the checkout. Remove both once it has merged.
+- **The review and the pull request for group 1.** The branch is `docs/CC-008-trim-loaded-files`, cut from `e599335`, and
+  its worktree is `CC-Checker-docs-trim`, beside the checkout. Remove both once the pull request has merged.
 
 ## Next
 
-1. **Group 2:** `.claude/agents/copilot-surrogate.md`, 18,218 bytes, its description first. Two of its lines cite
+1. **Finish group 1,** in the worktree above. Dispatch `da-review:da-reviewer` once, by the `da-review:review-change`
+   skill, on the range `e599335..HEAD`, and ask it to read the removed lines of the diff and not only the list: each
+   removed rule has a row, each shortened rule kept its conditions, and each moved one is pointed to from where it is
+   needed. Give it Alex's decisions above. Settle its findings, then open the pull request with its `Reviewed:` line. No
+   other group starts in that session unless its context is still short.
+2. **Group 2:** `.claude/agents/copilot-surrogate.md`, 18,218 bytes, its description first. Two of its lines cite
    decisions (l) and (u), now settled in `docs/BACKLOG.md`. nas-stacks has one of 10,565 to compare.
-2. **Group 3, one session each:** `docs/DA-REVIEW.local.md` (43,740), then `docs/GIT.local.md` (33,930). Each ends under
+3. **Group 3, one session each:** `docs/DA-REVIEW.local.md` (43,740), then `docs/GIT.local.md` (33,930). Each ends under
    8,000 bytes, or `docs/WRITING-DOCS.local.md` says why not. `docs/SESSION-HANDOFF.local.md` is under already; its
    prompt, start checks, entry and guard sections are the lead's.
-3. **Groups 4 and 5:** the other docs, largest first. `docs/BACKLOG.md` decisions (l), (u), (v), (i) and (m) say what is
+4. **Groups 4 and 5:** the other docs, largest first. `docs/BACKLOG.md` decisions (l), (u), (v), (i) and (m) say what is
    already known to be wrong in them.
-4. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
+5. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
    Each deletion goes to Alex as a list first.
 
 ## For Alex
@@ -46,4 +52,5 @@ For the next session of this trim. It is a side session's file, so `PROGRESS.md`
 
 ## Data
 
-- The context guard spoke at 213,221 tokens. The first mark ended the session, at the end of its group.
+- The context guard spoke twice: its first line at 213,221 tokens, its second at 243,808. The second ended the session
+  before the review.
