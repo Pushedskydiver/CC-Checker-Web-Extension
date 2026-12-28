@@ -21,7 +21,7 @@ reaches users_; everything keyed to npm publishing or container deploys is named
 
 1. **Make the change.** One thing at a time — [§One change in flight](#one-change-in-flight).
    Branch `<type>/CC-<n>[-short-slug]`, commits `<type>: CC-<n> - <gitmoji> Description`
-   (`docs/GIT.local.md`).
+   (`AGENTS.md` §Commit format, with the types in `docs/GIT.local.md`).
 2. **Run the gates** — [§The commands](#the-commands). All four, not just the one that covers
    the file you touched.
 3. **Review gate** — grill the design if it needs one, build, read your own diff, then one independent
@@ -29,7 +29,7 @@ reaches users_; everything keyed to npm publishing or container deploys is named
 4. **Push and open the PR.** CI runs `quality` on Linux — the only case-sensitive checkout in the
    loop. Watch it.
 5. **Alex merges.** Claude never merges a human PR; green Dependabot PRs are delegated
-   (`docs/GIT.local.md` §Who merges). Which button is his call per PR; rebase is the default
+   (`docs/GIT.local.md` §Who merges). Which button is his call per PR; a merge commit is the default
    (`docs/GIT.local.md` §Merge strategy).
 6. **(Release only) `npm run package`, then upload the zip in the Web Store dashboard.** Merged is
    not published — [§Merged is not published](#merged-is-not-published).
@@ -124,6 +124,7 @@ Releasing, in order:
    this repo, and the store rejects a version that is not greater than the one it already has. The
    public listing page shows it without the dashboard (URL in `docs/GIT.local.md` §Releases).
 3. `npm run package`, then upload `cc-checker-<version>.zip` by hand.
+4. Once the store accepts it, tag the commit the zip was built from (`docs/GIT.local.md` §Releases).
 
 The version bump is part of a release, not of every PR — a feature PR that bumps the manifest
 version is claiming a release it cannot perform.
@@ -255,8 +256,8 @@ adds to the skill:
 
 - **A choice that is Alex's stops the worker:** a permission, a manifest entry, a dependency, a release, a policy line
   or a ticket key.
-- **One green commit per slice.** The red run goes in the report and is never committed, so a rebase merge replays no
-  red commit onto `main`.
+- **One green commit per slice.** The red run goes in the report and is never committed, so no red commit
+  reaches `main`.
 - **A mutation table** for every behaviour change or guarded refactor in `src/**` or `public/app/**`
   ([`TESTING.md`](TESTING.md#the-mutation-table)).
 - **A fresh worktree has no `node_modules`:** run `npm ci` before any other command there.

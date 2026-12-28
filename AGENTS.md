@@ -61,8 +61,8 @@ Alex's Mac alone, and it does not catch a merge through `gh api` or another rout
 Branch protection on `main` requires a pull request and a green `Lint, build, e2e` check, and no approving review:
 there is no second human reviewer, so review is the hub's reviewer plus Alex's own pass. The protection
 does not bind Alex's own login, which a session here uses, so never push to `main`. The default merge button is
-rebase, which re-hashes every commit, so cite PR numbers rather than branch hashes. Merged is not published:
-`npm run package` and a manual Chrome Web Store upload are a separate step that only Alex takes.
+a merge commit, but a rebase or a squash re-hashes every commit, so cite PR numbers rather than branch hashes. Merged is
+not published: `npm run package` and a manual Chrome Web Store upload are a separate step that only Alex takes.
 
 ## Architecture
 

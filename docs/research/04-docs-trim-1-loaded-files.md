@@ -86,7 +86,8 @@ None is built. Each would hold a rule that only the text holds now.
 5. **The three-column layout appears at a wide window.** An e2e test, which catches a reversed CSS order.
 6. **The instruction budget holds.** A CI step runs the `awk` line and fails above 150. The hub's agent-docs-lint already
    warns above 150, on Alex's Mac only, and leaves out `.claude/rules/`.
-7. **Commit subjects follow the format.** A CI step over the branch's commits, leaving out Dependabot's.
+7. **Commit subjects and the PR title follow the format.** A CI step over the branch's commits and the title, leaving out
+   Dependabot's. A merge commit puts the title on `main`.
 8. **The default colours match.** A unit test compares the two in `src/context.tsx` with the two in
    `src/styles/globals.css`.
 

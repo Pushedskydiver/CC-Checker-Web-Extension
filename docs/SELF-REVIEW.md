@@ -343,8 +343,8 @@ workers. `src/utils/color-utils.test.ts` is 25 Vitest cases since 17 September 2
   checkout, and `Lint, build, e2e` has been a required check on `main` since 11 September 2026, so
   a red run blocks the merge button.
 - **Alex merges.** Claude never does, apart from a delegated Dependabot PR (`docs/GIT.local.md` §Who merges), and
-  never posts review comments on the PR — findings go in chat. Which merge button is Alex's call per PR; rebase is the
-  default (`docs/GIT.local.md` §Merge strategy).
+  never posts review comments on the PR — findings go in chat. Which merge button is Alex's call per PR; a merge
+  commit is the default (`docs/GIT.local.md` §Merge strategy).
 - **Merged is not published.** If the PR is meant to ship, the version bump is in both files and
   `PROGRESS.md` says the release step is still to do.
 
@@ -374,5 +374,5 @@ Sections in the source checklists with no equivalent here, and what would bring 
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from
 - [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — what it sounds like when you are about to skip one
 - [CONVENTIONS.md](CONVENTIONS.md) — the conventions being checked
-- [GIT.local.md](GIT.local.md) — commit and branch format, the gitmoji table
+- [GIT.local.md](GIT.local.md) — branches, and the commit types with their gitmoji
 - [ARCHITECTURE.md](ARCHITECTURE.md) — the three contexts and the message sequences
