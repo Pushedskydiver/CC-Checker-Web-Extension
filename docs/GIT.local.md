@@ -46,7 +46,7 @@ it needs the merge-commit button: a rebase meets the conflict again.
 
 ## Commit messages
 
-The format is in `AGENTS.md` §Commit format.
+The format is in `AGENTS.md` §Commit format. The type leads so that `git log --grep '^fix:'` works.
 
 ### Types
 
@@ -145,7 +145,7 @@ The steps are in [DEVELOPMENT.md](DEVELOPMENT.md#merged-is-not-published). Only 
 
 - **The published version** is on the
   [public listing](https://chromewebstore.google.com/detail/colour-contrast-checker/nmmjeclfkgjdomacpcflgdkgpphpmnfe).
-- **Tag the commit the zip was built from, not the merge,** once the store accepts the upload.
+- **Tag the commit the zip was built from, once the store accepts the upload,** not when the pull request merges.
 
 ```bash
 git tag -a v<version> <sha> -m "Chrome Web Store <version>"
