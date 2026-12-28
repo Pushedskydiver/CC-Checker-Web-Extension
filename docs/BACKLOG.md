@@ -103,6 +103,8 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   that file changes. (Its other half, the surrogate's trigger list, went with the trigger table.)
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
   the number out. `AGENTS.md` is done; the other docs follow with their group of the docs trim (`CC-008`).
+  `docs/SELF-REVIEW.md` §Claims and consistency and `copilot-surrogate.md` still say that a count is restated on
+  purpose, which goes too.
 - **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
   history shows the 18th (`4799394`): `README.md`, `docs/CONVENTIONS.md`, `docs/GLOSSARY.md`, `docs/DEVELOPMENT.md` and
   `docs/SELF-REVIEW.md`. Two passages in `docs/TESTING.md` put 17 September beside the 25 in a sentence that is

@@ -140,8 +140,8 @@ names, sequences and the Safari gap list: `docs/ARCHITECTURE.md`.
 
 `.claude/rules/aios-hub.md` says when to read the git, handoff and doc-writing docs. The rest:
 
-- **At session start:** read `PROGRESS.md` for the current state and next steps. Carried work and open decisions
-  are in `docs/BACKLOG.md`.
+- **At session start:** read `PROGRESS.md` for the current state and next steps, then run the checks in
+  `docs/SESSION-HANDOFF.local.md` §At the start of a session. Carried work and open decisions are in `docs/BACKLOG.md`.
 - **Before opening a PR:** read `docs/SELF-REVIEW.md`.
 - **Before reviewing a PR:** read `docs/DA-REVIEW.local.md`, then `docs/DA-REVIEW.md`.
 - **Before grilling a design or building a planned item:** read `docs/DEVELOPMENT.md` §The review gate. The rest of
