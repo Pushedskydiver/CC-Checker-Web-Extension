@@ -249,7 +249,7 @@ The re-entry condition set here, thirty human PRs, is met: 93 of the 115 merged 
 ### Who merges
 
 Alex merges human PRs. Claude Code never merges those, never approves, and does not post review
-comments on the PR — review findings come back in chat (`docs/DA-REVIEW.local.md` §Reporting channel), and Alex
+comments on the PR — review findings come back in chat (`AGENTS.md` §Process directives), and Alex
 owns the PR's audit trail.
 
 **Delegated exception (Alex, 11 September 2026; kept on 16 December 2026):** Dependabot PRs with a green

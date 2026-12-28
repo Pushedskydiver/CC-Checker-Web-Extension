@@ -15,8 +15,8 @@ Ownership split with [DA-REVIEW.local.md](DA-REVIEW.local.md):
   manifest entry the code no longer needs, a `styles.` key with no CSS behind it, a version bumped in
   one file, a test that passes before the change it claims to cover.
 
-Read this repo's [Red flags](DA-REVIEW.local.md#red-flags--stop-and-reassess) first. The severity labels
-(BLOCKING / MATERIAL / LOW) are in [DA-REVIEW.md](DA-REVIEW.md), "Severity".
+Read [DA-REVIEW.md](DA-REVIEW.md), "Red flags", first. The severity labels (BLOCKING / MATERIAL / LOW) are in the same
+doc, "Severity".
 
 Every incident below is this repo's, nearly all from the verification of the Vite migration on 4 September 2026. When
 something slips past the review and CI and shows up as a broken panel on a page nobody tested, the hub's
@@ -57,8 +57,8 @@ in noise. In a repo whose content script runs on every page the user opens, "whi
 `public/app/content.js` is expensive. Surface it and move on.
 
 The narrow exception: if the thing you noticed is **dead machinery** — a CSS class nothing composes,
-a `@value` nothing imports, a branch of a `switch` no message reaches — list it under the review frame's dead-code
-rule and ask. Don't silently delete it, and don't silently keep it. The 4 September 2026 sweep
+a `@value` nothing imports, a branch of a `switch` no message reaches — list it, as `docs/DA-REVIEW.md` says
+under "Code nothing uses any more", and ask. Don't silently delete it, and don't silently keep it. The 4 September 2026 sweep
 removed `.containerbleed*`, an `:export` block and an unused `@value` this way, as their own item.
 
 ---
@@ -368,7 +368,7 @@ Sections in the source checklists with no equivalent here, and what would bring 
 
 ## See also
 
-- [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half; owns Red flags
+- [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half
 - [DEVELOPMENT.md](DEVELOPMENT.md) — the full gate flow, release and merge policy
 - [TESTING.md](TESTING.md) — what the e2e suite covers and what it cannot
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from
