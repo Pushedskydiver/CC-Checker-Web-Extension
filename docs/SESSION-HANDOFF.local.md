@@ -8,7 +8,23 @@ repository, and reaches the copy by a sync. The protocol this replaced on 22 Dec
 
 ## Limits
 
-The core's section 1, unchanged (Alex, 22 December 2026).
+The core's section 1 (Alex, 22 December 2026), with one change: the context guard's two marks, below, come before its
+300,000 tokens (Alex, 28 December 2026).
+
+## The context guard's two marks
+
+The hub's context guard adds a line to the context as the session passes each of two marks, once. It speaks in a
+session begun after its install in the primary checkout, where `claude plugin list` shows `context-guard@aios-hub`.
+
+- **When the first line comes, at 210,000 tokens,** finish the unit of work in progress and start no other.
+- **When the second comes, at 240,000 tokens,** hand off now: finish the step in progress and write the handoff.
+  Carrying on past the second line is Alex's to allow.
+- **If a reading of the usage is past a mark and no line has come,** act as if it had. The line can come two calls
+  late. If it has still not come after two more calls, at least one of them with a tool, and the session began after
+  the install, tell Alex that the guard was silent.
+
+This overrides the core's "Do not hand off for a count of tokens above load". How the guard works, and how to see
+whether it spoke, is in the AIOS repository, `hub/plugins/context-guard/README.md`.
 
 ## Handoff prompt
 
