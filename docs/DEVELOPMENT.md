@@ -21,7 +21,7 @@ reaches users_; everything keyed to npm publishing or container deploys is named
 
 1. **Make the change.** One thing at a time — [§One change in flight](#one-change-in-flight).
    Branch `<type>/CC-<n>[-short-slug]`, commits `<type>: CC-<n> - <gitmoji> Description`
-   (`docs/GIT.local.md`).
+   (`AGENTS.md` §Commit format, with the types in `docs/GIT.local.md`).
 2. **Run the gates** — [§The commands](#the-commands). All four, not just the one that covers
    the file you touched.
 3. **Review gate** — grill the design if it needs one, build, read your own diff, then one independent

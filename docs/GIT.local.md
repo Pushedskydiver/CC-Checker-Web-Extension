@@ -1,7 +1,6 @@
 # Git conventions: CC-Checker's settings
 
 For whoever commits, opens a pull request or releases here. The core, [GIT.md](GIT.md), is changed in the AIOS hub.
-`AGENTS.md`, always loaded, has the commit format and the pull request commands.
 
 ## How a change reaches `main`
 
@@ -11,8 +10,7 @@ By a pull request into `main`. Alex merges it ([Who merges](#who-merges)), which
 ## What actually enforces any of this
 
 - **Branch protection on `main`** requires a pull request and a green `Lint, build, e2e` (`ci.yml`'s job `quality`). It
-  requires no approving review and no up-to-date branch, and blocks force-pushes and deletion. It does not bind an
-  admin, which Alex's login is.
+  requires no approving review and no up-to-date branch, and blocks force-pushes and deletion.
 - **git-guard** (the core's "What is enforced") sees Claude Code sessions on Alex's Mac alone. The merge policy in
   `.aios/manifest.json` is at `observe`, which merges nothing.
 - **Nothing checks a commit subject, a branch name or a PR title.**
@@ -27,7 +25,7 @@ By a pull request into `main`. Alex merges it ([Who merges](#who-merges)), which
 
 Only Alex assigns one. The sibling web app numbers its own `CC-<n>` keys, so the same key there is other work.
 
-- `CC-002`: the rgb options, then the move to Vite. `CC-003`: the APCA experiment.
+- `CC-001`: the 2024 refactor. `CC-002`: the rgb options, then the move to Vite. `CC-003`: the APCA experiment.
 - `CC-004`: code quality, and Dependabot's config. `CC-005`: the port of the PCR Formulation workflow.
 - `CC-006`: the workflow research, the AIOS hub's adoption, and each sync of its files.
 - `CC-007`: the Firefox and Safari ports, one key for both. `CC-008`: the docs trim.
@@ -48,7 +46,7 @@ it needs the merge-commit button: a rebase meets the conflict again.
 
 ## Commit messages
 
-The format is in `AGENTS.md` §Commit format. The type leads so that `git log --grep '^fix:'` works.
+The format is in `AGENTS.md` §Commit format.
 
 ### Types
 
@@ -91,8 +89,9 @@ What each heading of `PULL_REQUEST_TEMPLATE.md` wants:
 
 - **Kind of change:** the commit type and the ticket key.
 - **Tests:** the cases added or changed, or why none. `docs/TESTING.md` lists what the suite cannot reach.
-- **Summary:** why this shape and not the obvious one, and a reading order. Then the reviewer's `Reviewed:` line, on a line
-  of its own and outside any comment, each finding with what became of it, and who checked the fixes.
+- **Summary:** why this shape and not the obvious one, what was tried and was wrong, and a reading order. Then the
+  reviewer's `Reviewed:` line, on a line of its own and outside any comment, each finding with what became of it, and who
+  checked the fixes.
 - **Breaking change:** what an installed user would notice: a permission, `minimum_chrome_version`, a `localStorage` key.
 - **Other information:** Node and Chrome versions, the pre-push suite's result, and that the merge publishes nothing.
 
@@ -102,18 +101,20 @@ None to set. Whether to adopt any is Alex's open question ([BACKLOG.md](BACKLOG.
 
 ### Who merges
 
-Alex merges human PRs. No session merges, approves or comments on one. The one exception (Alex, 11 September 2026, kept on
+Alex merges human PRs. No session merges, approves or comments on one. The one exception (Alex, 11 September and
 16 December 2026) is a Dependabot PR with a green `Lint, build, e2e`, by the command in `AGENTS.md` §PR workflow.
 
 - Run it from the checkout, with no `cd` before it. git-guard first checks the live PR against `gitGuard.merges` in
-  `main`'s `.aios/manifest.json`, and a denial says why.
+  `main`'s `.aios/manifest.json`, and a denial says why. Read the job's log before you run it: green proves that it ran,
+  not that it covers the bump.
 - **These go to Alex:** a denial, a refusal by Claude Code's own permission check, a red run, a conflict Dependabot cannot
   rebase, and a major that `.github/dependabot.yml` holds back. Never look for another way round.
-- When a bump makes an indirect dependency direct, ask what its next major does to the code that calls it.
+- When a change makes an indirect dependency direct, ask what its next major does to the code that calls it: Dependabot
+  will offer that major, and it can merge green.
 
 ## Merge strategy
 
-All three buttons are enabled, and Alex picks one for each PR. He named rebase the default on 17 September 2026, but
+All three buttons are on, and Alex picks one for each PR. He named rebase the default on 17 September 2026, but
 every PR since #71 on 27 September has been a merge commit: decision (h) in [BACKLOG.md](BACKLOG.md).
 
 - **Rebase** replays each commit onto `main`, with its own body and a new hash.
@@ -134,8 +135,8 @@ Where a local branch's tip is not the merged head, say what has not landed when 
 git cherry origin/main <branch>           # "-" has an equivalent on main, "+" does not
 ```
 
-Look at each `+` before deleting anything. `git diff` against `main` cannot tell you, since it differs once a later PR
-touches the same files.
+Look at each `+` before deleting anything, and never script the deletion: one mistyped argument loses unmerged work.
+`git diff` against `main` cannot tell you, since it differs once a later PR touches the same files.
 
 Then run `npm ci` and the pre-push suite on the updated `main`, a combination no branch's run has checked.
 
@@ -145,8 +146,7 @@ The steps are in [DEVELOPMENT.md](DEVELOPMENT.md#merged-is-not-published). Only 
 
 - **The published version** is on the
   [public listing](https://chromewebstore.google.com/detail/colour-contrast-checker/nmmjeclfkgjdomacpcflgdkgpphpmnfe).
-- **Tag the commit the zip was built from, once the store accepts the upload.** The tag is a fact about the store, so it
-  does not go on the merge.
+- **Tag the commit the zip was built from, not the merge,** once the store accepts the upload.
 
 ```bash
 git tag -a v<version> <sha> -m "Chrome Web Store <version>"

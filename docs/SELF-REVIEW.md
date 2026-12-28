@@ -374,5 +374,5 @@ Sections in the source checklists with no equivalent here, and what would bring 
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from
 - [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — what it sounds like when you are about to skip one
 - [CONVENTIONS.md](CONVENTIONS.md) — the conventions being checked
-- [GIT.local.md](GIT.local.md) — commit and branch format, the gitmoji table
+- [GIT.local.md](GIT.local.md) — branches, and the commit types with their gitmoji
 - [ARCHITECTURE.md](ARCHITECTURE.md) — the three contexts and the message sequences

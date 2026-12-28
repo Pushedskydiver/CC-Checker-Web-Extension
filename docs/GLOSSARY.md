@@ -139,4 +139,4 @@ than porting it hollow.
 - `docs/DA-REVIEW.md`, `docs/DA-REVIEW.local.md` and `docs/SELF-REVIEW.md` — the review vocabulary in use
 - `docs/DEVELOPMENT.md` — gates, release, merge policy, what was not ported
 - `docs/SESSION-HANDOFF.md` and `docs/SESSION-HANDOFF.local.md` — when to hand off, the entry shape, where old entries are
-- `docs/GIT.local.md` — commit and branch format, blast-radius docs
+- `docs/GIT.local.md` — branches, commit types, who merges, the release tag
