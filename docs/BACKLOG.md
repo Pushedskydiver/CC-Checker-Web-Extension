@@ -117,9 +117,8 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   for type-only renames? Default: a slip.
 - **(u) Settled, not yet done** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck, in every doc.
   `docs/GIT.local.md`, `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md` still hold struck text, which
-  goes with their group. So does what still says that struck text or a doc's history is kept: `docs/DA-REVIEW.local.md`
-  §Reviewer instructions ("let off rule 2", and struck `PROGRESS.md` entries), and `docs/SESSION-HANDOFF.local.md` §The
-  entry.
+  goes with their group. So does what still says that struck text or a doc's history is kept:
+  `docs/SESSION-HANDOFF.local.md` §The entry.
 - **(v) Settled, not yet done** (Alex, 28 December 2026): where a rule here went against `docs/WRITING-DOCS.md`, the
   core's rule now holds, with one exception, for code style, in `docs/WRITING-DOCS.local.md`. What is left to change, each
   with its group:

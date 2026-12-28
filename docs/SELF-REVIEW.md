@@ -15,8 +15,8 @@ Ownership split with [DA-REVIEW.local.md](DA-REVIEW.local.md):
   manifest entry the code no longer needs, a `styles.` key with no CSS behind it, a version bumped in
   one file, a test that passes before the change it claims to cover.
 
-Read this repo's [Red flags](DA-REVIEW.local.md#red-flags--stop-and-reassess) first. The severity labels
-(BLOCKING / MATERIAL / LOW) are in [DA-REVIEW.md](DA-REVIEW.md), "Severity".
+Read [DA-REVIEW.md](DA-REVIEW.md), "Red flags", first. The severity labels (BLOCKING / MATERIAL / LOW) are in the same
+doc, "Severity".
 
 Every incident below is this repo's, nearly all from the verification of the Vite migration on 4 September 2026. When
 something slips past the review and CI and shows up as a broken panel on a page nobody tested, the hub's
@@ -368,7 +368,7 @@ Sections in the source checklists with no equivalent here, and what would bring 
 
 ## See also
 
-- [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half; owns Red flags
+- [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half
 - [DEVELOPMENT.md](DEVELOPMENT.md) — the full gate flow, release and merge policy
 - [TESTING.md](TESTING.md) — what the e2e suite covers and what it cannot
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from

@@ -70,7 +70,7 @@ case-insensitive filesystem plus `core.ignorecase=true` hid it from `git status`
 alike. A fresh clone on Linux, reproduced on a case-sensitive APFS image, failed with
 `UNRESOLVED_IMPORT` and 21 TS2307 errors: the branch would have failed its first CI run on its first
 push, after months of green local builds. Fixed by `git rm -r --cached src/components && git add
-src/components` and `core.ignorecase=false`; see `docs/DA-REVIEW.local.md` §Case-sensitivity audit.
+src/components` and `core.ignorecase=false`; see `docs/REVIEW-PATTERNS.md`, pattern 1.
 
 **What to do instead.** A green build on a Mac is not evidence for a case-sensitive checkout. Before
 any push that touches paths, this must print nothing:
@@ -103,7 +103,7 @@ compares, look at the output, not the types. Within each module `768px` must pre
 grep -o '@media[^{]*' build/assets/*.css
 ```
 
-`docs/DA-REVIEW.local.md` §Cascade and order audit exists because of this entry.
+`docs/REVIEW-PATTERNS.md`, pattern 2, is the same incident.
 
 ### "The type-checker would have caught it."
 
@@ -120,7 +120,7 @@ the same thing.
 
 **What to do instead.** Know what the checker proves: the _shape_ of a CSS-module import, not its
 keys, and path resolution on _this_ filesystem. For a class, grep the module; for a path, `ls` it
-(`docs/DA-REVIEW.local.md` §CSS Modules).
+(`docs/SELF-REVIEW.md` §CSS accuracy).
 
 ---
 
@@ -218,7 +218,7 @@ attributes on one element, and each of these was a relationship between elements
 not made the work smaller, only invisible.
 
 **What to do instead.** Here accessibility is the feature, so it ships in the same slice as the
-component; `docs/DA-REVIEW.local.md` §React components and context walks the relationships the linter
+component; `docs/SELF-REVIEW.md` §React accuracy walks the relationships the linter
 cannot. If a deferral is genuinely necessary, write it as `NOTICED BUT NOT TOUCHING` in the PR
 (`docs/SELF-REVIEW.md`) with a re-entry condition, not as a private intention.
 

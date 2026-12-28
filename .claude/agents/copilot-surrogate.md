@@ -44,8 +44,8 @@ touched, so a reviewer who reads only the diff misses it. Finding those is your 
   `engines.node`; `browserslist` and any doc that restates it.
 - **Dates and incidents.** A date, or the incident a sentence names, must match git and the other docs that give it.
 - **Wiring.** Read both message switches, in `background.js` and `content.js`, and the effect in
-  `src/hooks/useColorPicked.ts`, from end to end. Check the message tables in `docs/DA-REVIEW.local.md`
-  §Cross-context consistency and `docs/ARCHITECTURE.md` §Message flows against the code, not against each other.
+  `src/hooks/useColorPicked.ts`, from end to end. Check the message table in
+  `docs/ARCHITECTURE.md` §Message flows against the code.
 - **What Chrome, Safari, the store or a build tool does.** Mark it UNCHECKED unless the repo records a dated observation
   of it, and then cite that. `docs/ARCHITECTURE.md` holds most of them. A sentence that states an unrecorded one as fact
   is a finding.
