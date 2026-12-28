@@ -57,8 +57,8 @@ in noise. In a repo whose content script runs on every page the user opens, "whi
 `public/app/content.js` is expensive. Surface it and move on.
 
 The narrow exception: if the thing you noticed is **dead machinery** — a CSS class nothing composes,
-a `@value` nothing imports, a branch of a `switch` no message reaches — list it under the review frame's dead-code
-rule and ask. Don't silently delete it, and don't silently keep it. The 4 September 2026 sweep
+a `@value` nothing imports, a branch of a `switch` no message reaches — list it, as `docs/DA-REVIEW.md` says
+under "Code nothing uses any more", and ask. Don't silently delete it, and don't silently keep it. The 4 September 2026 sweep
 removed `.containerbleed*`, an `:export` block and an unused `@value` this way, as their own item.
 
 ---

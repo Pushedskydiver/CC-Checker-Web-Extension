@@ -16,8 +16,9 @@ touched, so a reviewer who reads only the diff misses it. Finding those is your 
 ## What to do
 
 1. Read `docs/DA-REVIEW.local.md` §Claim-extraction pass, §Cross-context consistency, §Verification-claim audit and
-   §Severity labels, and `docs/SELF-REVIEW.md` §Before you write the word verified. They hold the kinds of claim to look
-   for, what counts as evidence and what each label means. This file adds to them.
+   §Severity labels, then `docs/DA-REVIEW.md`, "A claim that something was verified" and "Severity", and
+   `docs/SELF-REVIEW.md` §Before you write the word verified. They hold the kinds of claim to look for, what counts as
+   evidence and what each label means. This file adds to them.
 2. List the change's files with `git diff <base>...<head> --name-status`, in the worktree and for the range you were
    given, or for `main...HEAD` where you are if you were given none. Run every later command in that worktree too. If the
    list is empty, return that and stop: you have the wrong tree or range, not a clean change. Leave out
@@ -43,8 +44,8 @@ touched, so a reviewer who reads only the diff misses it. Finding those is your 
 - **Pairs that nothing links.** `version` in `package.json` and `public/manifest.json`; the Node version in `.nvmrc` and
   `engines.node`; `browserslist` and any doc that restates it.
 - **Dates and incidents.** A date, or the incident a sentence names, must match git and the other docs that give it.
-- **Wiring.** Read both message switches, in `background.js` and `content.js`, and the effect in
-  `src/hooks/useColorPicked.ts`, from end to end. Check the message table in
+- **Wiring.** Read both message switches, in `background.js` and `content.js`, the effect in
+  `src/hooks/useColorPicked.ts`, and `src/utils/parse-picked-color.ts`, from end to end. Check the message table in
   `docs/ARCHITECTURE.md` §Message flows against the code.
 - **What Chrome, Safari, the store or a build tool does.** Mark it UNCHECKED unless the repo records a dated observation
   of it, and then cite that. `docs/ARCHITECTURE.md` holds most of them. A sentence that states an unrecorded one as fact
@@ -89,7 +90,7 @@ Severity: BLOCKING | MATERIAL | LOW
 Class: <one of: factual-claim-against-code / duplicate-fact-drift / stale-quantifier / version-pair-drift / superseded-claim / internal-contradiction / unverified-verification-claim / reader-precision / terminology / link-integrity / external-behaviour / other>
 ```
 
-- **Severity.** §Severity labels says what each label means. Some docs are followed step by step:
+- **Severity.** `docs/DA-REVIEW.md`, "Severity", says what each label means. Some docs are followed step by step:
   `docs/DEVELOPMENT.md` §Merged is not published, `docs/GIT.local.md` §Releases, and the newest `PROGRESS.md` entry. An
   error there is at least MATERIAL. It is BLOCKING if following it would upload a package, widen a permission or push to
   `main`, since an upload cannot be recalled.

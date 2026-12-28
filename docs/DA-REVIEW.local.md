@@ -1,7 +1,7 @@
 # Review frame: CC-Checker's settings
 
-The local half of [DA-REVIEW.md](DA-REVIEW.md), the AIOS hub's core, which is never edited here. Its
-readers are the hub's reviewer, and `copilot-surrogate`, which is sent to four of its sections.
+The local half of [DA-REVIEW.md](DA-REVIEW.md), the AIOS hub's core. Its readers are the hub's
+reviewer, and `copilot-surrogate`, which is sent to four of its sections.
 
 **Why a review matters here:** what is merged is later uploaded by hand to the Chrome Web Store, and then runs on every
 page its users visit. A bad release is undone only by another upload.
@@ -24,7 +24,8 @@ and the matching ones of [CONVENTIONS.md](CONVENTIONS.md). For a doc, read [WRIT
   reaches it. Read §Cross-context consistency, §The plain-JS extension scripts, and [SELF-REVIEW.md](SELF-REVIEW.md)
   §Extension accuracy and §Security and privacy.
 - **`src/**`:** the controls of an accessibility tool, and all colour state. Read §React and CSS, and SELF-REVIEW
-  §React accuracy and §CSS accuracy. For anything that sends or receives a message, §Cross-context consistency too.
+  §React accuracy, §CSS accuracy and §Security and privacy. For anything that sends or receives a message, §Cross-context
+  consistency too.
 - **`vite.config.ts`:** a rewrite that type-checks can change what is emitted. Compare `build/` before and after, not
   the config.
 - **`test/**`, `src/**/*.test.ts` and the two test configs:** a test that proves less than its name says. Read
@@ -77,9 +78,10 @@ The core says what evidence a claim needs. What passes for evidence here and is 
 
 ## Cross-context consistency
 
-The extension is three programs that agree by string. The contract is the table in `docs/ARCHITECTURE.md` §Message flows,
-and three places read the `type`: a switch in `background.js`, a switch in `content.js`, and an `if` in the effect in
-`src/hooks/useColorPicked.ts`. Search all three for each `type` the change adds, removes or renames, and check that:
+The extension is three programs that agree by string. The contract is the table in `docs/ARCHITECTURE.md` §Message flows.
+`background.js` and `content.js` each switch on the `type`; `src/hooks/useColorPicked.ts` and
+`src/utils/parse-picked-color.ts` each test it. Search `src`, `public/app` and `test` for each `type` the
+change adds, removes or renames, and check that:
 
 - each message still has a receiver, spelt the same way. An unknown `type` falls through `default:` and nothing says so;
 - a new handler in `src/` says whether it takes the relay or the direct copy, and checks its payload as
@@ -99,7 +101,7 @@ and three places read the `type`: a switch in `background.js`, a switch in `cont
 ## The manifest
 
 - Any addition to `permissions`, `host_permissions`, `optional_permissions` or `web_accessible_resources` is BLOCKING
-  until the PR body argues for it. Every page can fetch a listed resource, and so detect the extension by it.
+  until the PR body argues for it. Only what the host page itself fetches needs listing.
 - `use_dynamic_url` stays, `matches` is the same in both places, and `run_at` stays `document_idle`, which the e2e `page`
   fixture relies on.
 - Each path exists in that case and has no `./` prefix, and each icon is the size its key says, 128 included. The store
