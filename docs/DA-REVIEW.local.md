@@ -93,7 +93,7 @@ and three places read the `type`: a switch in `background.js`, a switch in `cont
 - Each `chrome.*` promise has a `.catch` or a `try`, with a comment saying why the failure can be tolerated.
 - An API that may be missing is guarded with `typeof`. Where something is done and undone later, the undoing is
   scheduled before the step that can throw, as `showErrorPopup` does.
-- Each node added to the page has a `data-cc-*` attribute and a `cc`-prefixed class, and goes in `closeChecker`.
+- Each node added to the page has a `data-cc-*` attribute and goes in `closeChecker`. Each class starts with `cc`.
 - A newly restricted scheme is in `RESTRICTED_URL_PATTERNS` and in the e2e test that classifies them.
 
 ## The manifest
