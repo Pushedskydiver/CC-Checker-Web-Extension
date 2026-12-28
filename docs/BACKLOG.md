@@ -102,9 +102,9 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 - **(i)** `docs/TESTING.md` cites `test/e2e/fixtures.ts` by line number (28–43 and 87), which will drift the first time
   that file changes. (Its other half, the surrogate's trigger list, went with the trigger table.)
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
-  the number out. `AGENTS.md` is done; the other docs follow with their group of the docs trim (`CC-008`).
-  `docs/SELF-REVIEW.md` §Claims and consistency and `copilot-surrogate.md` still say that a count is restated on
-  purpose, which goes too.
+  the number out. `AGENTS.md` and `copilot-surrogate.md` are done; the other docs follow with their group of the docs
+  trim (`CC-008`). `docs/SELF-REVIEW.md` §Claims and consistency still says that a count is restated on purpose, which
+  goes too.
 - **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
   history shows the 18th (`4799394`): `README.md`, `docs/CONVENTIONS.md`, `docs/GLOSSARY.md`, `docs/DEVELOPMENT.md` and
   `docs/SELF-REVIEW.md`. Two passages in `docs/TESTING.md` put 17 September beside the 25 in a sentence that is
@@ -118,8 +118,8 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 - **(u) Settled, not yet done** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck, in every doc.
   `docs/GIT.local.md`, `docs/DEVELOPMENT.md`, `docs/SELF-REVIEW.md` and `docs/GLOSSARY.md` still hold struck text, which
   goes with their group. So does what still says that struck text or a doc's history is kept: `docs/DA-REVIEW.local.md`
-  §Reviewer instructions ("let off rule 2", and struck `PROGRESS.md` entries), `docs/SESSION-HANDOFF.local.md` §The
-  entry, and `copilot-surrogate.md`, the strikethrough pass.
+  §Reviewer instructions ("let off rule 2", and struck `PROGRESS.md` entries), and `docs/SESSION-HANDOFF.local.md` §The
+  entry.
 - **(v) Settled, not yet done** (Alex, 28 December 2026): where a rule here went against `docs/WRITING-DOCS.md`, the
   core's rule now holds, with one exception, for code style, in `docs/WRITING-DOCS.local.md`. What is left to change, each
   with its group:
