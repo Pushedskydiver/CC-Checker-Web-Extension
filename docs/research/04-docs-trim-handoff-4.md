@@ -1,9 +1,9 @@
-# Docs trim: handoff from session 3, 28 December 2026
+# Docs trim: handoff from session 4, 28 December 2026
 
-For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched. It replaces the second
+For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched. It replaces the third
 session's handoff.
 
-**Group 1 is merged. Group 2, the agent file, is trimmed and pushed, and has had no review. Its pull request is not open.
+**Group 1 is merged. Group 2, the agent file, is trimmed and reviewed, and its pull request waits for Alex to merge it.
 Groups 3 to 6 are not started.**
 
 ## Decided
@@ -15,9 +15,7 @@ Groups 3 to 6 are not started.**
 ## State
 
 - What changed in group 2, and what catches each cut rule now: [the list](04-docs-trim-2-agent-files.md).
-- Not checked: the trimmed agent has not been run, and no fresh context has read the removed lines.
-- The context guard spoke, in a session started in the primary checkout: its first line at 234,949 tokens and its second
-  at 241,904. The `claude-api` skill and its audit guide came just before, and are long.
+- Not checked: the trimmed agent has not been run. Its first run will be on the next doc-heavy pull request that uses it.
 
 ## In flight
 
@@ -26,18 +24,15 @@ Groups 3 to 6 are not started.**
 
 ## Next
 
-1. **Finish group 2:** `da-review:review-change` on the branch. The review reads the removed lines
-   (`git diff origin/main...HEAD`) against the list, and takes the row in `docs/REVIEW-ESCAPES.md` and each pattern in
-   `docs/REVIEW-PATTERNS.md`, and says what still catches it. Fix, then open the pull request.
-2. **Group 3, one session each:** `docs/DA-REVIEW.local.md` (43,740), then `docs/GIT.local.md` (34,022). Each ends under
+1. **Group 3, one session each:** `docs/DA-REVIEW.local.md` (43,740), then `docs/GIT.local.md` (34,022). Each ends under
    8,000 bytes, or `docs/WRITING-DOCS.local.md` says why not. The agent file now relies on four sections by name:
    §Claim-extraction pass, §Cross-context consistency and §Verification-claim audit in the first, and
    `docs/SELF-REVIEW.md` §Before you write the word verified. Keep them, or change the agent with them.
    `docs/SESSION-HANDOFF.local.md` is under already; its prompt, start checks, entry and guard sections are the lead's.
-3. **Groups 4 and 5:** the other docs, largest first. `docs/BACKLOG.md` decisions (l), (u), (v), (i) and (m), and
+2. **Groups 4 and 5:** the other docs, largest first. `docs/BACKLOG.md` decisions (l), (u), (v), (i) and (m), and
    [group 1's list](04-docs-trim-1-loaded-files.md), "Found, for a later group", say what is already known to be wrong in
    them.
-4. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
+3. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
    Each deletion goes to Alex as a list first.
 
 Each group: the three passes in the brief, a list file of its own, one review that reads the removed lines, then its

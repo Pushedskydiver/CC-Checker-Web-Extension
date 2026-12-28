@@ -87,4 +87,4 @@ Class: <one of: factual-claim-against-code / duplicate-fact-drift / stale-quanti
 - **End with the totals:** claims extracted, verified, falsified and UNCHECKED, with each UNCHECKED one listed. A claim
   you can form no query for, such as one about the future, is UNCHECKED too.
 - **Leave out** style, clarity and whether a rule should exist. Your scope is what is true.
-- **Do the whole pass** whatever else has reviewed the change. The other review does not read every file in full.
+- **Do the whole pass** whatever else has reviewed the change. The other reviewer is told to leave this one to you.

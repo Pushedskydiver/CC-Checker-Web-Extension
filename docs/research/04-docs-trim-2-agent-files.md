@@ -7,7 +7,7 @@ This repo has one agent file, `.claude/agents/copilot-surrogate.md`, and no skil
 
 | File                                  | Before (bytes) | After (bytes) |
 | ------------------------------------- | -------------- | ------------- |
-| `.claude/agents/copilot-surrogate.md` | 18,218         | 5,964         |
+| `.claude/agents/copilot-surrogate.md` | 18,218         | 5,966         |
 | `docs/BACKLOG.md`                     | 12,108         | 12,062        |
 
 "Catches it now" is what finds a breach today. "Nothing" means the text is all there is.
