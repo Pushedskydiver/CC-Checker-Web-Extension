@@ -5,7 +5,7 @@ This part of group 3 is `docs/DA-REVIEW.local.md` only. Ticket `CC-008`, 28 Dece
 
 **The way back:** the old text is on `main` at `63f1d6c`: `git show 63f1d6c:docs/DA-REVIEW.local.md`.
 
-**Size:** `docs/DA-REVIEW.local.md` was 43,740 bytes and is now 8,029, under the 8,000 mark.
+**Size:** `docs/DA-REVIEW.local.md` was 43,740 bytes and is now 7,995, under the 8,000 mark.
 
 "Catches it now" is where a reviewer meets the rule today. `da-review:da-reviewer` reads the core, `AGENTS.md`,
 `docs/SELF-REVIEW.md` and `docs/REVIEW-PATTERNS.md` on every review, so a rule in one of those is still read.

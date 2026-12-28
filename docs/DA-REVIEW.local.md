@@ -12,7 +12,7 @@ page its users visit. A bad release is undone only by another upload.
 §Non-obvious constraints.
 
 **Read on every review:** this section, [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md), and below, §Claim-extraction pass,
-§Verification-claim audit and §Severity labels. Then read what the change touches: the sections named in the next list,
+§Verification-claim audit and §Severity labels. Then read what the change touches: the sections the next list names,
 and the matching ones of [CONVENTIONS.md](CONVENTIONS.md). For a doc, read [WRITING-DOCS.md](WRITING-DOCS.md) with
 [its local file](WRITING-DOCS.local.md), and check against both.
 
@@ -59,7 +59,7 @@ kinds that have been wrong here:
 - **A name:** a message `type`, a manifest key, a CSS Module class, an `@value` token, a `localStorage` key, a `data-cc-*`
   attribute, an npm script, a path.
 - **A wiring claim:** "the relay handles X", "the guard covers Y".
-- **A quantifier or a word of confidence:** "every", "only", "nothing else", "always", "never", "silently".
+- **A quantifier:** "every", "only", "nothing else", "always", "never", "silently".
 - **What Chrome, the store or a build tool does.** Check it against its documentation or an observation the repo records
   with a date, never against another doc's restatement. With neither, mark it UNCHECKED and say what would settle it.
 - **What the loaded extension does,** where no e2e test covers it. It cites a dated observation, or says it is unverified.
@@ -111,7 +111,7 @@ and three places read the `type`: a switch in `background.js`, a switch in `cont
 - An ARIA attribute added or removed names the WAI-ARIA pattern it follows.
 - An effect that adds a listener or a timer removes it in its cleanup.
 - A new visual element has its poor-contrast rules, or the change says why it needs none.
-- Stylelint's `no-descending-specificity` is off, so check specificity order by eye.
+- Stylelint's `no-descending-specificity` is off, so check that order by eye.
 
 ## Severity labels
 
