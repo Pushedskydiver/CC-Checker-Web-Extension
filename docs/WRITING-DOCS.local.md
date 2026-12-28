@@ -17,8 +17,8 @@ reads":
 ## Where this repo differs from the core
 
 - **Rule 8, for code style only.** `CONVENTIONS.md` may hold a rule that rests on judgement, such as when a comment
-  earns its length, because rewording it so that it can be ticked would lose what it asks for. Every other rule here
-  can be checked (Alex, 28 December 2026).
+  earns its length, because rewording it so that it can be ticked would lose what it asks for. Every other rule must
+  be one that can be checked (Alex, 28 December 2026). Those that are not yet are changed with their group.
 
 Nothing here keeps its history. That covers `docs/research/` too, and struck-through text: "I'm happy for docs to be
 trimmed even if history is lost" (Alex, 28 December 2026). A research record goes once its work is finished, its answer

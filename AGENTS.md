@@ -19,7 +19,7 @@ npm run test:unit                 # Vitest over src/utils/*.test.ts, ~100ms
 npm run test:e2e                  # Playwright against the built extension, ~10s
 npm run package                   # build, then zip build/ → cc-checker-<version>.zip for the store
 
-# Pre-push suite: run before every git push. CI runs the same steps, but only once there is a PR
+# Pre-push suite: run before every git push, one to an open PR included. CI runs it only on a PR and on main
 npm run lint && npm run test:unit && npm run build && npm run test:e2e
 ```
 
@@ -34,7 +34,7 @@ unpacked extension: `npm run build`, then chrome://extensions → Developer mode
 - `feat: CC-002 - ✨ Add rgb colour options, tidy up code`
 - `fix: CC-002 - 🐛 Fix issue with rgb options being in wrong order`
 
-Alex's other repos order these differently, so do not import their format. No hook checks it. Branches are
+Alex's other repos, apart from the sibling web app, order these differently, so do not import their format. No hook checks it. Branches are
 `<type>/CC-<n>[-short-slug]`. Only Alex assigns a ticket key. The type and gitmoji table is in `docs/GIT.local.md`.
 
 ## PR workflow
@@ -54,11 +54,13 @@ PR's full 40-letter head, and may ask for a rebuild (`@dependabot recreate`) whe
 gh pr merge <n> --match-head-commit <sha> --merge --admin --delete-branch
 ```
 
-git-guard checks the live PR first, and a denial goes to Alex. It is a hook on Alex's Mac that sees only some routes
-to a merge, so the rule holds where it is silent (`docs/GIT.local.md` §Who merges).
+git-guard checks the live PR first, and a denial goes to Alex (`docs/GIT.local.md` §Who merges). It is a hook on
+Alex's Mac alone, and it does not catch a merge through `gh api` or another route, which is still a merge
+(`docs/GIT.md` §Pull requests).
 
 Branch protection on `main` requires a pull request and a green `Lint, build, e2e` check, and no approving review:
-there is no second human reviewer, so review is the hub's reviewer plus Alex's own pass. The default merge button is
+there is no second human reviewer, so review is the hub's reviewer plus Alex's own pass. The protection
+does not bind Alex's own login, which a session here uses, so never push to `main`. The default merge button is
 rebase, which re-hashes every commit, so cite PR numbers rather than branch hashes. Merged is not published:
 `npm run package` and a manual Chrome Web Store upload are a separate step that only Alex takes.
 
@@ -79,15 +81,16 @@ names, sequences and the Safari gap list: `docs/ARCHITECTURE.md`.
   on that tab.** Playwright cannot click the toolbar, which is why the e2e picker tests load a
   manifest copy with `host_permissions: ["<all_urls>"]`. Do not add that to the shipped manifest: it
   would let the extension capture a tab nobody clicked it on, and no check would catch it.
-- **Top frame only, and every message is tab-addressed.** A tab-addressed message reaches every frame, so
-  `all_frames: true` would inject a full checker into every embedded iframe. `content.js` registers its message
-  listener only when `window.self === window.top`.
+- **Top frame only, and every message is tab-addressed.** A tab-addressed message reaches every frame. Keep
+  `all_frames` out of the manifest, and keep `content.js`'s `window.self === window.top` guard: without both, every
+  embedded iframe gets a full checker.
 - **`colorPicked` is handled from the service-worker relay only** (`sender.tab` undefined). The
   content script's direct broadcast also arrives in Chrome and is ignored; handling both applies every pick twice.
 - **`localStorage` keys `background`, `foreground` (HSL tuples, hue normalised to 0 for greys) and
   `colors` (max 5 hex pairs).** The defaults `#ffe66d` / `#222222` exported from `src/context.tsx`
-  must match `--background-color` / `--foreground-color` in `src/styles/globals.css`; nothing links
-  them but an e2e test. Contrast and grades are derived on every render, never stored.
+  must match `--background-color` / `--foreground-color` in `src/styles/globals.css`. Nothing links
+  them, and no test compares them: the first-run e2e test reads the value the app sets, not the stylesheet's.
+  Contrast and grades are derived on every render, never stored.
 - **The version lives in both `package.json` and `public/manifest.json`, unlinked.** Bump both. The
   store rejects a version that is not greater than the published one, so read that one from the store
   (`docs/GIT.local.md` §Releases): it has been ahead of this repo before.
@@ -138,7 +141,9 @@ names, sequences and the Safari gap list: `docs/ARCHITECTURE.md`.
 
 ## Key docs
 
-`.claude/rules/aios-hub.md` says when to read the git, handoff and doc-writing docs. The rest:
+`.claude/rules/aios-hub.md` names the git, handoff and doc-writing docs, each with its local file. Read the git pair
+before naming a branch or writing a commit message, the handoff pair before handing off, and the doc-writing pair
+before writing or changing any doc, this file included. The rest:
 
 - **At session start:** read `PROGRESS.md` for the current state and next steps, then run the checks in
   `docs/SESSION-HANDOFF.local.md` §At the start of a session. Carried work and open decisions are in `docs/BACKLOG.md`.
