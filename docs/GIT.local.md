@@ -11,7 +11,7 @@ The shape of the commit line is this repo's own, and it predates both docs. What
 - **No changesets, no semver tooling, no npm publish, no deploy.** Nothing here is published to npm
   and nothing happens on merge. What stands in their place is
   [Releases](#releases): a zip file and a manual Chrome Web Store upload.
-- **Ticket keys.** `CC-001` to `CC-007` are keys
+- **Ticket keys.** `CC-001` to `CC-008` are keys
   in Alex's own tracker. The sibling web app, `Pushedskydiver/Colour-Contrast-Checker`, uses the same
   `CC-<n>` shape and the same commit format, but not the same numbering: the rgb-options work of
   4 July 2024 is `CC-002` here and `CC-004` there, and the sibling has no `CC-005` (`gh api`, 29 September
@@ -19,7 +19,8 @@ The shape of the commit line is this repo's own, and it predates both docs. What
   §The approved plan), and `CC-005` the port of the PCR Formulation AI workflow, approved on 29 September 2026
   (`docs/research/01-pcr-workflow-port.md`); `CC-006` the workflow-optimisation research
   (`docs/research/02-workflow-optimisation.md`), the session handoffs and archives of Sessions 20 to 33, and the adoption of the AIOS hub (22 December 2026); and `CC-007` the Safari and
-  Firefox ports, one key for both, assigned on 18 October 2026 (`docs/research/03-safari-firefox-ports.md`). A new key is Alex's to assign: none is invented here.
+  Firefox ports, one key for both, assigned on 18 October 2026 (`docs/research/03-safari-firefox-ports.md`). `CC-008` is the docs trim, assigned on 28 December 2026
+  (`docs/research/04-docs-trim-*`). A new key is Alex's to assign: none is invented here.
 - **Gitmoji position.** chief-clancy, moe and tamaclaude put the gitmoji first (`✨ feat(scope): …`);
   nas-stacks puts it after the colon (`feat: ✨ …`). Here it follows the ticket key:
   `feat: CC-002 - ✨ Add rgb colour options, tidy up code`.
