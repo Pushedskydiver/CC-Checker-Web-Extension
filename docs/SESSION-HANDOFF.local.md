@@ -13,8 +13,12 @@ The core's section 1 (Alex, 22 December 2026), with one change: the context guar
 
 ## The context guard's two marks
 
-The hub's context guard adds a line to the context as the session passes each of two marks, once. It speaks in a
-session begun after its install in the primary checkout, where `claude plugin list` shows `context-guard@aios-hub`.
+The hub's context guard adds a line to the context as the session passes each of two marks, once. After a compaction
+it can say them again, and a session first read past both marks gets the second line alone.
+
+It speaks in a session begun after its install in the primary checkout. `claude plugin list --json`, run there, shows
+that install as the `context-guard@aios-hub` row whose `projectPath` is the checkout, with `enabled` true and its time
+in `installedAt`. Whether it speaks in a session begun in a worktree beside the checkout is untested.
 
 - **When the first line comes, at 210,000 tokens,** finish the unit of work in progress and start no other.
 - **When the second comes, at 240,000 tokens,** hand off now: finish the step in progress and write the handoff.
@@ -66,8 +70,9 @@ Each session has one PR, and the handoff entry is its last commit (Alex's Decisi
   the whole branch, so the PR opens after the review, not after the first commit. Write the entry before the review
   where you can, so that the review covers it. An entry committed after it needs no second review: git-guard asks, and
   the answer is Alex's.
-- Where a limit in the core's section 1 forbids the review's subagent, push the branch, put it in the prompt's
-  `<branch>`, and say under In flight that the PR is still to be opened.
+- Where a limit in the core's section 1 forbids the review's subagent, or the context guard's second line comes before
+  the review has started, push the branch, put it in the prompt's `<branch>`, and say under In flight that the PR is
+  still to be opened.
 - A session that starts while the last entry's PR is still open cuts from that PR's head
   ([GIT.local.md](GIT.local.md) §What needs a PR).
 
