@@ -25,9 +25,11 @@ Groups 3 to 6 are not started.**
 ## Next
 
 1. **Group 3, one session each:** `docs/DA-REVIEW.local.md` (43,740), then `docs/GIT.local.md` (34,022). Each ends under
-   8,000 bytes, or `docs/WRITING-DOCS.local.md` says why not. The agent file now relies on four sections by name:
-   §Claim-extraction pass, §Cross-context consistency and §Verification-claim audit in the first, and
-   `docs/SELF-REVIEW.md` §Before you write the word verified. Keep them, or change the agent with them.
+   8,000 bytes, or `docs/WRITING-DOCS.local.md` says why not. The agent file names sections of other docs.
+   Before you rename or cut one, run `grep -n '§' .claude/agents/copilot-surrogate.md`, and change the agent with it. In
+   the first doc they are §Claim-extraction pass, §Cross-context consistency, §Verification-claim audit and §Severity
+   labels, and in the second §Releases. In the first, §Cross-context consistency also says that three switches read the
+   messages. The third reader is an effect with an `if`, in `src/hooks/useColorPicked.ts`.
    `docs/SESSION-HANDOFF.local.md` is under already; its prompt, start checks, entry and guard sections are the lead's.
 2. **Groups 4 and 5:** the other docs, largest first. `docs/BACKLOG.md` decisions (l), (u), (v), (i) and (m), and
    [group 1's list](04-docs-trim-1-loaded-files.md), "Found, for a later group", say what is already known to be wrong in
