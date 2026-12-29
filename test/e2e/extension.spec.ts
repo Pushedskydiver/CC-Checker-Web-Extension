@@ -1,3 +1,5 @@
+import type { Worker } from '@playwright/test';
+
 import { expect, readAppState, setRange, test } from './fixtures';
 
 // Global function defined by public/app/background.js; evaluated inside the service worker.
@@ -674,6 +676,38 @@ test.describe('app', () => {
 	});
 });
 
+/** Holds each screenshot in the service worker, once taken, until the test releases it, oldest first. */
+async function holdCaptures(serviceWorker: Worker) {
+	await serviceWorker.evaluate(() => {
+		const g = globalThis as unknown as { __held: (() => void)[] };
+		const capture = chrome.tabs.captureVisibleTab.bind(chrome.tabs);
+		g.__held = [];
+		chrome.tabs.captureVisibleTab = (async (
+			windowId: number,
+			options: chrome.extensionTypes.ImageDetails,
+		) => {
+			const data = await capture(windowId, options);
+			await new Promise<void>((resolve) => g.__held.push(resolve));
+			return data;
+		}) as typeof chrome.tabs.captureVisibleTab;
+	});
+
+	return {
+		held: () =>
+			serviceWorker.evaluate(
+				() =>
+					(globalThis as unknown as { __held: unknown[] }).__held
+						.length,
+			),
+		releaseNext: () =>
+			serviceWorker.evaluate(() =>
+				(
+					globalThis as unknown as { __held: (() => void)[] }
+				).__held.shift()!(),
+			),
+	};
+}
+
 test.describe('colour picker (needs captureVisibleTab)', () => {
 	test.use({ patched: true });
 
@@ -767,50 +801,144 @@ test.describe('colour picker (needs captureVisibleTab)', () => {
 		await expect(loupe).toBeVisible();
 
 		// The gap is too short to hit reliably, so hold the re-capture open.
-		await serviceWorker.evaluate(() => {
-			const g = globalThis as unknown as {
-				__captured: boolean;
-				__release: () => void;
-			};
-			const capture = chrome.tabs.captureVisibleTab.bind(chrome.tabs);
-			const released = new Promise<void>((resolve) => {
-				g.__release = resolve;
-			});
-			g.__captured = false;
-			chrome.tabs.captureVisibleTab = (async (
-				windowId: number,
-				options: chrome.extensionTypes.ImageDetails,
-			) => {
-				const data = await capture(windowId, options);
-				g.__captured = true;
-				await released;
-				return data;
-			}) as typeof chrome.tabs.captureVisibleTab;
-		});
+		const captures = await holdCaptures(serviceWorker);
 
 		await page.mouse.move(200, 60);
 		await page.mouse.wheel(0, 120);
-		await expect
-			.poll(() =>
-				serviceWorker.evaluate(
-					() =>
-						(globalThis as unknown as { __captured: boolean })
-							.__captured,
-				),
-			)
-			.toBe(true);
+		await expect.poll(captures.held).toBe(1);
 
 		await frame.press('body', 'Escape');
 		await expect
 			.poll(() => page.evaluate(() => document.body.style.cursor))
 			.toBe('auto');
-		await serviceWorker.evaluate(() =>
-			(globalThis as unknown as { __release: () => void }).__release(),
-		);
+		await captures.releaseNext();
 
 		// Long enough for the late reply to reach the page.
 		await page.waitForTimeout(300);
 		await expect(loupe).toBeHidden();
+	});
+
+	test('Escape before the first capture arrives leaves the loupe hidden', async ({
+		page,
+		openChecker,
+		serviceWorker,
+	}) => {
+		const frame = await openChecker();
+		const pick = frame.getByRole('button', {
+			name: 'Pick foreground colour',
+		});
+		const loupe = page.locator('[data-cc-canvas-wrapper]');
+
+		// A pick cancelled earlier, which the next cancel must be told apart from.
+		await pick.click();
+		await expect(loupe).toBeVisible();
+		await frame.press('body', 'Escape');
+		await expect(loupe).toBeHidden();
+
+		const captures = await holdCaptures(serviceWorker);
+		await pick.click();
+		await expect.poll(captures.held).toBe(1);
+		// Closing sets this to auto, so clear it to see the next close arrive.
+		await page.evaluate(() => {
+			document.body.style.cursor = '';
+		});
+		await frame.press('body', 'Escape');
+		await expect
+			.poll(() => page.evaluate(() => document.body.style.cursor))
+			.toBe('auto');
+		await captures.releaseNext();
+
+		// Long enough for the late reply to reach the page.
+		await page.waitForTimeout(300);
+		await expect(loupe).toBeHidden();
+	});
+
+	test('a new pick straight after Escape opens, and the cancelled one does not', async ({
+		page,
+		openChecker,
+		serviceWorker,
+	}) => {
+		const frame = await openChecker();
+		const captures = await holdCaptures(serviceWorker);
+		await frame
+			.getByRole('button', { name: 'Pick foreground colour' })
+			.click();
+		await expect.poll(captures.held).toBe(1);
+		await frame.press('body', 'Escape');
+		await frame
+			.getByRole('button', { name: 'Pick background colour' })
+			.click();
+		await expect.poll(captures.held).toBe(2);
+
+		const loupe = page.locator('[data-cc-canvas-wrapper]');
+		await captures.releaseNext();
+		// Long enough for the cancelled pick's reply to reach the page.
+		await page.waitForTimeout(300);
+		await expect(loupe).toBeHidden();
+
+		await captures.releaseNext();
+		await expect(loupe).toBeVisible();
+		await page.mouse.move(240, 60);
+		await page.mouse.click(240, 60);
+		await expect(frame.locator('input#background')).toHaveValue('#ff0000');
+		await expect(loupe).toBeHidden();
+	});
+
+	test('a pick cancelled by closing the checker does not open in the next one', async ({
+		page,
+		openChecker,
+		serviceWorker,
+	}) => {
+		const frame = await openChecker();
+		const captures = await holdCaptures(serviceWorker);
+		await frame
+			.getByRole('button', { name: 'Pick foreground colour' })
+			.click();
+		await expect.poll(captures.held).toBe(1);
+		await frame
+			.getByRole('button', { name: 'Close Colour Contrast Checker' })
+			.click();
+		await expect(page.locator('iframe[data-cc-checker]')).toHaveCount(0);
+		await openChecker();
+		await captures.releaseNext();
+
+		// Long enough for the late reply to reach the page.
+		await page.waitForTimeout(300);
+		await expect(page.locator('[data-cc-canvas-wrapper]')).toBeHidden();
+	});
+
+	test('closing the checker in another tab leaves a pick alone', async ({
+		context,
+		page,
+		openChecker,
+		sendToActiveTab,
+		serverUrl,
+		serviceWorker,
+	}) => {
+		const frame = await openChecker();
+		const captures = await holdCaptures(serviceWorker);
+		await frame
+			.getByRole('button', { name: 'Pick foreground colour' })
+			.click();
+		await expect.poll(captures.held).toBe(1);
+
+		const other = await context.newPage();
+		await other.goto(serverUrl);
+		const otherChecker = other.locator('iframe[data-cc-checker]');
+		// Asked for until it opens, since the content script's start gives no signal.
+		await expect(async () => {
+			await sendToActiveTab({ type: 'initChecker' });
+			await expect(otherChecker).toHaveCount(1, { timeout: 100 });
+		}).toPass();
+		// Not .click(): mouse and key input can miss an iframe added a moment ago.
+		await otherChecker
+			.contentFrame()
+			.getByRole('button', { name: 'Close Colour Contrast Checker' })
+			.dispatchEvent('click');
+		await expect(otherChecker).toHaveCount(0);
+
+		await captures.releaseNext();
+		await expect(page.locator('[data-cc-canvas-wrapper]')).toBeVisible();
 	});
 
 	test('closing the checker mid-pick tears the picker down', async ({

@@ -67,6 +67,10 @@ chrome.action.onClicked.addListener(async (tab) => {
 	}
 });
 
+// A token for the last time the picker was closed in each tab. Losing these when
+// the worker stops is safe: any capture still in flight is lost with them.
+const lastClose = new Map();
+
 chrome.runtime.onMessage.addListener((r, t) => {
 	const tabId = t.tab?.id;
 
@@ -75,18 +79,30 @@ chrome.runtime.onMessage.addListener((r, t) => {
 	switch (r.type) {
 		case 'closeColorPicker':
 		case 'closeChecker':
+			lastClose.set(tabId, {});
 			sendToTab(tabId, { type: r.type });
 			break;
 
 		case 'getScreenshot':
-		case 'updateScreenShot':
+		case 'updateScreenShot': {
+			const closeBefore = lastClose.get(tabId);
+
 			chrome.tabs
 				.captureVisibleTab(t.tab.windowId, { format: 'png' })
-				.then((data) => sendToTab(tabId, { type: r.type, key: r.key, data }))
+				.then((data) => {
+					// The picker was closed while this capture was in flight: by Escape, with
+					// the checker, or, in a gap of a few ms, by the end of the pick before.
+					// content.js cannot tell: to it, this reply is what starts a pick. It
+					// drops a late updateScreenShot itself.
+					if (r.type === 'getScreenshot' && lastClose.get(tabId) !== closeBefore) return;
+
+					sendToTab(tabId, { type: r.type, key: r.key, data });
+				})
 				.catch((error) => {
 					console.warn('CC Checker: Screenshot capture failed:', error?.message ?? error);
 				});
 			break;
+		}
 
 		case 'colorPicked':
 			// Relayed rather than delivered directly so the checker iframe also
