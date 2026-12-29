@@ -5,7 +5,7 @@ This part of group 4 is `docs/ARCHITECTURE.md`. Ticket `CC-008`, 29 December 202
 
 **The way back:** the old text is on `main` at `797e1c9`: `git show 797e1c9:docs/ARCHITECTURE.md`.
 
-**Size:** `docs/ARCHITECTURE.md` was 36,006 bytes and is now 12,682.
+**Size:** `docs/ARCHITECTURE.md` was 36,006 bytes and is now 13,331.
 
 **What it is for now:** the contract between the three programs, the reason for each manifest key, and what was decided
 against. What the code, `AGENTS.md` or another doc says is left to them.
@@ -47,7 +47,7 @@ against. What the code, `AGENTS.md` or another doc says is left to them.
 | Safari: packaging through Xcode                                                      | Cut                                                                                                                                                                                                                                                               | `docs/BACKLOG.md`, the ports, item 3                                                 | —                                                                                   |
 | Safari: "Edge loads the same zip"                                                    | Cut: nothing in the repo records it being tried                                                                                                                                                                                                                   | —                                                                                    | —                                                                                   |
 | Deliberately not changed: the clipboard                                              | Kept the mechanism, the measurements, the trap and what reopens it. Cut how the bullet itself changed                                                                                                                                                             | `src/utils/copy-text.ts` has the port                                                | `AGENTS.md`; an e2e test, for a copy that is refused                                |
-| Deliberately not changed: `activeTab`                                                | Kept. Cut "each widens the install warning": research 03 found none for `scripting`                                                                                                                                                                               | —                                                                                    | `docs/DA-REVIEW.local.md` §The manifest                                             |
+| Deliberately not changed: `activeTab`                                                | Kept, with the reason against a host permission from `AGENTS.md`. Cut "each widens the install warning", which is false for `scripting` (research 03). Not checked for `tabs` and `storage`                                                                       | —                                                                                    | `docs/DA-REVIEW.local.md` §The manifest                                             |
 | Deliberately not changed: panel, store, minimum version                              | Kept                                                                                                                                                                                                                                                              | —                                                                                    | —                                                                                   |
 | Not ported from the source repos                                                     | Cut, and taken out of the heading                                                                                                                                                                                                                                 | History. `docs/CONVENTIONS.md` §Deliberately not adopted has the tier plugin         | —                                                                                   |
 | Related docs                                                                         | Cut                                                                                                                                                                                                                                                               | `AGENTS.md` §Key docs                                                                | —                                                                                   |
@@ -62,8 +62,9 @@ clicking the toolbar, and that section now points to `docs/TESTING.md`, which sa
 
 - `docs/DEVELOPMENT.md` §Grilling a design here says that `scripting` and `storage` widen the install warning. Research 03
   read Chrome's list on 17 October 2026 and found no warning for `scripting`. Check `storage` there too.
-- `README.md` §Browser support still says that Safari has no `openPopup`, and names the packager by its old name. The
-  backlog has the first as Alex's to time.
+- `README.md` §Browser support still says that Safari has no `openPopup`, that it prefers `browser.*` and needs a shim, and
+  that `captureVisibleTab` and `activeTab` need checking again. It names the packager by its old name. Research 03 has each
+  as it is now. The backlog has the first as Alex's to time, so all of them wait for that answer.
 
 ## Found, about the product, and not changed
 

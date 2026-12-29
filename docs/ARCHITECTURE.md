@@ -16,7 +16,8 @@ anywhere else, and the eyedropper exists so that the user can click on the page.
 2. **The service worker is a relay.** `chrome.runtime.sendMessage` from the iframe reaches the extension's own pages and
    worker, not content scripts, and the iframe does not know its tab's id. The worker is told both the tab and the window
    by `sender.tab`, so it passes the message on, and it is the one that calls `captureVisibleTab`.
-3. **The async clipboard API is blocked in the iframe,** with or without an `allow` attribute, so copying goes through
+3. **The async clipboard API is blocked in the iframe,** with no `allow` attribute or with a bare
+   `allow="clipboard-write"`, so copying goes through
    `document.execCommand('copy')` ([§Deliberately not changed](#deliberately-not-changed)).
 4. **The panel is always 475px tall.** `IFRAME_HEIGHT` in `content.js` sets the iframe's height, and pads the host page's
    `body` by as much so that nothing is hidden under it. The app inside responds to width only.
@@ -64,8 +65,10 @@ This table is the contract. Each message is `{ type, … }`.
 The reasons for `public/manifest.json`, which cannot hold a comment.
 
 - **`permissions` is `activeTab` alone.** A click on the toolbar button grants the one tab it was clicked on, and that
-  grant is all that lets `captureVisibleTab` run.
-- **`content_scripts` has no `all_frames`,** or each iframe on a page would get a checker of its own.
+  grant is all that lets `captureVisibleTab` run. A host permission would let the extension capture a tab nobody clicked
+  it on.
+- **`content_scripts` has no `all_frames`,** and `content.js` listens only where `window.self === window.top`. Without
+  both, each iframe on a page would get a checker of its own.
 - **`web_accessible_resources` needs only what the host page itself fetches,** which is `index.html`. What that loads in
   turn, such as `/assets/*` and `/images/*`, comes from the extension's own fixed origin and needs no entry. Verified on
   4 September 2026: the favicons and the Buy Me a Coffee logo, neither of them listed, load with HTTP 200 inside the
@@ -73,7 +76,7 @@ The reasons for `public/manifest.json`, which cannot hold a comment.
 - **`use_dynamic_url: true`** gives `index.html` an address that changes each session, which Chrome redirects to the
   fixed one. A web page can find out which extensions a user has by asking for such a file at a fixed address, and we
   read the changing one as the way to prevent that (Chrome's page on `web_accessible_resources`, 29 December 2026). It is
-  also why the clipboard's `allow` attribute does not work.
+  also why a bare `allow="clipboard-write"` does not work.
 - **There is no `minimum_chrome_version`.** The floor is `browserslist` in `package.json`, `chrome >= 111`, which is what
   the CSS is built for.
 
@@ -101,7 +104,7 @@ page loads once, inside the iframe, so there is nothing to load lazily: hence `m
 `codeSplitting: false`.
 
 - **Vite strips types and does not check them.** `npm run lint:ts` is the only type check.
-- **`postcss-sort-media-queries` sorts each source file by itself.** Media queries are in ascending order within one
+- **`postcss-sort-media-queries` sorts each source file by itself.** The `width >=` queries are in ascending order within one
   module's rules, not across the whole emitted file. How that order was once reversed is in
   [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md), pattern 2.
 
@@ -112,7 +115,8 @@ The rules for writing CSS are in [CONVENTIONS.md](CONVENTIONS.md) §CSS.
 - **A breakpoint is a width of the user's window,** because the panel is as wide as the window. The main layout is one
   column, then two from `--bp-medium`, then three from `--bp-large`.
 - **The theme is two custom properties,** `--background-color` and `--foreground-color`. The provider writes them onto
-  `body`, and every component that paints a colour reads them. There is no theme object in JavaScript.
+  `body`, and the components take their colours from them. The exceptions are the Buy Me a Coffee button's
+  background and the saved swatches. There is no theme object in JavaScript.
 - **Poor contrast is switched in CSS.** Below a ratio of 3 the panel's own controls would vanish against its background,
   so they turn black or white. The provider writes `data-contrast` (`poor` or `ok`) and `data-background` (`dark` or
   `light`) onto `body`, and each component's stylesheet selects on the two. No component reads either from the context.
@@ -135,6 +139,10 @@ tried are in [research 03](research/03-safari-firefox-ports.md). What this desig
 
 - **The content script on every page:** both treat `<all_urls>` as access the user grants, and can take back, site by
   site. So the script may be missing when the toolbar is clicked. This is the one that changes the design.
+- **The service worker as the relay:** Firefox has none for extensions and runs `background.js` as a page, so use nothing
+  in it that only a worker has. The relay works in Firefox 159, where the content script's direct copy does not reach the
+  panel. Not yet tried in Safari.
+- **Copying inside the iframe:** not established in Firefox, and not yet tried in Safari.
 - **`captureVisibleTab` under `activeTab`:** documented for both, in Firefox from 126. Not yet tried in Safari.
 - **`use_dynamic_url`:** Chromium only, from Chrome 130. Firefox does not support it, and Safari's address changes at
   each launch whatever the manifest says.
