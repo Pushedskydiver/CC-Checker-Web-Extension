@@ -232,8 +232,7 @@ drawn from what has gone wrong here:
   fix.
 - **What has to be kept in step by hand?** The version in two files, a reload of the extension card after a `public/**`
   change, the published version on a dashboard the repo cannot see, `DEFAULT_BACKGROUND` kept equal to
-  `--background-color` in `src/styles/globals.css`. The first-run e2e test holds the colour pair; nothing yet holds the
-  version pair.
+  `--background-color` in `src/styles/globals.css`. No test holds either pair.
 - **Is its own fan-out scaled to the thing being checked?**
   ([§Scale the fan-out to the repo](#scale-the-fan-out-to-the-repo))
 

@@ -49,6 +49,10 @@ launch it.
 and 11, which it waited on, have merged (#58 and #126). The other rows, and row 11's slice plan, are settled record in
 `git show dd868ca:PROGRESS.md`, §The approved plan and §Row 11's slice plan.
 
+**An accessibility scan,** not started: run axe (`@axe-core/playwright`) inside the app's frame once the checker is open,
+as an e2e test of its own. The faults fixed on 4 September 2026 in the live region, the missing `<li>`, `aria-controls`
+and the skip links' targets are the kind it would flag.
+
 ### Considered and not built, with the re-entry condition where one was given
 
 The grill of 12 September 2026 killed these. The reasoning in full is in `git show dd868ca:PROGRESS.md`, "What the grill
@@ -86,7 +90,7 @@ grey-hue defect, range inputs that cannot take a `min`, the tab keyboard handlin
 unit tests against its `color-utils.ts` (`colorToHsl` and `rgbToHsl` return four elements against a three-tuple
 annotation; `getLevel` still uses the strict `>` that #58 fixed here). Five small commits there. Alex accepted on
 12 September 2026 that they are worth making; that it is a workstream of its own was decided in-session, so confirm the
-shape with him before starting. `docs/TESTING.md` calls this "workstream 5".
+shape with him before starting.
 
 ## Decisions open for Alex
 
@@ -94,20 +98,19 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 `git show dd868ca:PROGRESS.md`, step 7. The next new one is (w).
 
 - **(b)** When the sibling's five fixes start. It was "before or after `CC-004` finishes", and only row 12 is left.
-- **(f)** Whether to adopt a mutation gate, whose re-entry condition fired when the colour utilities got unit tests.
+- **(f)** Whether to adopt a mutation gate, whose re-entry condition fired when the colour utilities got unit tests: over
+  those it costs seconds. Coverage thresholds and `fast-check` were waiting on the same condition. Until then the builder
+  breaks each changed line by hand (`docs/TESTING.md` §The mutation table).
 - **(g)** Whether to adopt `docs/INDEX.md`, whose "after roughly ten PRs" condition fired at 28 merged, 21 of them
   human-authored.
-- **(i)** `docs/TESTING.md` cites `test/e2e/fixtures.ts` by line number (28–43 and 87), which will drift the first time
-  that file changes. (Its other half, the surrogate's trigger list, went with the trigger table.)
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
-  the number out. `AGENTS.md` and `copilot-surrogate.md` are done; the other docs follow with their group of the docs
-  trim (`CC-008`). `docs/SELF-REVIEW.md` §Claims and consistency still says that a count is restated on purpose, which
+  the number out. The home of the two test counts is the table at the top of `docs/TESTING.md`. `AGENTS.md`,
+  `copilot-surrogate.md` and `docs/TESTING.md` are done; the other docs follow with their group of the docs trim
+  (`CC-008`). `docs/SELF-REVIEW.md` §Claims and consistency still says that a count is restated on purpose, which
   goes too.
 - **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
   history shows the 18th (`4799394`): `README.md`, `docs/CONVENTIONS.md`, `docs/GLOSSARY.md`, `docs/DEVELOPMENT.md` and
-  `docs/SELF-REVIEW.md`. Two passages in `docs/TESTING.md` put 17 September beside the 25 in a sentence that is
-  literally true, and belong in the same fix. Every count is correct; only the date is wrong. One commit, whenever it
-  suits.
+  `docs/SELF-REVIEW.md`. Every count is correct; only the date is wrong. Each goes with its count, under (l).
 - **(n)** Whether `lint:js` gains `--max-warnings 0`. In #68, dropping `isBackgroundDark` from an effect's dependencies
   passed `npm run lint`, because `react-hooks/exhaustive-deps` is a warning in the recommended set. The flag cost
   nothing on that branch.
