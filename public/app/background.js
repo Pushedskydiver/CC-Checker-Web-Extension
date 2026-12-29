@@ -90,9 +90,10 @@ chrome.runtime.onMessage.addListener((r, t) => {
 			chrome.tabs
 				.captureVisibleTab(t.tab.windowId, { format: 'png' })
 				.then((data) => {
-					// The pick was cancelled while its capture was in flight. content.js
-					// cannot tell: to it, this reply is what starts a pick. It drops a late
-					// updateScreenShot itself.
+					// The picker was closed while this capture was in flight: by Escape, with
+					// the checker, or, in a gap of a few ms, by the end of the pick before.
+					// content.js cannot tell: to it, this reply is what starts a pick. It
+					// drops a late updateScreenShot itself.
 					if (r.type === 'getScreenshot' && lastClose.get(tabId) !== closeBefore) return;
 
 					sendToTab(tabId, { type: r.type, key: r.key, data });

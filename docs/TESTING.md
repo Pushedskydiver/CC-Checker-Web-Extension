@@ -55,6 +55,8 @@ A green run says nothing about any of these. `README.md` says how to load the bu
 - **The error popup.** `isRestrictedUrl` is tested. `showErrorPopup`, which binds `error.html`, opens it and unbinds it, is
   not.
 - **Incognito.** `useColorPicked` handles the relay alone because of it, and the suite runs in a normal profile.
+- **A stopped service worker.** No test stops it, so none shows that a pick still works once `lastClose` in
+  `background.js` is lost.
 - **A real refusal to copy.** The test stubs `document.execCommand` to return false.
 - **The Web Store package:** the zip, and what the store accepts.
 - **The value the hex copy button copies.** The share button's is tested, and both use `CopyCta`.
