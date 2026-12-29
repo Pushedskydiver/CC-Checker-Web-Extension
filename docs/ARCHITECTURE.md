@@ -26,7 +26,8 @@ anywhere else, and the eyedropper exists so that the user can click on the page.
 
 - **The content script** has no `chrome.tabs` and cannot capture. It acts in the top frame only, because the service
   worker addresses a tab and every frame in it receives the message.
-- **The service worker** has no DOM. Chrome stops it when it is idle, so it keeps nothing between events.
+- **The service worker** has no DOM. Chrome stops it when it is idle, so it keeps nothing that matters once it has
+  stopped. The one thing it does keep is each tab's last close of the picker, for a capture that is still in flight.
 - **The extension page** cannot see the host page. It owns the state, in the extension origin's `localStorage`.
 - **The error popup,** `public/error.html`, is static, with no script.
 
@@ -54,8 +55,9 @@ This table is the contract. Each message is `{ type, … }`.
 - **One pick, in order:** the iframe sends `getScreenshot`, the worker captures the tab, and the content script shows the
   loupe. A scroll or a resize hides it and sends `updateScreenShot`, whose reply shows it again on a new capture. A click
   sends `colorPicked`. The iframe checks that, sets the colour, and sends `closeColorPicker`, as Escape does too.
-- **A re-capture's reply that arrives after `closeColorPicker` is ignored.** Otherwise the loupe comes back with its
-  listeners gone.
+- **A capture overtaken by a `closeColorPicker` or a `closeChecker` does not bring the loupe back.** The worker drops the
+  reply to `getScreenshot`, because `content.js` cannot tell a cancelled pick from a new one. `content.js` ignores the
+  reply to `updateScreenShot` itself, while no pick is open.
 - **An invalid `colorPicked` is dropped whole,** with one `console.warn`, and the loupe stays open.
 - **`devicePixelRatio` is read on every mouse move,** because the page's zoom, and so the screenshot's scale, can change
   after the script has loaded.

@@ -6,7 +6,7 @@ not prove.
 
 | Suite                                                                  | Runs                                                       | Command             | Tests |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------- | ----- |
-| `test/e2e/extension.spec.ts`, on the harness in `test/e2e/fixtures.ts` | The built extension in headless Chromium, by Playwright    | `npm run test:e2e`  | 24    |
+| `test/e2e/extension.spec.ts`, on the harness in `test/e2e/fixtures.ts` | The built extension in headless Chromium, by Playwright    | `npm run test:e2e`  | 28    |
 | `src/utils/*.test.ts`                                                  | The pure functions, by Vitest, with no browser or `chrome` | `npm run test:unit` | 60    |
 
 This is the one home of the two counts. Change one in the commit that adds or removes a test. A drop that no change
