@@ -93,8 +93,9 @@ reproduced nothing.
 - **Assert on named, visible values:** the ratio, an input, a custom property, an ARIA attribute, the cursor.
   `readAppState` reads most of them at once. No snapshots: one would break on every style change and be approved unread.
 - **Set a range input with `setRange`, never by assigning `.value`.** React tracks that property, so after a plain
-  assignment it sees no change and never calls `onChange`. Playwright's `fill` throws `Malformed value` on a range when the
-  browser snaps the value to a step. Use `fill` for the text inputs.
+  assignment it sees no change and never calls `onChange`. Playwright's `fill` works on a range too, but the suite uses
+  `setRange` for every slider, to keep one way. Either way the browser moves a value to the slider's nearest step without
+  an error, so assert on the hex. Use `fill` for the text inputs.
 - **Wait for a condition, not a time.** `waitForTimeout` is for proving that something did not happen, which cannot be
   waited for, and for the content script's start, which gives no signal (the `page` fixture). Keep it short, and say what
   it is for.
