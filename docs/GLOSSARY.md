@@ -7,14 +7,16 @@ works is in the file or doc named with it.
 ## Extension
 
 - **Execution context,** or "context" on its own: one of the three programs below. They share no code and agree only
-  by message. `src/context.tsx` is a React context, which is something else.
+  by message. Two other things go by the same word: `src/context.tsx` is a React context, and a "fresh context" or the
+  "context guard" is about what a Claude session holds.
 - **Content script:** `public/app/content.js`, in the page the user is on, which is the **host page**.
 - **Service worker:** `public/app/background.js`.
 - **Extension page:** the React app, `index.html` and `src/`, in an iframe on the host page.
 - **The panel:** that iframe, `[data-cc-checker]`, 475px tall at the foot of the host page. "The checker" is the panel
-  with all that comes with it: the loupe and the added style.
-- **Relay:** the service worker passing a message on between the other two. `colorPicked` also reaches the extension
-  page straight from the content script. That is the **direct copy,** and it is ignored.
+  with all that comes with it: the loupe and the added style. In the code, `checker` is the iframe alone.
+- **Relay:** the service worker passing a message on between the other two. In a normal window `colorPicked` also
+  reaches the extension page straight from the content script. That is the **direct copy,** and it is ignored, since in
+  an incognito window only the relay arrives.
 - **Message names** are in `docs/ARCHITECTURE.md` §Message flows. Mind the capitals: `getScreenshot`, but
   `updateScreenShot`.
 - **Eyedropper,** or "picker": the whole feature that takes a colour from the host page. The **loupe** is the round

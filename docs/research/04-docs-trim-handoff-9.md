@@ -41,7 +41,7 @@ waits for Alex to merge it. The rest of groups 4 and 5, and group 6, are not sta
       `docs/ARCHITECTURE.md` for what the review frame cut, so check
       [its list](04-docs-trim-3-review-frame.md) before you cut from any of them.
     - The glossary now relies on `docs/ARCHITECTURE.md` most of all, and on `docs/CONVENTIONS.md` and
-      `docs/DEVELOPMENT.md`. The last column of [its list](04-docs-trim-6-glossary.md) says for what.
+      `docs/DEVELOPMENT.md`. The "Why" column of [its list](04-docs-trim-6-glossary.md) says for what.
     - `docs/TESTING.md` relies on `docs/SELF-REVIEW.md` §Test accuracy, for which tests may use the patched manifest.
     - `docs/GIT.local.md` relies on `docs/DEVELOPMENT.md` §Merged is not published for the release steps, and on its
       §What must be true before asking Alex to merge for reading the CI run.
