@@ -55,10 +55,11 @@ and the skip links' targets are the kind it would flag.
 
 **Escape during a pick's first capture leaves the loupe up,** not started. The reply to `getScreenshot` reaches
 `content.js` after `closeColorPicker` and opens the pick anyway, and a second Escape does nothing, because its listener
-in `color-picker-cta.tsx` is spent. Until the user picks a colour or closes the checker, the loupe stays. Reproduced on
-29 December 2026: always with the capture held for 200ms, and in 3 runs of 6 with Escape sent straight after the click.
-`content.js` cannot tell a cancelled pick from a new one, so the fix needs something the iframe sends, such as an id for
-each pick.
+in `color-picker-cta.tsx` is spent. The loupe stays until the user picks a colour, closes the checker, or presses a Pick
+button again and then Escape. Reproduced on 29 December 2026: always with the capture held for 200ms, and in 3 runs of 6
+with Escape sent straight after the click. `content.js` cannot tell a cancelled pick from a new one, but the worker sees
+both messages, so it could drop a capture's reply when a `closeColorPicker` came after the request. That was tried with a
+stubbed capture, and not built.
 
 ### Considered and not built, with the re-entry condition where one was given
 
