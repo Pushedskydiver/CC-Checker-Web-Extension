@@ -263,8 +263,9 @@ workers. `src/utils/color-utils.test.ts` is 25 Vitest cases since 17 September 2
     grep -n '"version"' package.json public/manifest.json
     ```
 
-- **Defaults in two files.** `DEFAULT_BACKGROUND` / `DEFAULT_FOREGROUND` in `src/context.tsx` and
-  `--background-color` / `--foreground-color` in `src/styles/globals.css` must be the same colours
+- **Defaults in three files.** `DEFAULT_BACKGROUND` / `DEFAULT_FOREGROUND` in `src/context.tsx`,
+  `--background-color` / `--foreground-color` in `src/styles/globals.css` and the pair in `public/error.html` must be
+  the same colours
   (`#222222` and `#222` are; `#222` and `#333` are not). Nothing links them, and no test
   compares them: the first-run e2e test reads the value the app sets, not the stylesheet's.
 - **Docs name real scripts.** `npm run lint`, `lint:ts`, `lint:js`, `lint:css`, `format`,

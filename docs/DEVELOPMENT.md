@@ -100,8 +100,8 @@ instead. The 139-agent audit behind this is `docs/REVIEW-PATTERNS.md`, pattern 1
 - **Each concurrent reviewer or builder gets its own worktree, named in its brief.** One that reads the live checkout sees
   whatever the coordinator does there, and has had to take its figures again. For a reviewer it is
   `git worktree add --detach <path> <sha>`. Remove it afterwards.
-- **Do not rely on the `Agent` tool's `isolation: worktree` for this.** In its one trial, on 29 September 2026, it started
-  at `main` and not at the commit under review.
+- **Do not rely on the `Agent` tool's `isolation: worktree` for this.** In its one trial, on 29 September 2026, with
+  `worktree.baseRef` unset, it started at `main` and not at the commit under review. The setting `"head"` is untested.
 
 ## Merged is not published
 
@@ -113,11 +113,13 @@ To release:
 
 1. Read the published version on the store's public listing ([GIT.local.md](GIT.local.md#releases)). The store refuses a
    version that is not greater, and it has been ahead of this repo before.
-2. Set `version` above it in both `package.json` and `public/manifest.json`. This is part of a release alone: a feature PR
-   that bumps it claims a release it cannot make.
-3. Build, load `build/` unpacked, and check by hand
-   [what is not tested](TESTING.md#what-is-not-tested-stated-rather-than-implied).
-4. Run `npm run package`. Alex uploads `cc-checker-<version>.zip` in the store's developer dashboard.
+2. In a PR, set `version` above it in both `package.json` and `public/manifest.json`. This is part of a release alone: a
+   feature PR that bumps it claims a release it cannot make.
+3. On `main`, once that has merged, build, load `build/` unpacked, and check by hand each entry of
+   [what is not tested](TESTING.md#what-is-not-tested-stated-rather-than-implied) that a loaded extension can show. Say
+   which were not checked.
+4. From the same commit, Alex runs `npm run package` and uploads `cc-checker-<version>.zip` in the store's developer
+   dashboard.
 5. Once the store accepts it, tag the commit the zip was built from ([GIT.local.md](GIT.local.md#releases)).
 
 ## Process-rule promotion
