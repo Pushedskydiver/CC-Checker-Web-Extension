@@ -5,7 +5,7 @@ This part of group 4 is `docs/GLOSSARY.md`. Ticket `CC-008`, 29 December 2026.
 
 **The way back:** the old text is on `main` at `a5cbf01`: `git show a5cbf01:docs/GLOSSARY.md`.
 
-**Size:** `docs/GLOSSARY.md` was 37,543 bytes and is now 4,255. About two fifths of the old size was table padding, so it is
+**Size:** `docs/GLOSSARY.md` was 37,543 bytes and is now 4,322. About two fifths of the old size was table padding, so it is
 now lists.
 
 **What it is for now:** what a word means here, where the word has a second meaning, another name in the code, or a sense
@@ -54,8 +54,9 @@ The only other live pointer to it, in `AGENTS.md` §Key docs, names four terms, 
 ## Found, for a later group
 
 - `docs/ARCHITECTURE.md` §Permissions and resources says what the dynamic URL does and not why it is there. The reason
-  belongs beside it, and the glossary holds it until then. Chrome's page on `web_accessible_resources` confirms it: a
-  resource at a fixed address lets a site find out which extensions a user has (read 29 December 2026).
+  belongs beside it, and the glossary holds it until then. Chrome's page on `web_accessible_resources` supports it:
+  it says that such resources can let a site find out which extensions a user has, and that a dynamic ID is new each
+  session. That the second is there to prevent the first is our reading (29 December 2026).
 - `docs/ARCHITECTURE.md` §Message flows now holds the one table of messages, and the glossary points to it by name.
 - `docs/CONVENTIONS.md` now holds the only account of the tiers. The `~/` alias, the `@value` tokens and the harmless
   PostCSS message in the build are in `docs/ARCHITECTURE.md` too, so one copy of each can go.

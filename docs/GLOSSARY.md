@@ -13,7 +13,8 @@ works is in the file or doc named with it.
 - **Service worker:** `public/app/background.js`.
 - **Extension page:** the React app, `index.html` and `src/`, in an iframe on the host page.
 - **The panel:** that iframe, `[data-cc-checker]`, 475px tall at the foot of the host page. "The checker" is the panel
-  with all that comes with it: the loupe and the added style. In the code, `checker` is the iframe alone.
+  with all that comes with it: the loupe and the added style. In the code,
+  `[data-cc-checker]` is the iframe alone, but `initChecker` and `closeChecker` act on all of it.
 - **Relay:** the service worker passing a message on between the other two. In a normal window `colorPicked` also
   reaches the extension page straight from the content script. That is the **direct copy,** and it is ignored, since in
   an incognito window only the relay arrives.
