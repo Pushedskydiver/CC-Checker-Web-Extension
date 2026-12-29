@@ -263,8 +263,9 @@ workers. `src/utils/color-utils.test.ts` is 25 Vitest cases since 17 September 2
     grep -n '"version"' package.json public/manifest.json
     ```
 
-- **Defaults in two files.** `DEFAULT_BACKGROUND` / `DEFAULT_FOREGROUND` in `src/context.tsx` and
-  `--background-color` / `--foreground-color` in `src/styles/globals.css` must be the same colours
+- **Defaults in three files.** `DEFAULT_BACKGROUND` / `DEFAULT_FOREGROUND` in `src/context.tsx`,
+  `--background-color` / `--foreground-color` in `src/styles/globals.css` and the pair in `public/error.html` must be
+  the same colours
   (`#222222` and `#222` are; `#222` and `#333` are not). Nothing links them, and no test
   compares them: the first-run e2e test reads the value the app sets, not the stylesheet's.
 - **Docs name real scripts.** `npm run lint`, `lint:ts`, `lint:js`, `lint:css`, `format`,
@@ -368,7 +369,7 @@ Sections in the source checklists with no equivalent here, and what would bring 
 ## See also
 
 - [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half
-- [DEVELOPMENT.md](DEVELOPMENT.md) — the full gate flow, release and merge policy
+- [DEVELOPMENT.md](DEVELOPMENT.md) — the review gate, the release steps and where each fact lives
 - [TESTING.md](TESTING.md) — how to run and write a test, and what a green run does not prove
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from
 - [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — what it sounds like when you are about to skip one

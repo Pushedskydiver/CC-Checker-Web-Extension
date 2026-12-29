@@ -58,8 +58,8 @@ A green run says nothing about any of these. `README.md` says how to load the bu
 - **A real refusal to copy.** The test stubs `document.execCommand` to return false.
 - **The Web Store package:** the zip, and what the store accepts.
 - **The value the hex copy button copies.** The share button's is tested, and both use `CopyCta`.
-- **The two homes of the default colours.** The first-run test compares the input with the custom property that the app
-  itself sets, so it passes when `src/styles/globals.css` holds another colour.
+- **The three homes of the default colours.** The first-run test compares the input with the custom property that the app
+  itself sets, so it passes when `src/styles/globals.css` or `public/error.html` holds another colour.
 - **Any page but the harness's own.** No test runs on a page whose styles or scripts fight the panel.
 - **Layout.** No screenshot is compared, and nothing reads the order of the emitted CSS.
 - **What the poor-contrast colours paint.** That test reads the custom properties each control sets, not the outline,

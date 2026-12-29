@@ -88,8 +88,9 @@ names, sequences and the Safari gap list: `docs/ARCHITECTURE.md`.
   content script's direct broadcast also arrives in Chrome and is ignored; handling both applies every pick twice.
 - **`localStorage` keys `background`, `foreground` (HSL tuples, hue normalised to 0 for greys) and
   `colors` (max 5 hex pairs).** The defaults `#ffe66d` / `#222222` exported from `src/context.tsx`
-  must match `--background-color` / `--foreground-color` in `src/styles/globals.css`. Nothing links
-  them, and no test compares them: the first-run e2e test reads the value the app sets, not the stylesheet's.
+  must match `--background-color` / `--foreground-color` in `src/styles/globals.css`, and the pair in
+  `public/error.html`. Nothing links them, and no test compares them: the first-run e2e test reads the value the app
+  sets, not the stylesheet's.
   Contrast and grades are derived on every render, never stored.
 - **The version lives in both `package.json` and `public/manifest.json`, unlinked.** Bump both. The
   store rejects a version that is not greater than the published one, so read that one from the store
@@ -149,8 +150,9 @@ before writing or changing any doc, this file included. The rest:
   `docs/SESSION-HANDOFF.local.md` §At the start of a session. Carried work and open decisions are in `docs/BACKLOG.md`.
 - **Before opening a PR:** read `docs/SELF-REVIEW.md`.
 - **Before reviewing a PR:** read `docs/DA-REVIEW.local.md`, then `docs/DA-REVIEW.md`.
-- **Before grilling a design or building a planned item:** read `docs/DEVELOPMENT.md` §The review gate. The rest of
-  that doc is the full process: gates, release, merge policy.
+- **Before planning a change, grilling a design, building a planned item or asking Alex to merge:** read
+  `docs/DEVELOPMENT.md` §One change in flight and §The review gate. Read the rest of it before a release, before sending
+  several agents at once, or before making a rule or a check.
 - **Before writing tests:** read `docs/TESTING.md`.
 - **Before changing code style or adding a component:** read `docs/CONVENTIONS.md`.
 - **Before a design decision, or when justifying a shortcut:** read `docs/RATIONALIZATIONS.md`.
