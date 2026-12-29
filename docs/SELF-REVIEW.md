@@ -265,9 +265,8 @@ workers. `src/utils/color-utils.test.ts` is 25 Vitest cases since 17 September 2
 
 - **Defaults in two files.** `DEFAULT_BACKGROUND` / `DEFAULT_FOREGROUND` in `src/context.tsx` and
   `--background-color` / `--foreground-color` in `src/styles/globals.css` must be the same colours
-  (`#222222` and `#222` are; `#222` and `#333` are not). Nothing links them; the e2e test
-  `renders with defaults, real font, and consistent first-run colours` compares the input value with
-  the custom property.
+  (`#222222` and `#222` are; `#222` and `#333` are not). Nothing links them, and no test
+  compares them: the first-run e2e test reads the value the app sets, not the stylesheet's.
 - **Docs name real scripts.** `npm run lint`, `lint:ts`, `lint:js`, `lint:css`, `format`,
   `format:check`, `build`, `watch`, `package`, `test`, `test:unit`, `test:e2e` — and nothing else.
   There is no `dev`, `start` or `typecheck`.
@@ -358,7 +357,7 @@ Sections in the source checklists with no equivalent here, and what would bring 
   one CI job with no hardcoded loops. Re-entry: a second workflow or a release script.
 - **Mutation-gate accuracy** (nas-stacks) — ~~no unit tests to mutate. Re-entry: unit tests for
   `src/utils/color-utils.ts`.~~ That re-entry fired on 17 September 2026; adopting a mutation gate
-  is a decision, not a consequence (`docs/TESTING.md` §Not ported).
+  is a decision, not a consequence (`docs/BACKLOG.md`, decision (f)).
 - **Monorepo, public API surface, TSDoc scope, lint-staged safety, `knip`** (moe, tamaclaude) —
   single package, nothing published to npm, no lint-staged hook, no `knip`. Re-entry: a second
   package or an npm publish.
@@ -370,7 +369,7 @@ Sections in the source checklists with no equivalent here, and what would bring 
 
 - [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half
 - [DEVELOPMENT.md](DEVELOPMENT.md) — the full gate flow, release and merge policy
-- [TESTING.md](TESTING.md) — what the e2e suite covers and what it cannot
+- [TESTING.md](TESTING.md) — how to run and write a test, and what a green run does not prove
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from
 - [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — what it sounds like when you are about to skip one
 - [CONVENTIONS.md](CONVENTIONS.md) — the conventions being checked

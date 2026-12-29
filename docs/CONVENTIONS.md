@@ -405,7 +405,7 @@ rather than implying coverage.
 
 - `docs/ARCHITECTURE.md` — the three execution contexts and the manifest reasoning
 - `docs/DEVELOPMENT.md` — how a change moves from edit to the Web Store
-- `docs/TESTING.md` — the e2e suite, what it proves and what it cannot
+- `docs/TESTING.md` — how to run and write a test, and what a green run does not prove
 - `docs/GIT.local.md` — branches, and the commit types with their gitmoji
 - `docs/REVIEW-PATTERNS.md` — the 4 September 2026 findings these rules cite
 - `docs/RATIONALIZATIONS.md` — the excuses that precede breaking one

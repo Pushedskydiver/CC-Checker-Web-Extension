@@ -1,0 +1,60 @@
+# Docs trim: handoff from session 8, 29 December 2026
+
+For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched. It replaces the seventh
+session's handoff.
+
+**Groups 1 to 3 are merged. Group 4 has begun with `docs/TESTING.md`, and its pull request waits for Alex to merge it. The
+rest of groups 4 and 5, and group 6, are not started.**
+
+## Decided
+
+- **Alex:** the key is `CC-008`. A count has one home. A rule with no exceptions gets a check wherever one can catch it.
+  Judgement rules are allowed for code style only. History goes from every doc.
+- **Alex, 28 December 2026:** the trim may edit `docs/ARCHITECTURE.md` and `docs/TESTING.md`, although
+  `chore/CC-004-copy-to-clipboard-4` changes them too. Keep that branch.
+- **Alex, 28 December 2026:** a merge commit is the default button. Every live doc says so.
+- **Claude, open to Alex:** the lists and these handoffs are `docs/research/04-docs-trim-*`. The one home of the two test
+  counts is the table at the top of `docs/TESTING.md`.
+
+## State
+
+- What changed in the testing doc, and what catches each cut rule now: [the list](04-docs-trim-5-testing.md).
+- Every `docs/*.local.md` is under 8,000 bytes.
+- Not checked: the trimmed agent of group 2 has still not been run. Its first run will be on the next doc-heavy pull
+  request that uses it.
+
+## In flight
+
+- **The testing doc,** on `docs/CC-008-trim-testing`, in the worktree `CC-Checker-docs-trim`, beside the checkout. Remove
+  both once its pull request has merged.
+
+## Next
+
+1. **Groups 4 and 5:** the other docs, largest first, one to a session: `docs/GLOSSARY.md`, then `docs/ARCHITECTURE.md`,
+   `docs/DEVELOPMENT.md`, `docs/CONVENTIONS.md`, `docs/SELF-REVIEW.md`, `docs/REVIEW-PATTERNS.md`,
+   `docs/RATIONALIZATIONS.md` and `README.md`. `docs/BACKLOG.md` decisions (l), (u), (v) and (m),
+   [the git settings' list](04-docs-trim-4-git-settings.md) and [the testing doc's list](04-docs-trim-5-testing.md), each
+   under "Found, for a later group", say what is already known to be wrong in them.
+    - The reviewer relies on `docs/SELF-REVIEW.md`, `docs/REVIEW-PATTERNS.md`, `docs/CONVENTIONS.md` and
+      `docs/ARCHITECTURE.md` for what the review frame cut, so check
+      [its list](04-docs-trim-3-review-frame.md) before you cut from any of them.
+    - `docs/TESTING.md` now relies on `docs/SELF-REVIEW.md` §Test accuracy, for which tests may use the patched manifest.
+    - `docs/GIT.local.md` relies on `docs/DEVELOPMENT.md` §Merged is not published for the release steps, and on its
+      §What must be true before asking Alex to merge for reading the CI run.
+2. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
+   Each deletion goes to Alex as a list first.
+
+Each group: the doc-rule and hard-rule passes in the brief, a list file of its own, one review that reads the removed
+lines, then its pull request. The prompt audit was for groups 1 and 2 only, so do not load it.
+
+## For Alex
+
+- Optional: which of the eight proposed checks in group 1's list to build. One would hold the default colours in the app
+  and the stylesheet together, which nothing does now.
+
+## To start
+
+- This file, and the brief: in the AIOS repository (`agentic-os`, beside this repo's parent folder),
+  `git show origin/main:spikes/lead-audit/build-3-brief.md`, and `docs/WRITING-DOCS.md` with its local file. Before
+  calling the change done, `da-review:review-change`.
+- Opus 5.6 at `high`. Read long docs by section: reading them whole is what filled session 5.

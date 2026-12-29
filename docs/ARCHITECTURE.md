@@ -213,7 +213,8 @@ in `context.tsx` must equal `--background-color` and `--foreground-color` on `:r
 `src/styles/globals.css`; `public/error.html` hard-codes the same pair. Nothing links them: the first
 paint uses the CSS values until the provider's effect writes the current hex pair onto
 `document.body.style`, so a mismatch shows as a flash. The e2e test "renders with defaults, real font,
-and consistent first-run colours" checks the background input and the computed custom property agree.
+and consistent first-run colours" checks that the background input agrees with the custom property the effect wrote. It
+does not read the stylesheet's value, so no test catches a mismatch.
 
 **Grades.** `getLevel` grades AAA at `>= 7`, AA and AAA Large at `>= 4.5`, AA Large at `>= 3`,
 matching WCAG's "at least". It used `>` until 18 September 2026, so a ratio of exactly 3.0 failed
@@ -311,7 +312,7 @@ build/
   `:global(body[data-contrast='poor'][data-background='light']) .badge` sets its locals to black-on-white, the `dark` twin to white-on-black — so no component reads
   anything from context for it. `isPoorContrast` and `isBackgroundDark` are not on the context value; the provider
   derives them only to write those two attributes. All fifteen sites (thirty Dark and Light rules) are pinned by one e2e test since
-  22 September 2026 (`docs/TESTING.md`, "poor contrast turns every themed control…"), which reads the
+  22 September 2026 (`test/e2e/extension.spec.ts`, "poor contrast turns every themed control…"), which reads the
   resolved colour of each overridden custom property rather than class names or spellings — which
   is how it held across the move into CSS (the atoms on 24 September 2026, the header title and the tabs on 28 September 2026), widened first to every
   element, every overridden property and both sides of the threshold.
@@ -325,7 +326,7 @@ build/
 Everything that needs a browser or `chrome.*` is a Playwright end-to-end test in `test/e2e/`
 (`fixtures.ts`, `extension.spec.ts`), configured by `playwright.config.ts`: 22 tests, 4 workers
 locally and 2 in CI, one retry in CI, traces kept on failure. The pure functions in `src/utils/` have
-Vitest unit tests instead (`docs/TESTING.md` §Unit tests).
+Vitest unit tests instead (`docs/TESTING.md`).
 
 ```bash
 npm run build && npm run test:e2e   # or: npm test
