@@ -68,8 +68,5 @@ clicking the toolbar, and that section now points to `docs/TESTING.md`, which sa
 
 ## Found, about the product, and not changed
 
-- **The loupe may come back after Escape.** `updateScreenShot` in `content.js` waits 66ms before it asks for a new
-  capture, and `closeColorPicker` clears the scroll timer but not that wait. Escape in that gap, or while the capture is on
-  its way, would let `updateImage` show the loupe again with its listeners gone. Read from the code, not reproduced.
 - **The font may not need to be in `web_accessible_resources`.** With it taken out of a build's manifest, the first-run
   e2e test still found the font loaded (29 December 2026). The error popup and a real install were not checked.

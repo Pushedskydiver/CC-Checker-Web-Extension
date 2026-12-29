@@ -737,14 +737,15 @@ test.describe('colour picker (needs captureVisibleTab)', () => {
 		await expect(loupe).toBeVisible();
 
 		await page.mouse.move(200, 60);
-		await page.mouse.wheel(0, 120);
 		// Hidden for about 66ms plus the capture, which toBeHidden polls too slowly
-		// to see, so this checks on every frame.
-		await page.waitForFunction(
+		// to see, so this checks on every frame, from before the scroll.
+		const hidden = page.waitForFunction(
 			() =>
 				document.querySelector<HTMLElement>('[data-cc-canvas-wrapper]')!
 					.style.display === 'none',
 		);
+		await page.mouse.wheel(0, 120);
+		await hidden;
 		await expect(loupe).toBeVisible();
 
 		// Red was here before the scroll, and green is here now.
