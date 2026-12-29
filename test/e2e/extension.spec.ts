@@ -725,6 +725,93 @@ test.describe('colour picker (needs captureVisibleTab)', () => {
 		await expect(loupe).toBeHidden();
 	});
 
+	test('scrolling mid-pick hides the loupe, then samples the page as it is now', async ({
+		page,
+		openChecker,
+	}) => {
+		const frame = await openChecker();
+		await frame
+			.getByRole('button', { name: 'Pick background colour' })
+			.click();
+		const loupe = page.locator('[data-cc-canvas-wrapper]');
+		await expect(loupe).toBeVisible();
+
+		await page.mouse.move(200, 60);
+		await page.mouse.wheel(0, 120);
+		// Hidden for about 66ms plus the capture, which toBeHidden polls too slowly
+		// to see, so this checks on every frame.
+		await page.waitForFunction(
+			() =>
+				document.querySelector<HTMLElement>('[data-cc-canvas-wrapper]')!
+					.style.display === 'none',
+		);
+		await expect(loupe).toBeVisible();
+
+		// Red was here before the scroll, and green is here now.
+		await page.mouse.move(240, 60);
+		await page.mouse.click(240, 60);
+		await expect(frame.locator('input#background')).toHaveValue('#00ff00');
+	});
+
+	test('Escape while a scroll re-capture is in flight leaves the loupe hidden', async ({
+		page,
+		openChecker,
+		serviceWorker,
+	}) => {
+		const frame = await openChecker();
+		await frame
+			.getByRole('button', { name: 'Pick foreground colour' })
+			.click();
+		const loupe = page.locator('[data-cc-canvas-wrapper]');
+		await expect(loupe).toBeVisible();
+
+		// The gap is too short to hit reliably, so hold the re-capture open.
+		await serviceWorker.evaluate(() => {
+			const g = globalThis as unknown as {
+				__captured: boolean;
+				__release: () => void;
+			};
+			const capture = chrome.tabs.captureVisibleTab.bind(chrome.tabs);
+			const released = new Promise<void>((resolve) => {
+				g.__release = resolve;
+			});
+			g.__captured = false;
+			chrome.tabs.captureVisibleTab = (async (
+				windowId: number,
+				options: chrome.extensionTypes.ImageDetails,
+			) => {
+				const data = await capture(windowId, options);
+				g.__captured = true;
+				await released;
+				return data;
+			}) as typeof chrome.tabs.captureVisibleTab;
+		});
+
+		await page.mouse.move(200, 60);
+		await page.mouse.wheel(0, 120);
+		await expect
+			.poll(() =>
+				serviceWorker.evaluate(
+					() =>
+						(globalThis as unknown as { __captured: boolean })
+							.__captured,
+				),
+			)
+			.toBe(true);
+
+		await frame.press('body', 'Escape');
+		await expect
+			.poll(() => page.evaluate(() => document.body.style.cursor))
+			.toBe('auto');
+		await serviceWorker.evaluate(() =>
+			(globalThis as unknown as { __release: () => void }).__release(),
+		);
+
+		// Long enough for the late reply to reach the page.
+		await page.waitForTimeout(300);
+		await expect(loupe).toBeHidden();
+	});
+
 	test('closing the checker mid-pick tears the picker down', async ({
 		page,
 		openChecker,

@@ -346,7 +346,7 @@ Worth knowing about the members:
 - **Two runners.** Vitest is 60 cases across `src/utils/color-utils.test.ts` (25, 17 September 2026),
   `src/utils/parse-color-input.test.ts` (11, 22 September 2026) and
   `src/utils/parse-picked-color.test.ts` (24, 16 October 2026); the e2e suite covers the rest:
-  22 Playwright tests in
+  the Playwright tests in
   `test/e2e/`, loading `build/` into a
   headless Chromium (`channel: 'chromium'`, `--load-extension`) and driving the real content script
   → service worker → iframe flow; the picker tests use the patched-manifest fixture (`test.use({
