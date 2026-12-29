@@ -238,8 +238,7 @@ PRs (#18–#25, security bumps from 2024), but those come from the repository's 
 setting, which does not use the file, so the visible activity was evidence for a different
 mechanism. The same shape was live until 11 September 2026: `.github/workflows/ci.yml` was
 configured but had never run and was not a required check on `main`; it became one the day of its
-first green run (PR #28), which is exactly the artefact this entry asks for
-(`docs/DEVELOPMENT.md` §CI, and what it can and cannot do).
+first green run (PR #28), which is exactly the artefact this entry asks for.
 
 **What to do instead.** Configured is not running. Find the artefact that proves the platform read
 the file — a Dependabot PR whose title matches your groups, a run on the Actions tab, a status check
@@ -281,7 +280,6 @@ bump both files, `npm run package`, and record the upload in `PROGRESS.md`. A me
 7. Commit as `docs: CC-<n> - 📝 Add "<rationalisation>" to RATIONALIZATIONS` (`docs/GIT.local.md`
    §Commit messages).
 
-`AGENTS.md`, `docs/SELF-REVIEW.md` and `docs/DEVELOPMENT.md`
-point here from their own sections. The hub's reviewer consults this file only
+`AGENTS.md` and `docs/SELF-REVIEW.md` point here from their own sections. The hub's reviewer consults this file only
 when about to dismiss a finding, never as part of the standard brief: a list of excuses read too
 early becomes a menu.
