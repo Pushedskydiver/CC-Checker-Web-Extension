@@ -27,7 +27,7 @@ works is in the file or doc named with it.
 - **Patched manifest:** the copy with wider permissions that the e2e picker tests load, never the shipped one
   (`docs/TESTING.md` §How the e2e suite reaches the extension).
 - **Dynamic URL:** what `use_dynamic_url: true` in the manifest gives: an address for `index.html` that changes each
-  session, so that a page cannot tell the extension is installed by asking for a file at a fixed address.
+  session (`docs/ARCHITECTURE.md` §Permissions and resources says why).
 - **Restricted page:** one the checker cannot open on, by `isRestrictedUrl` in `background.js`, such as `chrome://` or
   the Web Store. A tab opened before the extension was installed or updated is not one, though it shows the same
   **error popup** (`public/error.html`) until it is reloaded.

@@ -105,7 +105,7 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   human-authored.
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
   the number out. The home of the two test counts is the table at the top of `docs/TESTING.md`. `AGENTS.md`,
-  `copilot-surrogate.md`, `docs/TESTING.md` and `docs/GLOSSARY.md` are done; the other docs follow with their group of
+  `copilot-surrogate.md`, `docs/ARCHITECTURE.md`, `docs/TESTING.md` and `docs/GLOSSARY.md` are done; the other docs follow with their group of
   the docs trim (`CC-008`). `docs/SELF-REVIEW.md` §Claims and consistency still says that a count is restated on
   purpose, which goes too.
 - **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
