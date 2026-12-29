@@ -254,8 +254,8 @@ have, and only a second look at the fix saw it (Session 8 pattern 2, in `git sho
 the nearest cousin: a refactor rather than a review fix, whose "typed" rewrite of a harmless no-op shipped the defect the
 no-op had been masking.
 
-- **Detect:** after a fix, attack the fix, not only the finding: plant the wrong input again. `docs/DEVELOPMENT.md`
-  §Review rounds, fan-out and worktrees has the rule, and `docs/SELF-REVIEW.md` says what to re-check.
+- **Detect:** after a fix, attack the fix, not only the finding: plant the wrong input again. The skill
+  `da-review:review-change`, step 4, has the rule, and `docs/SELF-REVIEW.md` says what to re-check.
 
 ---
 

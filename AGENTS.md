@@ -149,8 +149,8 @@ before writing or changing any doc, this file included. The rest:
   `docs/SESSION-HANDOFF.local.md` §At the start of a session. Carried work and open decisions are in `docs/BACKLOG.md`.
 - **Before opening a PR:** read `docs/SELF-REVIEW.md`.
 - **Before reviewing a PR:** read `docs/DA-REVIEW.local.md`, then `docs/DA-REVIEW.md`.
-- **Before grilling a design or building a planned item:** read `docs/DEVELOPMENT.md` §The review gate. The rest of
-  that doc is the full process: gates, release, merge policy.
+- **Before grilling a design, building a planned item or asking Alex to merge:** read `docs/DEVELOPMENT.md` §The review
+  gate. Read the rest of that doc before a release, or before making a rule or a check.
 - **Before writing tests:** read `docs/TESTING.md`.
 - **Before changing code style or adding a component:** read `docs/CONVENTIONS.md`.
 - **Before a design decision, or when justifying a shortcut:** read `docs/RATIONALIZATIONS.md`.
