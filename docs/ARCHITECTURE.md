@@ -54,6 +54,8 @@ This table is the contract. Each message is `{ type, … }`.
 - **One pick, in order:** the iframe sends `getScreenshot`, the worker captures the tab, and the content script shows the
   loupe. A scroll or a resize hides it and sends `updateScreenShot`, whose reply shows it again on a new capture. A click
   sends `colorPicked`. The iframe checks that, sets the colour, and sends `closeColorPicker`, as Escape does too.
+- **A re-capture's reply that arrives after `closeColorPicker` is ignored.** Otherwise the loupe comes back with its
+  listeners gone.
 - **An invalid `colorPicked` is dropped whole,** with one `console.warn`, and the loupe stays open.
 - **`devicePixelRatio` is read on every mouse move,** because the page's zoom, and so the screenshot's scale, can change
   after the script has loaded.

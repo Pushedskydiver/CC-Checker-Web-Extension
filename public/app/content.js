@@ -6,7 +6,7 @@ const IFRAME_HEIGHT = 475;
 const LOUPE_SIZE = 8; // sampled pixels per side
 
 let scrollStopDelay = null;
-let keyValue = null;
+let keyValue = null; // the colour being picked, null when no pick is active
 
 const image = new Image();
 
@@ -116,6 +116,7 @@ function closeColorPicker() {
 	const canvasWrapper = getCanvasWrapper();
 
 	clearTimeout(scrollStopDelay);
+	keyValue = null;
 
 	window.removeEventListener('resize', scrollStop);
 	window.removeEventListener('scroll', scrollStop);
@@ -148,7 +149,8 @@ function getScreenshot({ key, data }) {
 function updateImage({ data }) {
 	const canvasWrapper = getCanvasWrapper();
 
-	if (!canvasWrapper) return;
+	// A re-capture asked for before the pick ended can still arrive after it.
+	if (!canvasWrapper || keyValue === null) return;
 
 	canvasWrapper.style.display = 'block';
 	image.src = data;
