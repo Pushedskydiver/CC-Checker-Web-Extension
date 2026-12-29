@@ -98,9 +98,9 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 `git show dd868ca:PROGRESS.md`, step 7. The next new one is (w).
 
 - **(b)** When the sibling's five fixes start. It was "before or after `CC-004` finishes", and only row 12 is left.
-- **(f)** Whether to adopt a mutation gate, whose re-entry condition fired when the colour utilities got unit tests: over
-  those it costs seconds. Coverage thresholds and `fast-check` were waiting on the same condition. Until then the builder
-  breaks each changed line by hand (`docs/TESTING.md` §The mutation table).
+- **(f)** Whether to adopt a mutation gate, whose re-entry condition fired when the colour utilities got unit tests, which
+  run in about 100ms. What a gate would cost has not been measured. Coverage thresholds and `fast-check` were waiting on
+  the same condition. Until then the builder breaks each changed line by hand (`docs/TESTING.md` §The mutation table).
 - **(g)** Whether to adopt `docs/INDEX.md`, whose "after roughly ten PRs" condition fired at 28 merged, 21 of them
   human-authored.
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave

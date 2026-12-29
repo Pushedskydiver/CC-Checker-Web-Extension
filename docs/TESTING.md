@@ -60,6 +60,7 @@ A green run says nothing about any of these. `README.md` says how to load the bu
 - **The value the hex copy button copies.** The share button's is tested, and both use `CopyCta`.
 - **The two homes of the default colours.** The first-run test compares the input with the custom property that the app
   itself sets, so it passes when `src/styles/globals.css` holds another colour.
+- **Any page but the harness's own.** No test runs on a page whose styles or scripts fight the panel.
 - **Layout.** No screenshot is compared, and nothing reads the order of the emitted CSS.
 - **What the poor-contrast colours paint.** That test reads the custom properties each control sets, not the outline,
   border or hover style that uses them.
@@ -85,7 +86,8 @@ reproduced nothing.
 ### In an e2e test
 
 - **Act and look as a user would,** through the `Frame` that `openChecker` returns and the host `page`. Import nothing from
-  `src/`. `serviceWorker.evaluate` is the one exception, because the worker has no DOM.
+  `src/`. Go round the interface only for what a user cannot cause or see: a call in the service worker, a relayed
+  message (`sendToActiveTab`), a stubbed refusal, or what is in `localStorage`.
 - **Find elements by role and accessible name,** so that the test fails when the accessibility does. An id is fine where it
   is the app's own contract, such as a skip link's target.
 - **Assert on named, visible values:** the ratio, an input, a custom property, an ARIA attribute, the cursor.
@@ -94,7 +96,10 @@ reproduced nothing.
   assignment it sees no change and never calls `onChange`. Playwright's `fill` throws `Malformed value` on a range when the
   browser snaps the value to a step. Use `fill` for the text inputs.
 - **Wait for a condition, not a time.** `waitForTimeout` is for proving that something did not happen, which cannot be
-  waited for. Keep it short, and say what it is for.
+  waited for, and for the content script's start, which gives no signal (the `page` fixture). Keep it short, and say what
+  it is for.
+- **Count what must happen once.** A colour applied twice looks the same as once, so the pick test counts
+  `closeColorPicker` messages: two would mean that `useColorPicked` handled both copies.
 - **A fixture that opens a server calls `closeAllConnections()` before `close()`.** Chromium keeps its sockets alive, so
   without it every assertion passes and the test still times out.
 

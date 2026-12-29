@@ -369,7 +369,7 @@ Sections in the source checklists with no equivalent here, and what would bring 
 
 - [DA-REVIEW.local.md](DA-REVIEW.local.md) — the reviewer's frame, this repo's half
 - [DEVELOPMENT.md](DEVELOPMENT.md) — the full gate flow, release and merge policy
-- [TESTING.md](TESTING.md) — what the e2e suite covers and what it cannot
+- [TESTING.md](TESTING.md) — how to run and write a test, and what a green run does not prove
 - [REVIEW-PATTERNS.md](REVIEW-PATTERNS.md) — the 4 September 2026 findings these checks came from
 - [RATIONALIZATIONS.md](RATIONALIZATIONS.md) — what it sounds like when you are about to skip one
 - [CONVENTIONS.md](CONVENTIONS.md) — the conventions being checked
