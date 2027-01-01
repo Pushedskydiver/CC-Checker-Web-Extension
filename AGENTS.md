@@ -136,15 +136,16 @@ names, sequences and the Safari gap list: `docs/ARCHITECTURE.md`.
   states the same fact, by its meaning as well as its words. The files `.aios/lock.json` lists are the AIOS
   hub's: never edit one here, because the next sync overwrites it.
 - **Instruction-file budget: about 150 prose lines** for what is always loaded: this file, the
-  `CLAUDE.md` stub that imports it and `.claude/rules/*.md`. Run this whenever one of them is touched. It leaves out
+  `CLAUDE.md` stub that imports it and `.claude/rules/*.md`. The hub's longer rules file took it past that, with Alex's
+  yes (1 January 2027), so add nothing here without a cut. Run this whenever one of them is touched. It leaves out
   fenced code blocks and blank lines:
   `awk '/^```/{f=!f; next} f{next} /^[[:space:]]*$/{next} {n++} END{print n}' AGENTS.md CLAUDE.md .claude/rules/*.md`.
 
 ## Key docs
 
-`.claude/rules/aios-hub.md` names the git, handoff and doc-writing docs, each with its local file. Read the git pair
-before naming a branch or writing a commit message, the handoff pair before handing off, and the doc-writing pair
-before writing or changing any doc, this file included. The rest:
+`.claude/rules/aios-hub.md` names the git and doc-writing docs, each with its local file, and the handoff's local file,
+beside `docs/SESSION-HANDOFF.md`. Read the git pair before naming a branch or writing a commit message, the handoff pair
+before handing off, and the doc-writing pair before writing or changing any doc, this file included. The rest:
 
 - **At session start:** read `PROGRESS.md` for the current state and next steps, then run the checks in
   `docs/SESSION-HANDOFF.local.md` §At the start of a session. Carried work and open decisions are in `docs/BACKLOG.md`.

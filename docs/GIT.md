@@ -1,4 +1,4 @@
-<!-- synced-docs: GIT version 4 -->
+<!-- synced-docs: GIT version 5 -->
 # Git conventions
 
 **The goal:** the history says what each change was and why, no work is lost on the way there, and nothing reaches a repo's main branch that Alex has not let through.
@@ -24,7 +24,7 @@ The README of the hub's `git-guard` plugin, in the `aios-hub` marketplace, holds
 - **Copy a gitmoji from the local file's table byte for byte.** Some, such as `♻️` and `⚡️`, carry a trailing U+FE0F that is easily lost, and a commit check or a `grep` compares the exact bytes.
 - **Every commit Claude writes ends with a `Co-Authored-By:` trailer** naming the model that wrote it. When a worker on another model made the edits, a second trailer names that model.
 - **Never `--amend`.** A follow-up, however small, is a new commit, because a review, a PR or a handoff entry may already cite the old hash, and amending a pushed commit needs a force-push. When a hook fails, fix the cause, stage again and commit again.
-- **Pass a multi-line message or PR body through a single-quoted heredoc** (`<<'EOF'`). An unquoted one runs backticks as commands.
+- **Pass a multi-line commit message, or a PR body written to its file, through a single-quoted heredoc** (`<<'EOF'`). An unquoted one runs backticks as commands.
 
 ## Branches
 
@@ -65,6 +65,7 @@ A step is left out only where its skill says the change does not need it. The lo
 
 - **The repo's own review gate runs before the PR opens.**
 - **Where the repo squash-merges with the PR's title** (GitHub's `PR_TITLE` setting), that title becomes the commit on the main branch, so write it in the commit format when the PR opens. `gh pr edit <n> --title "..."` fixes it later with no new commit. Two unrelated changes are two PRs.
+- **Write the body to a file first, then open the PR in a command of its own:** `gh pr create --title "..." --body-file <file>`, after at most one literal `cd <folder> &&`. Where git-guard's gate runs, it denies `--body`, `--body-file -`, `--fill`, and a pipe, a redirect or a second command on the same line.
 - **The body says what changed and why, what was run and its result, and what is not verified.** Others act on it, so check each claim at its source first. Fill in the repo's template and set its labels when the PR opens. Where the template has no reading order, add one.
 - **Alex approves and merges.** A session does neither. The one exception is a merge Alex has granted in the default branch's `.aios/manifest.json`. Never merge through `gh api` or by any other route: git-guard does not catch it, and it is still a merge.
 

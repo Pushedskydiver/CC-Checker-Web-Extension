@@ -117,13 +117,10 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   for type-only renames? Default: a slip.
 - **(u) Settled, not yet done** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck, in every doc.
   One place still says that struck text is kept: `docs/SESSION-HANDOFF.local.md` §The entry.
-- **(v) Settled, not yet done** (Alex, 28 December 2026): where a rule here went against `docs/WRITING-DOCS.md`, the
-  core's rule now holds, with one exception, for code style, in `docs/WRITING-DOCS.local.md`. What is left to change, each
-  with its group:
-    - "A rule becomes a gate only once it has been broken" goes. A rule with no exceptions gets a check wherever one can
-      catch it (`docs/REVIEW-PATTERNS.md`, pattern 8, on dangling class names). The checks proposed so far are in
-      `docs/research/04-docs-trim-1-loaded-files.md`, `docs/research/04-docs-trim-9-conventions.md` and
-      `docs/research/04-docs-trim-10-self-review.md`, for Alex.
+- **(v)** Which of the proposed checks to build. A rule with no exceptions gets a check wherever one can catch it (Alex,
+  28 December 2026; `docs/DEVELOPMENT.md` §Process-rule promotion), and building one is his call. They are in
+  `docs/research/04-docs-trim-1-loaded-files.md`, `docs/research/04-docs-trim-9-conventions.md` and
+  `docs/research/04-docs-trim-10-self-review.md`.
 - **Labels,** with no letter: whether to adopt a taxonomy for PRs. There is none, and the point set to reconsider it,
   thirty human PRs, has passed.
 
