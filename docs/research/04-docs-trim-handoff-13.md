@@ -1,11 +1,10 @@
-# Docs trim: handoff from session 12, 1 January 2027
+# Docs trim: handoff for session 13, 1 January 2027
 
-For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched. It replaces the eleventh
-session's handoff.
+For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched. It replaces session 12's
+handoff, whose pull request has merged.
 
-**Groups 1 to 3 are merged, and so are four docs of group 4: testing, glossary, architecture and development. The fifth,
-`docs/CONVENTIONS.md`, is trimmed and reviewed, and its pull request is open for Alex. The rest of groups 4 and 5, and
-group 6, are not started.**
+**Groups 1 to 3 are merged, and so are five docs of group 4: testing, glossary, architecture, development and
+conventions. The rest of groups 4 and 5, and group 6, are not started. Next is `docs/SELF-REVIEW.md`.**
 
 ## Decided
 
@@ -23,7 +22,8 @@ group 6, are not started.**
 
 - What was cut from the conventions, and where each thing is held now: [the list](04-docs-trim-9-conventions.md).
 - Every `docs/*.local.md` is under 8,000 bytes.
-- The review of the conventions, its findings, and the pre-push run are in the pull request's body.
+- The conventions merged as pull request 168 (`23cf064`), with CI green on `main`. Its body has the review's findings.
+- That review found rules shortened until they lost a condition. Compare each shortened rule with its old text.
 - To save time, run the pre-push suite's independent parts side by side: the four lint scripts, the unit tests, and the
   build followed by the e2e suite.
 - Not checked: the trimmed agent of group 2 has still not been run. Its first run will be on the next doc-heavy pull
@@ -31,8 +31,9 @@ group 6, are not started.**
 
 ## In flight
 
-- **The conventions,** on `docs/CC-008-trim-conventions`, in the worktree `.claude/worktrees/affectionate-elgamal-5fe2d8`
-  inside the checkout. `gh pr list` says whether its pull request is still open. Remove both once it has merged.
+- **The self-review doc,** on `docs/CC-008-trim-self-review`, in the worktree
+  `.claude/worktrees/affectionate-elgamal-5fe2d8` inside the checkout. So far the branch holds only this handoff, and it
+  has no pull request. The session that trims the doc replaces this file in the same pull request.
 
 ## Next
 
@@ -63,7 +64,8 @@ lines, then its pull request. The prompt audit was for groups 1 and 2 only, so d
 - Four small things about the product, read and not changed, are at the end of
   [the conventions' list](04-docs-trim-9-conventions.md). One more, a font that may not need to be web-accessible, is at the
   end of [the architecture doc's list](04-docs-trim-7-architecture.md).
-- Merge the conventions' pull request, or say what to change in it.
+- One moderate [Dependabot alert](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/security/dependabot/179) on
+  `main`, which nobody has looked into.
 - Optional: which of the sixteen proposed checks to build, eight in [group 1's list](04-docs-trim-1-loaded-files.md) and
   eight in [the conventions' list](04-docs-trim-9-conventions.md).
 
