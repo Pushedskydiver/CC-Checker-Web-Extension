@@ -52,8 +52,9 @@ To see the style, read `src/components/01-atoms/badge/` and `src/components/02-m
 - **Destructure a tuple with defaults,** `const [h, s = 0, l = 0] = hsl`, rather than index it and assert:
   `noUncheckedIndexedAccess` makes each element possibly `undefined`.
 - **Do not change a value you were handed.** Copy it, change the copy and pass that on, as `ColourControl.handleChange`
-  does. ESLint's `react-hooks/immutability` catches this for state and context values in a component or a hook, but not
-  for an argument in a plain function.
+  does. ESLint's `react-hooks/immutability` refuses an assignment into state, a context value, a prop or a hook's argument.
+  It does not see a method that changes the array, such as `.sort()` or `.reverse()`, nor a change made in a plain
+  function.
 - **An effect only reaches outside React:** it subscribes, writes to `body`, or cleans up. ESLint refuses one that sets
   state as it runs. Where a subscription needs current state, use `useEffectEvent`, as `useColorPicked` does, so that it
   subscribes once.
@@ -66,14 +67,15 @@ To see the style, read `src/components/01-atoms/badge/` and `src/components/02-m
 ## Files and naming
 
 - **Files and directories are kebab-case.** A hook is the exception: it has a file of its own in `src/hooks/`, with the
-  hook's name (`useTabbed.ts`).
+  hook's name (`useTabbed.ts`). Only `useColourContrast` has none: it is beside its context, in `src/context.tsx`.
 - **The tiers are numbered:** `01-atoms`, `02-molecules`, `03-organisms`, `04-layouts`. A component imports from its own
-  tier or a lower number, never a higher one, so that no two tiers depend on each other. Nothing checks
-  this.
+  tier or a lower number, never a higher one, so that no two tiers depend on each other. Nothing
+  checks this.
 - **A component's directory holds `<name>.tsx` and `<name>.module.css`,** the second only if it has styles. An organism's
   own parts go in `components/` inside it.
-- **Import by `~/` from another directory, and relatively from the same one or from a sibling in the same tier:**
-  `~/utils/color-utils`, but `../text/text`. `src/app.tsx` and `src/context.tsx` use `./`, being at the root.
+- **Import by `~/` from another directory, and relatively from the same one, from a sibling in the same tier, or between
+  an organism and its own `components/`:** `~/utils/color-utils`, but `../text/text`. `src/app.tsx` and
+  `src/context.tsx` use `./`, being at the root.
 - **Imports come in four groups, with a blank line between:** packages, project modules, the CSS module, then
   `import type`. Nothing checks the order. ESLint does refuse an import used only for types that is not marked `type`.
 - **Rename a file's case with `git mv`,** and in a commit of its own. `AGENTS.md` says what goes wrong with case.
@@ -84,7 +86,7 @@ To see the style, read `src/components/01-atoms/badge/` and `src/components/02-m
 
 - **CSS Modules only,** one for each component. `src/styles/globals.css` is the one global sheet.
 - **Shared styles are in `src/styles/modules/`.** `container` and `typography` come in by `composes`, and a breakpoint by
-  `@value`. Import each breakpoint where it is used, and write no width in pixels:
+  `@value`. Import each breakpoint where it is used, and write no pixel width in a media query:
 
     ```css
     @value containers: '../../../styles/modules/container.module.css';
@@ -107,8 +109,9 @@ To see the style, read `src/components/01-atoms/badge/` and `src/components/02-m
 - **Take colours from `--background-color` and `--foreground-color`,** through a custom property of the component's own,
   such as `--badge-bg-color`. They change as the app runs, so `custom-properties` stays `false` in `vite.config.ts`.
 - **Poor contrast is two rules in the component's stylesheet,** not a class: one for
-  `:global(body[data-contrast='poor'][data-background='light'])`, which makes its colours black, and the `dark` twin, which
-  makes them white (`docs/ARCHITECTURE.md` §Styling).
+  `:global(body[data-contrast='poor'][data-background='light'])`, which makes whatever shows against the panel black, and
+  the `dark` twin, which makes it white (`docs/ARCHITECTURE.md` §Styling). Text on a control's own background takes the
+  opposite colour, as in `cta.module.css`.
 - **Stylelint refuses** a physical property where a logical one exists (`margin-left`, `width`), `!important`, and nesting
   past four levels. It does not read the CSS string in `public/app/content.js`, which uses the first two on purpose: it
   places a loupe at the mouse's position on someone else's page, and has to beat that page's styles.
@@ -150,7 +153,8 @@ Where no check can see a fault, such as the order of the emitted CSS, a person r
 Each with what would reopen it. `knip` and a mutation gate are in `docs/BACKLOG.md`.
 
 - **Limits on complexity, and `eslint-plugin-functional`:** until reviews have twice found a file too long to read.
-- **An import-sort plugin:** until a review has raised the order more than once.
+- **An import-sort plugin:** until Alex takes the check proposed for it (`docs/BACKLOG.md`, decision (v)). It would be a new
+  dependency.
 - **Zod:** until something has to be parsed that a guard written by hand, as in `src/utils/parse-picked-color.ts`, cannot
   check readably.
 - **A `Result` type:** until a caller needs to know why a call failed. Now each such function returns `null` or `false`.

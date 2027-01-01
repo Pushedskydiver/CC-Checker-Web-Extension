@@ -106,10 +106,11 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
   the number out. The home of the two test counts is the table at the top of `docs/TESTING.md`. `AGENTS.md`,
   `copilot-surrogate.md`, `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md` and
-  `docs/GLOSSARY.md` are done; the other docs follow with their group of the docs trim (`CC-008`). `docs/SELF-REVIEW.md` §Claims and consistency still says that a count is restated on
-  purpose, which goes too.
+  `docs/GLOSSARY.md` are done; the other docs follow with their group of the docs trim (`CC-008`). `docs/SELF-REVIEW.md`
+  §Claims and consistency still says that a count is restated on purpose, which goes too.
 - **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
-  history shows the 18th (`4799394`): `README.md` and `docs/SELF-REVIEW.md`. Every count is correct; only the date is wrong. Each goes with its count, under (l).
+  history shows the 18th (`4799394`): `README.md` and `docs/SELF-REVIEW.md`. Every count is correct; only the date is
+  wrong. Each goes with its count, under (l).
 - **(n)** Whether `lint:js` gains `--max-warnings 0`. In #68, dropping `isBackgroundDark` from an effect's dependencies
   passed `npm run lint`, because `react-hooks/exhaustive-deps` is a warning in the recommended set. The flag cost
   nothing on that branch.
