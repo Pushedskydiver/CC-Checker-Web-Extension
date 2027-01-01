@@ -74,12 +74,12 @@ inside §Comments. Only records name them.
 ## Checks proposed, for Alex
 
 None is built. They follow the eight in [group 1's list](04-docs-trim-1-loaded-files.md). 10, 12, 13, 14, 15 and 16 were
-run on the tree on 1 January 2027. 9 and 11 have not been tried.
+run on `src/` on 1 January 2027. 9 and 11 have not been tried.
 
 9. **No component imports from a higher tier.** ESLint's own `no-restricted-imports`, set for each tier, with no new
    dependency. A planted upward import passes today.
 10. **Only `src/context.tsx` uses `localStorage`.** ESLint's own `no-restricted-globals`. Set for `src/`, it refuses only that
-    file today, which it would be let off for. Two e2e tests read `localStorage` too.
+    file today, which it would be let off for. One e2e test reads `localStorage` too.
 11. **Imports come in their four groups.** Nothing installed can hold this, so it needs a new dependency, or a small rule of
     our own. The tree has two breaches: `cta.tsx` (below), and `src/utils/color-utils.test.ts`, which splits its project
     imports with a blank line.
