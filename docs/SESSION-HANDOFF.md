@@ -1,4 +1,4 @@
-<!-- synced-docs: SESSION-HANDOFF version 14 -->
+<!-- synced-docs: SESSION-HANDOFF version 15 -->
 # Session handoff
 
 **The goal:** a new session can carry the work on from the newest `PROGRESS.md` entry alone, without asking Alex anything he has already decided, and without redoing work that is done.
@@ -15,7 +15,7 @@ Hand off at a natural boundary:
 - Alex stops for the day, or moves to an unrelated workstream (offer a fresh session for it);
 - the next unit is large and this session is already long.
 
-Do not hand off for a count of tokens above load. Three limits are hard boundaries, and each is Alex's to lift:
+Below the context guard's first mark, do not hand off for a count of tokens. Three limits are hard boundaries, and each is Alex's to lift:
 
 | Limit | What to do |
 |---|---|
@@ -23,7 +23,9 @@ Do not hand off for a count of tokens above load. Three limits are hard boundari
 | **The five-hour window at 85% or more** | Start no new subagent or side session. Do work that needs none and tell Alex the reset time. When the reset is near, offer to wait for it on a background timer. Otherwise write the handoff. |
 | **Either weekly figure at 85% or more** | Ask Alex before starting any subagent or side session. |
 
-Read these with `get_usage` (in the desktop app, a deferred tool: load `mcp__ccd_session_mgmt__get_usage` with ToolSearch) when a unit of work ends, and before a batch of subagents or a side session, not before each subagent. On the CLI, ask Alex for `/usage`. There is no usage check to run at load.
+Where the hub's context guard is installed, it adds a line to the context as the session passes each of two marks, once. When the first line comes, at 210,000 tokens unless the repo's manifest sets another, finish the unit of work in progress and start no other. When the second comes, at 240,000 tokens unless the repo's manifest sets another, hand off now: finish the step in progress and write the handoff. Carrying on past the second line is Alex's to allow. If a reading of the usage is past a mark and no line has come, act as if it had. The line can come two calls late. If it has still not come after two more calls, at least one of them with a tool, and the session began after the install, tell Alex that the guard was silent.
+
+Read the three limits with `get_usage` (in the desktop app, a deferred tool: load `mcp__ccd_session_mgmt__get_usage` with ToolSearch) when a unit of work ends, and before a batch of subagents or a side session, not before each subagent. On the CLI, ask Alex for `/usage`. There is no usage check to run at load.
 
 After an automatic compaction, re-read the newest entry and `git status` before the next step, since detail may be gone.
 

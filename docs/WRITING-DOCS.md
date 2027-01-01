@@ -1,4 +1,4 @@
-<!-- synced-docs: WRITING-DOCS version 1 -->
+<!-- synced-docs: WRITING-DOCS version 2 -->
 # Writing docs
 
 **The goal:** every doc has a reader, tells them what is true now, and is easy for them to use. Read this before writing or changing a doc.
@@ -7,7 +7,7 @@ This is the hub's canonical text. Each repo that takes it holds a copy, the cano
 
 The local file names each doc that is not Claude's and whose it is, and where rule 10's unbuilt work goes. Where the repo has them, it also names the design records that keep their history, its cleanup doc and its size caps. A rule here holds unless the local file names it and says why it differs.
 
-Alex approved these rules for AIOS on 2026-12-22 and for the hub on 2026-12-23. Why each is here is in the draft he approved, AIOS's `spikes/docs-audit/rules-draft.md`.
+The rules are Alex's, so a change to one is his to approve.
 
 ## Every doc
 
