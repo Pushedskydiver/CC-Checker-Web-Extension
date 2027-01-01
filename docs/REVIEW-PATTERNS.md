@@ -15,7 +15,7 @@ Git's index can spell a path one way and the disk another, and macOS treats the 
 on the Mac, and a fresh clone on Linux cannot build. Here the index held `01-Atoms/`, `Icon/` and others, while the disk
 and every import were in lower case. A clone on a case-sensitive disk failed with `UNRESOLVED_IMPORT` and 21 type errors.
 
-- **Look for:** a path that was renamed or added. This must print nothing: `git ls-files src | grep -E '/[A-Z]'`.
+- **Look for:** a path that was renamed or added. This must print nothing: `git ls-files src | grep -E '/[0-9-]*[A-Z]'`.
 - **Catches it:** CI, which builds on Linux and is required on `main`. A green build on a Mac does not, and nothing checks a
   path that only a doc names.
 
@@ -61,8 +61,9 @@ arrived after it and did the same (PRs 165 and 166).
 
 - **Look for:** an `addEventListener` with no `removeEventListener` for the same function on the close path; a close path
   that removes the DOM before it stops what can put it back; and a reply that can arrive after the close.
-- **Catches it:** the e2e test "closing the checker mid-pick tears the picker down", and those on Escape and on closing
-  while a capture is on its way. A listener or a reply added later needs a test of its own.
+- **Catches it:** the e2e test "closing the checker mid-pick tears the picker down", if `closeChecker` stops calling
+  `closeColorPicker`, and the tests on Escape and on closing while a capture is on its way, for a late reply. Nothing
+  catches a listener left behind, or the two steps of the close in the wrong order: the suite passes with either.
 
 ## 6. Double delivery — broadcast plus relay
 
@@ -122,9 +123,9 @@ With no `min`, the browser counts a slider's steps from its first value, so it m
 and lightness could not reach exactly 0 or 1, and the top of the lightness track gave `#fefefe`, not `#ffffff`.
 `RangeInput` now sets `min` to 0.
 
-- **Look for:** an `<input type="range">` outside `RangeInput`.
-- **Catches it:** for the HSL sliders, the e2e test "HSL sliders reach their endpoints and drive the hex". For a new one,
-  nothing.
+- **Look for:** an `<input type="range">` outside `RangeInput`, and a `min` passed to it without a reason.
+- **Catches it:** if `RangeInput` loses its `min`, the e2e test "HSL sliders reach their endpoints and drive the hex",
+  which moves one slider. For a slider outside `RangeInput`, or one passed another `min`, nothing.
 
 ## The meta-pattern: a fix carrying the next defect
 

@@ -27,8 +27,8 @@ self-review. The seventh, `docs/REVIEW-PATTERNS.md`, is trimmed, in the pull req
 - What was cut from the review patterns, and where each thing is held now: [the list](04-docs-trim-11-review-patterns.md).
 - The hub's check says that all six managed files are in sync. The sync is a commit of its own, under `CC-006`, the key
   that `.aios/manifest.json` sets for one.
-- The pre-push suite passed on 1 January 2027, before any edit. Since then only Markdown has changed, and the hub's
-  `.aios/lock.json`.
+- The pre-push suite passed on 1 January 2027, on the commit the review read. Only Markdown has changed since.
+- The one review found five faults, none blocking, and all five are fixed. Claude checked the fixes, not a fresh context.
 - A shortened rule can lose a condition. Compare each one with its old text.
 - Not checked: the trimmed agent of group 2 has still not been run. Its first run will be on the next doc-heavy pull
   request that uses it.
@@ -42,12 +42,12 @@ self-review. The seventh, `docs/REVIEW-PATTERNS.md`, is trimmed, in the pull req
 ## Next
 
 1. **Groups 4 and 5:** the other docs, one to a session: `docs/RATIONALIZATIONS.md`, then `README.md`. `docs/BACKLOG.md`
-   decisions (l), (v) and (m), and each earlier list under "Found, for a later group", say what is already known to be
+   decisions (l) and (m), and each earlier list under "Found, for a later group", say what is already known to be
    wrong in them: lists [4](04-docs-trim-4-git-settings.md), [5](04-docs-trim-5-testing.md),
    [6](04-docs-trim-6-glossary.md), [7](04-docs-trim-7-architecture.md), [8](04-docs-trim-8-development.md),
    [9](04-docs-trim-9-conventions.md), [10](04-docs-trim-10-self-review.md) and [11](04-docs-trim-11-review-patterns.md).
-    - Six entries of `docs/RATIONALIZATIONS.md` tell a story that `docs/REVIEW-PATTERNS.md` also tells, in patterns 1, 2, 7,
-      8, 9 and 10. Search the other docs and the lists for what they rely on it for before you cut.
+    - Seven entries of `docs/RATIONALIZATIONS.md` tell a story that `docs/REVIEW-PATTERNS.md` also tells, in patterns 1, 2,
+      4, 6, 7, 8, 9 and 10. Search the other docs and the lists for what they rely on it for before you cut.
 2. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
    Each deletion goes to Alex as a list first.
 
@@ -60,6 +60,8 @@ All optional:
 
 - Whether to cut `AGENTS.md` back under its budget, now that the hub's rules file says some of the same things. It needs a
   session of its own, and the switch to the hand-off skill, which is the lead's, will change some of the same lines.
+- Whether to add an e2e test that the picker's listeners are gone after a pick. With `content.js`'s removal of the scroll
+  listener taken out, all 28 tests passed, and each later scroll would ask for a screenshot of the page.
 - Which of the eighteen proposed checks to build: eight in [group 1's list](04-docs-trim-1-loaded-files.md), eight in
   [the conventions' list](04-docs-trim-9-conventions.md) and two in
   [the self-review list](04-docs-trim-10-self-review.md).
