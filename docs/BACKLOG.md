@@ -39,9 +39,7 @@ launch it.
 - its (e), Safari's channel, and whether iOS is in scope;
 - a look at its (k), whose recommendation he accepted before it was written, and whether `149.0` replaces `140.0` as
   the floor. Its (j)'s Safari half waits for the S rows;
-- a look at `AGENTS.md`'s opening paragraph, changed in #146 to "Firefox, then Safari" on a reviewer's finding;
-- `README.md`'s Safari paragraph, which still says `openPopup` is unavailable there: now, or with phase 1b, as research
-  03's (i) has its other wording.
+- a look at `AGENTS.md`'s opening paragraph, changed in #146 to "Firefox, then Safari" on a reviewer's finding.
 
 ## Code quality (`CC-004`)
 

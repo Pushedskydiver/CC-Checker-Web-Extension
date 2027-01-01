@@ -86,4 +86,8 @@ All optional:
 - Opus 5.6 at `high`. Read long docs by section, and squeeze a table's padding first (`tr -s ' '`). Search the docs that
   lean on yours for the lines that cite it, and do not read them whole.
 
+**Update (1 January 2027):** Alex answered when to correct the README on Safari: with the Safari work. That is phase 2 of
+`docs/research/03-safari-firefox-ports.md`, which now holds it, and not phase 1b, as this entry says above. Leave the
+paragraph alone until then.
+
 **Data:** about 215,000 tokens of context at the handoff. The unit was finished as the context guard's first mark passed.

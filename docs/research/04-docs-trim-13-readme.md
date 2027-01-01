@@ -31,7 +31,7 @@ to build or change it reads the second. It is written by the core's rules 11 to 
 | Project layout                                                                        | Cut from seventeen rows to seven                                                                                                                                                                                                       | The code                                                                                      |
 | Project layout: the three contexts                                                    | Cut. The table says what each does                                                                                                                                                                                                     | `AGENTS.md` §Architecture                                                                     |
 | Browser support: Chrome                                                               | Shorter. Cut that there is no `minimum_chrome_version`                                                                                                                                                                                 | `docs/ARCHITECTURE.md` §Permissions and resources                                             |
-| Browser support: Safari                                                               | **Not changed.** Some of it is out of date, and when to correct it is Alex's (`docs/BACKLOG.md` §The Firefox and Safari ports)                                                                                                         | —                                                                                             |
+| Browser support: Safari                                                               | **Not changed.** Some of it is out of date. It is corrected with the Safari work (Alex, 1 January 2027)                                                                                                                                | `docs/research/03-safari-firefox-ports.md` §Corrections to existing docs                      |
 | Contributing: the commit format                                                       | Kept as an example. **Corrected:** it did not say that only Alex gives out the `CC` number in it, or that a pull request takes the same title                                                                                          | `docs/GIT.local.md` §Commit messages                                                          |
 | Contributing: who merges, and the Dependabot exception                                | Kept that Alex merges. Cut the exception                                                                                                                                                                                               | `docs/GIT.local.md` §Who merges                                                               |
 
@@ -49,7 +49,8 @@ to build or change it reads the second. It is written by the core's rules 11 to 
 
 - `AGENTS.md` §Commands said to press Reload after a change to `public/app/*.js` or the manifest, and not to build first.
 - `docs/DEVELOPMENT.md` §Grilling a design here named the reload after a change under `public/`, and not the build.
-- `docs/BACKLOG.md`: decisions (l) and (m) are done and gone, and `docs/WRITING-DOCS.local.md` no longer names (l).
+- `docs/BACKLOG.md`: decisions (l) and (m) are done and gone, and `docs/WRITING-DOCS.local.md` no longer names (l). The Safari paragraph is no longer a question
+  there, and research 03 holds the answer.
 
 ## The three-question check
 
