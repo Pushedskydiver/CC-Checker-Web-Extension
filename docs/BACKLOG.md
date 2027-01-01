@@ -105,7 +105,7 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   "after roughly ten PRs" condition fired at 28 merged, 21 of them human-authored.
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
   the number out. The home of the two test counts is the table at the top of `docs/TESTING.md`. `README.md` is the last
-  doc that still gives them, and follows with its group of the docs trim (`CC-008`).
+  live doc that still gives them, and follows with its group of the docs trim (`CC-008`).
 - **(m)** A date drift. `README.md` says the colour-utility unit tests reached 25 cases on **17** September 2026, when the
   history shows the 18th (`4799394`). The count is correct; only the date is wrong. It goes with the count, under (l).
 - **(n)** Whether `lint:js` gains `--max-warnings 0`. In #68, dropping `isBackgroundDark` from an effect's dependencies

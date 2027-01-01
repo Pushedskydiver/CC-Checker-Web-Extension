@@ -28,6 +28,7 @@ this file. Next is `README.md`.**
 
 - What was cut from the rationalisations, and where each thing is held now: [the list](04-docs-trim-12-rationalisations.md).
 - The pre-push suite passed on 1 January 2027. Only Markdown has changed in this pull request.
+- The one review found ten faults, none blocking, and all ten are fixed. Claude checked the fixes, not a fresh context.
 - A shortened rule can lose a condition. Compare each one with its old text.
 - Not checked: the trimmed agent of group 2 has still not been run. Its first run will be on the next doc-heavy pull
   request that uses it.
@@ -62,7 +63,7 @@ All optional:
 - Whether to cut `AGENTS.md` back under its budget, now that the hub's rules file says some of the same things. It needs a
   session of its own, and the switch to the hand-off skill, which is the lead's, will change some of the same lines.
 - Whether to add an e2e test that the picker's listeners are gone after a pick. With `content.js`'s removal of the scroll
-  listener taken out, all 28 tests passed, and each later scroll would ask for a screenshot of the page.
+  listener taken out, the whole e2e suite passed, and each later scroll would ask for a screenshot of the page.
 - Which of the eighteen proposed checks to build: eight in [group 1's list](04-docs-trim-1-loaded-files.md), eight in
   [the conventions' list](04-docs-trim-9-conventions.md) and two in
   [the self-review list](04-docs-trim-10-self-review.md).
@@ -70,7 +71,9 @@ All optional:
   [the conventions' list](04-docs-trim-9-conventions.md). One more, a font that may not need to be web-accessible, is at the
   end of [the architecture doc's list](04-docs-trim-7-architecture.md).
 - One moderate [Dependabot alert](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/security/dependabot/179) on
-  `main`, which nobody has looked into.
+  `main`, for `minimatch` below 11.0.25, a development dependency. The open
+  [Dependabot pull request 167](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/pull/167) moves it to 11.0.31,
+  and its checks are green.
 
 ## To start
 

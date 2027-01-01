@@ -157,5 +157,5 @@ before handing off, and the doc-writing pair before writing or changing any doc,
 - **Before writing tests:** read `docs/TESTING.md`.
 - **Before changing code style or adding a component:** read `docs/CONVENTIONS.md`.
 - **Before dismissing a finding, skipping a check or justifying a shortcut:** read `docs/RATIONALIZATIONS.md`.
-- **When a review finding feels familiar:** read `docs/REVIEW-PATTERNS.md`.
+- **On every review:** read `docs/REVIEW-PATTERNS.md`.
 - **For terms** (context, relay, loupe, activeTab grant): read `docs/GLOSSARY.md`.
