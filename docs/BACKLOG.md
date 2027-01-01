@@ -105,27 +105,24 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   "after roughly ten PRs" condition fired at 28 merged, 21 of them human-authored.
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
   the number out. The home of the two test counts is the table at the top of `docs/TESTING.md`. `AGENTS.md`,
-  `copilot-surrogate.md`, `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md` and
-  `docs/GLOSSARY.md` are done; the other docs follow with their group of the docs trim (`CC-008`). `docs/SELF-REVIEW.md`
-  §Claims and consistency still says that a count is restated on purpose, which goes too.
-- **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
-  history shows the 18th (`4799394`): `README.md` and `docs/SELF-REVIEW.md`. Every count is correct; only the date is
-  wrong. Each goes with its count, under (l).
+  `copilot-surrogate.md`, `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md`,
+  `docs/GLOSSARY.md` and `docs/SELF-REVIEW.md` are done; the other docs follow with their group of the docs trim
+  (`CC-008`).
+- **(m)** A date drift. `README.md` says the colour-utility unit tests reached 25 cases on **17** September 2026, when the
+  history shows the 18th (`4799394`). The count is correct; only the date is wrong. It goes with the count, under (l).
 - **(n)** Whether `lint:js` gains `--max-warnings 0`. In #68, dropping `isBackgroundDark` from an effect's dependencies
   passed `npm run lint`, because `react-hooks/exhaustive-deps` is a warning in the recommended set. The flag cost
   nothing on that branch.
 - **(o)** `f91c844` reached `main` with 🏷️ as a `refactor` gitmoji, where the table pins ♻️. Should the table admit 🏷️
   for type-only renames? Default: a slip.
 - **(u) Settled, not yet done** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck, in every doc.
-  `docs/SELF-REVIEW.md` still holds struck text, which goes with its group. So does what
-  still says that struck text or a doc's history is kept: `docs/SESSION-HANDOFF.local.md` §The entry.
+  One place still says that struck text is kept: `docs/SESSION-HANDOFF.local.md` §The entry.
 - **(v) Settled, not yet done** (Alex, 28 December 2026): where a rule here went against `docs/WRITING-DOCS.md`, the
   core's rule now holds, with one exception, for code style, in `docs/WRITING-DOCS.local.md`. What is left to change, each
   with its group:
     - "A rule becomes a gate only once it has been broken" goes. A rule with no exceptions gets a check wherever one can
       catch it (`docs/REVIEW-PATTERNS.md`, pattern 8, on dangling class names). The checks proposed so far are in
       `docs/research/04-docs-trim-1-loaded-files.md` and `docs/research/04-docs-trim-9-conventions.md`, for Alex.
-    - Past commits that broke a rule are no longer called out (`docs/SELF-REVIEW.md` §PR).
 - **Labels,** with no letter: whether to adopt a taxonomy for PRs. There is none, and the point set to reconsider it,
   thirty human PRs, has passed.
 
