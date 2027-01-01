@@ -1,11 +1,10 @@
-# Docs trim: handoff for session 16, 1 January 2027
+# Docs trim: handoff for session 17, 1 January 2027
 
-For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched. It replaces session 15's
+For the next session of this trim. It is a side session's file, so `PROGRESS.md` is not touched. It replaces session 16's
 handoff.
 
-**Groups 1 to 3 are merged, and so are seven docs of group 4: testing, glossary, architecture, development, conventions,
-self-review and the review patterns. The eighth, `docs/RATIONALIZATIONS.md`, is trimmed, in the pull request that holds
-this file. Next is `README.md`.**
+**Groups 1 to 4 are merged. Group 5, `README.md` and the pages for contributors, is trimmed, in the pull request that holds
+this file. Next is `docs/BACKLOG.md`, and then group 6, the research records.**
 
 ## Decided
 
@@ -14,44 +13,37 @@ this file. Next is `README.md`.**
 - **Alex, 28 December 2026:** the trim may edit `docs/ARCHITECTURE.md` and `docs/TESTING.md`, although
   `chore/CC-004-copy-to-clipboard-4` changes them too. Keep that branch.
 - **Alex, 28 December 2026:** a merge commit is the default button. Every live doc says so.
+- **Alex, 1 January 2027:** sync all four hub files that were behind, knowing that the longer rules file takes the
+  always-loaded files past the budget of about 150 prose lines. They stand at 160.
 - **Claude, open to Alex:** the lists and these handoffs are `docs/research/04-docs-trim-*`. The one home of the two test
   counts is the table at the top of `docs/TESTING.md`. The glossary holds only words with a meaning a reader could not
   guess. A rule in `docs/CONVENTIONS.md` gives its reason, and no longer an incident with its date.
-- **Alex, 1 January 2027:** sync all four hub files that were behind, knowing that the longer rules file takes the
-  always-loaded files past the budget of about 150 prose lines. They stand at 160.
-- **Claude, open to Alex:** `docs/REVIEW-PATTERNS.md` keeps every pattern, number and heading, since other docs and the
-  earlier lists cite them.
-- **Claude, open to Alex:** `docs/RATIONALIZATIONS.md` stays, since the hub's reviewer is told to open it before it
-  dismisses a finding. It keeps its ten thoughts in their own words, and no longer says why each is tempting.
+- **Claude, open to Alex:** `docs/REVIEW-PATTERNS.md` keeps every pattern, number and heading, and
+  `docs/RATIONALIZATIONS.md` stays, with its ten thoughts in their own words.
+- **Claude, open to Alex, in the README:** it says that a small script loads on every page, which it did not say before. It
+  tells a contributor to leave out the `CC` number until Alex gives one.
 
 ## State
 
-- What was cut from the rationalisations, and where each thing is held now: [the list](04-docs-trim-12-rationalisations.md).
+- What was cut from the README, and where each thing is held now: [the list](04-docs-trim-13-readme.md).
 - The pre-push suite passed on 1 January 2027. Only Markdown has changed in this pull request.
-- The one review found ten faults, none blocking, and all ten are fixed. Claude checked the fixes, not a fresh context.
 - A shortened rule can lose a condition. Compare each one with its old text.
 - Not checked: the trimmed agent of group 2 has still not been run. Its first run will be on the next doc-heavy pull
   request that uses it.
 
 ## In flight
 
-- **This pull request,** on `docs/CC-008-trim-rationalizations`, in the worktree
-  `.claude/worktrees/affectionate-elgamal-5fe2d8` inside the checkout. Alex merges it. If it is still open when the next
-  session starts, that session branches from its head.
+- **This pull request,** on `docs/CC-008-trim-readme`, in the worktree `.claude/worktrees/affectionate-elgamal-5fe2d8`
+  inside the checkout. Alex merges it. If it is still open when the next session starts, that session branches from its
+  head.
 
 ## Next
 
-1. **Group 5:** `README.md`. It is for people outside the repo, so it is written by the core's rules 11 to 17, and a fresh
-   context answers the three questions from the page alone (`docs/WRITING-DOCS.md` §How each is checked). Known to be wrong
-   or repeated in it: `docs/BACKLOG.md` decisions (l) and (m), and "Found, for a later group" in lists
-   [5](04-docs-trim-5-testing.md), [7](04-docs-trim-7-architecture.md), [8](04-docs-trim-8-development.md) and
-   [12](04-docs-trim-12-rationalisations.md).
-    - List 7's points on §Browser support wait for Alex: when to correct the README on Safari is his
-      (`docs/BACKLOG.md` §The Firefox and Safari ports).
-2. **The pages no list covers yet:** `CODE_OF_CONDUCT.md`, `PULL_REQUEST_TEMPLATE.md` and the issue template, which are
-   short, and `docs/BACKLOG.md`. They can go with the README if it leaves room.
-3. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
-   Each deletion goes to Alex as a list first.
+1. **`docs/BACKLOG.md`,** the last live doc that no list covers. It is Claude's. Look for what has been done, what is told
+   as history, and what `docs/research/03-safari-firefox-ports.md` says already. Its letters are cited, so none is reused.
+2. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
+   The lists and handoffs of this trim are spent once it is done, but for what a later periodic review needs from them
+   (the brief, "The way back"). Each deletion goes to Alex as a list first.
 
 Each group: the doc-rule and hard-rule passes in the brief, a list file of its own, one review that reads the removed
 lines, then its pull request. The prompt audit was for groups 1 and 2 only, so do not load it.
@@ -60,6 +52,8 @@ lines, then its pull request. The prompt audit was for groups 1 and 2 only, so d
 
 All optional:
 
+- **When to correct the README on Safari:** now, or with the Safari work (phase 1b in `docs/BACKLOG.md` §The Firefox and
+  Safari ports). Its paragraph is the one part of the README that was not touched, and some of it is out of date.
 - Whether to cut `AGENTS.md` back under its budget, now that the hub's rules file says some of the same things. It needs a
   session of its own, and the switch to the hand-off skill, which is the lead's, will change some of the same lines.
 - Whether to add an e2e test that the picker's listeners are gone after a pick. With `content.js`'s removal of the scroll

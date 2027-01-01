@@ -14,8 +14,8 @@
 
 **💥 Does this PR introduce a breaking change?**
 
-<!-- If this PR introduces a breaking change, please describe the impact and a migration path for existing applications. -->
+<!-- If so, say what someone who already has the extension would notice, such as a new permission or lost saved colours. -->
 
 **🧑‍💻 Other information**
 
-<!-- Node version, npm version, CLI version, operating system, browser -->
+<!-- Your operating system, and your Node and Chrome versions. Did every check in the README pass? -->
