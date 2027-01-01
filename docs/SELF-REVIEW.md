@@ -1,11 +1,13 @@
 # Self-review
 
-For Claude, on a finished change, before its independent review: what to look for here, line by line, that no tool
-catches. `da-review:review-change` holds the method, and this page adds this repo's part to its steps 1 and 2. Walk the
-changed lines again after the review's fixes.
+For Claude, on a finished change, before its independent review: what to look for here, line by line, that the pre-push
+suite mostly cannot see. `da-review:review-change` holds the method, and this page adds this repo's part to its steps 1
+and 2. Walk the changed lines again after the review's fixes.
 
 What breaks the extension as a whole is in `AGENTS.md` §Non-obvious constraints, and what the reviewer asks is in
-[DA-REVIEW.local.md](DA-REVIEW.local.md). Neither is repeated here.
+[DA-REVIEW.local.md](DA-REVIEW.local.md). A few of their rules are here too, as lines to check: the top-frame guard,
+`sender.tab`, the empty `default:`, `showErrorPopup`, derived values and `host_permissions`. Change one of those in each
+place.
 
 ## Reviewers
 
@@ -35,7 +37,7 @@ Ask before deleting it, and do not keep it without saying so.
 This covers commit messages, PR bodies, comments, docs and your replies.
 
 - **A sentence with _verified_, _confirmed_, _tested_, _proven_ or _works_ has its command beside it,** as it was run, and
-  what it printed: `28 passed (11.4s)`, not "e2e passes". Without them, say less.
+  what it printed: `<n> passed (<time>)`, not "e2e passes". Without them, say less.
 - **Say which of these you did,** since they prove different things:
     - **Ran the e2e suite:** the built extension loads in headless Chromium, and the three contexts talk to each other. The
       picker tests run on a patched manifest.
@@ -92,9 +94,10 @@ The linter sees none of these:
 - **Each child of a `<ul>` is an `<li>`,** with any button inside it.
 - **Each `role="tab"` has `aria-controls` naming a real panel.** The arrow keys wrap, Home and End work, and only the keys
   that the hook handles are `preventDefault`ed.
-- **The target of a skip link has `tabIndex={-1}`,** or it cannot take the focus.
-- **A slider goes through `RangeInput`,** which sets `min` to 0. With no `min`, the browser counts steps from the first
-  value, and the slider can never reach exactly 0 or 1.
+- **The target of a skip link can take the focus.** One that is not a control, such as `#ratio` or `#grades`, needs
+  `tabIndex={-1}`. An input does not, and would leave the Tab order with it.
+- **A slider goes through `RangeInput`,** whose `min` is 0 unless a caller passes another. Do not pass one without a
+  reason. With no `min`, the browser counts steps from the first value, and the slider can never reach exactly 0 or 1.
 
 ## CSS accuracy
 
@@ -111,8 +114,9 @@ The linter sees none of these:
     in order, because each file is sorted by itself.
 
 - **Each `styles.<key>` has its class.** CSS Modules are typed so that any key is a `string`, and one with no class is
-  `undefined` when it runs. This prints each key that the component's own stylesheet does not have. It cannot follow a key
-  built in code, such as ``styles[`${tooltipPosition}Tooltip`]``, so check those by hand:
+  `undefined` when it runs. This prints each key that the component's own stylesheet does not have. Check by
+  hand what it cannot see: a key built in code, such as ``styles[`${tooltipPosition}Tooltip`]``, and a component with no
+  stylesheet of its own name, which it skips, such as `tab.tsx` and `panel.tsx`:
 
     ```bash
     find src -name '*.tsx' | while read -r f; do css="${f%.tsx}.module.css"; [ -f "$css" ] || continue; grep -oE 'styles\.[A-Za-z]+' "$f" | cut -d. -f2 | sort -u | while read -r k; do grep -qE "\.$k([^A-Za-z]|$)" "$css" || echo "$f: styles.$k not in $(basename "$css")"; done; done

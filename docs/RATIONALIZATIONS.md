@@ -280,6 +280,6 @@ bump both files, `npm run package`, and record the upload in `PROGRESS.md`. A me
 7. Commit as `docs: CC-<n> - 📝 Add "<rationalisation>" to RATIONALIZATIONS` (`docs/GIT.local.md`
    §Commit messages).
 
-`AGENTS.md` and `docs/SELF-REVIEW.md` point here from their own sections. The hub's reviewer consults this file only
+`AGENTS.md` points here from its §Key docs. The hub's reviewer consults this file only
 when about to dismiss a finding, never as part of the standard brief: a list of excuses read too
 early becomes a menu.

@@ -5,9 +5,9 @@ This part of group 4 is `docs/SELF-REVIEW.md`. Ticket `CC-008`, 1 January 2027.
 
 **The way back:** the old text is on `main` at `23cf064`: `git show 23cf064:docs/SELF-REVIEW.md`.
 
-**Size:** `docs/SELF-REVIEW.md` was 24,804 bytes and is now 9,975.
+**Size:** `docs/SELF-REVIEW.md` was 24,804 bytes and is now 10,444.
 
-**What it is for now:** what the author looks for, line by line, that no tool catches. The method is the skill's, and what
+**What it is for now:** what the author looks for, line by line, that the pre-push suite mostly cannot see. The method is the skill's, and what
 breaks the extension as a whole is in `AGENTS.md`. Every incident with its date is gone: the faults are in
 `docs/REVIEW-PATTERNS.md`, patterns 1 to 8 and 11 and §Hygiene fixed alongside.
 
@@ -49,7 +49,8 @@ breaks the extension as a whole is in `AGENTS.md`. Every incident with its date 
 | Not ported                                                                                                                                    | Cut. The mutation gate is the backlog's decision (f), `knip` is in the backlog, and Zod is in the conventions. **Dropped:** shell, Python, compose, a monorepo, a public API, TSDoc and lint-staged, which have nothing here to apply to | `docs/BACKLOG.md`; `docs/CONVENTIONS.md` §Deliberately not adopted                                                                                 | —                                                                                                    |
 | See also                                                                                                                                      | Cut                                                                                                                                                                                                                                      | `AGENTS.md` §Key docs                                                                                                                              | —                                                                                                    |
 
-**Changed with it:** `docs/BACKLOG.md`, decisions (l), (m), (u) and (v).
+**Changed with it:** `docs/BACKLOG.md`, decisions (l), (m), (u) and (v), and `docs/RATIONALIZATIONS.md`, which said that this
+page points to it. §See also was the pointer.
 
 **Every section that a live doc cites is still here under its name.** Three are gone: §PR, §Not ported and §See also. Only
 records name them.
@@ -60,7 +61,8 @@ Neither is built. They follow the sixteen in [group 1's list](04-docs-trim-1-loa
 [the conventions' list](04-docs-trim-9-conventions.md).
 
 17. **Each `styles.<key>` has its class.** A CI step that runs the command in `docs/SELF-REVIEW.md` §CSS accuracy, and fails
-    if it prints anything. It prints nothing today, and did print a planted key. It cannot see a key built in code.
+    if it prints anything. It prints nothing today, and did print a planted key. It cannot see a key built in code, and it skips
+    a component with no stylesheet of its own name, today `tab.tsx` and `panel.tsx`.
 18. **No stylesheet holds `%%`.** A CI step that searches `src` for it. It finds nothing today. Stylelint's own
     `keyframe-selector-notation` was tried, and let a planted one through.
 

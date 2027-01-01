@@ -17,7 +17,8 @@ conventions. The sixth, `docs/SELF-REVIEW.md`, is trimmed, in the pull request t
 - **Claude, open to Alex:** the lists and these handoffs are `docs/research/04-docs-trim-*`. The one home of the two test
   counts is the table at the top of `docs/TESTING.md`. The glossary holds only words with a meaning a reader could not
   guess. A rule in `docs/CONVENTIONS.md` gives its reason, and no longer an incident with its date.
-- **Claude, open to Alex:** `docs/SELF-REVIEW.md` holds only what no tool catches and no other page says. Two rules were
+- **Claude, open to Alex:** `docs/SELF-REVIEW.md` holds the lines to check by eye. Six rules that `AGENTS.md` or the review
+  frame also has are kept there as such, and its opening names them. Two rules were
   dropped outright: a missing breakpoint import, which the build now refuses, and `RefObject` as the type of a ref.
 
 ## State

@@ -122,7 +122,8 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   with its group:
     - "A rule becomes a gate only once it has been broken" goes. A rule with no exceptions gets a check wherever one can
       catch it (`docs/REVIEW-PATTERNS.md`, pattern 8, on dangling class names). The checks proposed so far are in
-      `docs/research/04-docs-trim-1-loaded-files.md` and `docs/research/04-docs-trim-9-conventions.md`, for Alex.
+      `docs/research/04-docs-trim-1-loaded-files.md`, `docs/research/04-docs-trim-9-conventions.md` and
+      `docs/research/04-docs-trim-10-self-review.md`, for Alex.
 - **Labels,** with no letter: whether to adopt a taxonomy for PRs. There is none, and the point set to reconsider it,
   thirty human PRs, has passed.
 
