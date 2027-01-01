@@ -11,16 +11,14 @@ about: Create a report to help us improve
 
 **If the current behaviour is a bug, please provide the steps to reproduce.**
 
-<!-- A great way to do this is to provide your configuration via a GitHub gist. -->
+<!-- Include the address of a page where it happens, if it is public, and the colours you were checking. -->
 
 **What is the expected behaviour?**
 
-**If this is a feature request, what is motivation or use case for changing the behaviour?**
+**If this is a feature request, what is the motivation or use case for changing the behaviour?**
 
 **Please mention other relevant information.**
 
-- Node version
-- npm version
+- Browser and its version
+- Extension version, from its details in `chrome://extensions`
 - Operating system
-- CLI version
-- Browser

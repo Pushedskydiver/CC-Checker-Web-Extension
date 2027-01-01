@@ -361,6 +361,8 @@ makes them true.
   behind a pref). The `clipboard-write` directive is a separate claim, supported by the Permissions-Policy BCD
   (absent in Safari and Firefox). Left as is.
 - `package.json` `name` and `description`, and `README.md`, say "chrome extension": phase 1b.
+- `README.md` §Browser support, the Safari paragraph, still says that `openPopup` is unavailable there and that a shim is
+  needed: phase 2, with the Safari work (Alex, 1 January 2027).
 
 ## Sources
 

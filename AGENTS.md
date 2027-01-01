@@ -25,7 +25,7 @@ npm run lint && npm run test:unit && npm run build && npm run test:e2e
 
 There is no dev server: the app needs `chrome.*` APIs, so it only means anything loaded as an
 unpacked extension: `npm run build`, then chrome://extensions → Developer mode → Load unpacked →
-`build/`. After changing `public/app/*.js` or the manifest, press Reload on the extension card.
+`build/`. After changing anything in `public/`, which `watch` does not see, build again and press Reload on the card.
 
 ## Commit format
 

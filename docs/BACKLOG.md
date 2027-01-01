@@ -39,9 +39,7 @@ launch it.
 - its (e), Safari's channel, and whether iOS is in scope;
 - a look at its (k), whose recommendation he accepted before it was written, and whether `149.0` replaces `140.0` as
   the floor. Its (j)'s Safari half waits for the S rows;
-- a look at `AGENTS.md`'s opening paragraph, changed in #146 to "Firefox, then Safari" on a reviewer's finding;
-- `README.md`'s Safari paragraph, which still says `openPopup` is unavailable there: now, or with phase 1b, as research
-  03's (i) has its other wording.
+- a look at `AGENTS.md`'s opening paragraph, changed in #146 to "Firefox, then Safari" on a reviewer's finding.
 
 ## Code quality (`CC-004`)
 
@@ -103,11 +101,6 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   the same condition. Until then the builder breaks each changed line by hand (`docs/TESTING.md` §The mutation table).
 - **(g)** Whether to adopt `docs/INDEX.md`, which would route policy-adjacent edits by the repo's real PR history. Its
   "after roughly ten PRs" condition fired at 28 merged, 21 of them human-authored.
-- **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
-  the number out. The home of the two test counts is the table at the top of `docs/TESTING.md`. `README.md` is the last
-  live doc that still gives them, and follows with its group of the docs trim (`CC-008`).
-- **(m)** A date drift. `README.md` says the colour-utility unit tests reached 25 cases on **17** September 2026, when the
-  history shows the 18th (`4799394`). The count is correct; only the date is wrong. It goes with the count, under (l).
 - **(n)** Whether `lint:js` gains `--max-warnings 0`. In #68, dropping `isBackgroundDark` from an effect's dependencies
   passed `npm run lint`, because `react-hooks/exhaustive-deps` is a warning in the recommended set. The flag cost
   nothing on that branch.

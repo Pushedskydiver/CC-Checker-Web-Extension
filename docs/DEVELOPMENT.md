@@ -43,7 +43,7 @@ plan, a change to a permission or the manifest, the Firefox and Safari ports, an
   the store's review. A design that touches `content.js`, `captureVisibleTab` or the manifest says what a user sees in the
   meantime.
 - **What has to be kept in step by hand?** Here that is the version in two files, the default colours in three, and a
-  reload of the extension card after a change under `public/`. No check holds any of them.
+  build and a reload of the extension card after a change under `public/`. No check holds any of them.
 - **Is its own fan-out scaled to the thing being checked?** ([§Scale the fan-out](#scale-the-fan-out-to-the-repo))
 
 Give the reviewer what the design should match:
