@@ -78,14 +78,15 @@ run on the tree on 1 January 2027. 9 and 11 have not been tried.
 
 9. **No component imports from a higher tier.** ESLint's own `no-restricted-imports`, set for each tier, with no new
    dependency. A planted upward import passes today.
-10. **Only `src/context.tsx` uses `localStorage`.** ESLint's own `no-restricted-globals`. It refuses only that file today, which
-    it would be let off for.
+10. **Only `src/context.tsx` uses `localStorage`.** ESLint's own `no-restricted-globals`. Set for `src/`, it refuses only that
+    file today, which it would be let off for. Two e2e tests read `localStorage` too.
 11. **Imports come in their four groups.** Nothing installed can hold this, so it needs a new dependency, or a small rule of
-    our own. The tree has one breach, in `cta.tsx` (below).
+    our own. The tree has two breaches: `cta.tsx` (below), and `src/utils/color-utils.test.ts`, which splits its project
+    imports with a blank line.
 12. **A declared type is a `type`, not an `interface`.** `@typescript-eslint/consistent-type-definitions`. It refuses only
     the three interfaces that the rule lets stand.
-13. **A declared type starts with `T`.** `@typescript-eslint/naming-convention`. It refuses nothing in the tree, and does
-    refuse a planted `Foo`.
+13. **A declared type starts with `T`.** `@typescript-eslint/naming-convention`. Set for `src/`, it refuses nothing today,
+    and does refuse a planted `Foo`. In `test/` it would refuse two types, `Role` and `Fixtures`.
 14. **Only three files in `src/` call `chrome.*`.** `no-restricted-globals` again. It refuses only those three. The rule
     lets a fourth in with a reason, which would then be a line in the config.
 15. **Class names are camelCase.** Stylelint's `selector-class-pattern`, which the config turns off. It refuses nothing in
