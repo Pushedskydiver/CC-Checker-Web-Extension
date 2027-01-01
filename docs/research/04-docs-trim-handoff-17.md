@@ -4,7 +4,7 @@ For the next session of this trim. It is a side session's file, so `PROGRESS.md`
 handoff.
 
 **Groups 1 to 4 are merged. Group 5, `README.md` and the pages for contributors, is trimmed, in the pull request that holds
-this file. Next is `docs/BACKLOG.md`, and then group 6, the research records.**
+this file. Next are the last three live docs, and then group 6, the research records.**
 
 ## Decided
 
@@ -21,12 +21,14 @@ this file. Next is `docs/BACKLOG.md`, and then group 6, the research records.**
 - **Claude, open to Alex:** `docs/REVIEW-PATTERNS.md` keeps every pattern, number and heading, and
   `docs/RATIONALIZATIONS.md` stays, with its ten thoughts in their own words.
 - **Claude, open to Alex, in the README:** it says that a small script loads on every page, which it did not say before. It
-  tells a contributor to leave out the `CC` number until Alex gives one.
+  tells a contributor to ask Alex for a `CC` number in an issue, since only he gives one out.
 
 ## State
 
 - What was cut from the README, and where each thing is held now: [the list](04-docs-trim-13-readme.md).
-- The pre-push suite passed on 1 January 2027. Only Markdown has changed in this pull request.
+- The pre-push suite passed on this pull request's final text, on 1 January 2027. Only Markdown has changed in it.
+- A fresh context answered three questions from the README alone, and the list says what was reworded after it.
+- The one review found eight faults, none blocking, and all eight are fixed. Claude checked the fixes, not a fresh context.
 - A shortened rule can lose a condition. Compare each one with its old text.
 - Not checked: the trimmed agent of group 2 has still not been run. Its first run will be on the next doc-heavy pull
   request that uses it.
@@ -39,8 +41,13 @@ this file. Next is `docs/BACKLOG.md`, and then group 6, the research records.**
 
 ## Next
 
-1. **`docs/BACKLOG.md`,** the last live doc that no list covers. It is Claude's. Look for what has been done, what is told
-   as history, and what `docs/research/03-safari-firefox-ports.md` says already. Its letters are cited, so none is reused.
+1. **The live docs that no list covers.** All three are Claude's:
+    - `docs/BACKLOG.md`: what has been done, what is told as history, and what `docs/research/03-safari-firefox-ports.md`
+      says already. Its letters are cited, so none is reused.
+    - `docs/SESSION-HANDOFF.local.md`, less what the switch to the hand-off skill rewrites, which is the lead's: the prompt, the
+      start checks, the entry and the guard's marks (the brief, "Never touch"). What is left of decision (u) is in §The
+      entry, so it waits for the lead too.
+    - `docs/REVIEW-ESCAPES.md`, which is short.
 2. **Group 6:** `docs/research/`. 01 and 02 look spent, with their sources. 03 is live, since the ports are not built.
    The lists and handoffs of this trim are spent once it is done, but for what a later periodic review needs from them
    (the brief, "The way back"). Each deletion goes to Alex as a list first.
@@ -52,6 +59,8 @@ lines, then its pull request. The prompt audit was for groups 1 and 2 only, so d
 
 All optional:
 
+- **May someone outside the project leave the `CC` number out of a title?** If so, the README and `docs/GIT.local.md` need
+  the form without one. The format in `AGENTS.md` has one in every title.
 - **When to correct the README on Safari:** now, or with the Safari work (phase 1b in `docs/BACKLOG.md` §The Firefox and
   Safari ports). Its paragraph is the one part of the README that was not touched, and some of it is out of date.
 - Whether to cut `AGENTS.md` back under its budget, now that the hub's rules file says some of the same things. It needs a
@@ -76,3 +85,5 @@ All optional:
   calling the change done, `da-review:review-change`.
 - Opus 5.6 at `high`. Read long docs by section, and squeeze a table's padding first (`tr -s ' '`). Search the docs that
   lean on yours for the lines that cite it, and do not read them whole.
+
+**Data:** about 215,000 tokens of context at the handoff. The unit was finished as the context guard's first mark passed.

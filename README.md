@@ -27,23 +27,24 @@ two colours are too close to read, the panel's own labels and buttons turn black
 
 ## If the panel does not open
 
-- **The page was already open when you installed or updated the extension.** Reload the page, then click the icon again.
-- **The extension cannot run on the page.** This covers Chrome's own pages, the Chrome Web Store, other extensions'
-  pages and files opened from your computer.
+Clicking the icon shows a short message instead of the panel in two cases:
 
-In both cases a short message should open instead of the panel.
+- **The page was already open when you installed or updated the extension.** Reload the page, then click the icon again.
+- **The extension cannot run on the page.** This includes Chrome's own pages, the Chrome Web Store, other extensions'
+  pages and files opened from your computer.
 
 ## What it can access
 
-- **The page's picture, only after you click.** The eyedropper reads colours from a screenshot of the tab. Chrome allows
+- **A screenshot of the tab, only after you click.** The eyedropper reads its colours from one. Chrome allows
   that only on a tab where you have clicked the icon. This is the `activeTab` permission, the only one it asks for.
 - **Every page, to wait for your click.** A small script loads on each page so that the panel can open there. It does
   nothing until you click the icon.
-- **Your colours stay in your browser.** The current pair and the saved pairs are stored there.
+- **Your colours stay in your browser.** The current pair and the saved pairs are stored there. A link you copy
+  holds its two colours, so whoever you send it to sees them.
 
 ## Run it from source
 
-You need npm and Node 24, which `nvm use` selects.
+You need npm and Node 24. If you have [nvm](https://github.com/nvm-sh/nvm), `nvm use` selects that version.
 
 1. Install and build:
 
@@ -84,15 +85,15 @@ miss, and how to add a test.
 
 ## Find your way around the code
 
-| Where                      | What is there                                                                   |
-| -------------------------- | ------------------------------------------------------------------------------- |
-| `src/`                     | The panel, a React app                                                          |
-| `public/app/content.js`    | The script on each page, which opens the panel and runs the eyedropper          |
-| `public/app/background.js` | The service worker, which handles the icon's click and takes the screenshot     |
-| `public/manifest.json`     | The extension's name, version and permissions                                   |
-| `public/error.html`        | The message shown where the panel cannot open                                   |
-| `test/e2e/`                | The browser tests. Unit tests are beside the code they test, in `src/utils/`    |
-| `docs/`                    | The longer guides. [ARCHITECTURE.md](docs/ARCHITECTURE.md) says how it all fits |
+| Where                      | What is there                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/`                     | The panel, a React app                                                                            |
+| `public/app/content.js`    | The script on each page, which opens the panel and runs the eyedropper                            |
+| `public/app/background.js` | The background script (a service worker), which handles the icon's click and takes the screenshot |
+| `public/manifest.json`     | The extension's name, version and permissions                                                     |
+| `public/error.html`        | The message shown where the panel cannot open                                                     |
+| `test/e2e/`                | The browser tests. Unit tests are beside the code they test, in `src/utils/`                      |
+| `docs/`                    | The longer guides. [ARCHITECTURE.md](docs/ARCHITECTURE.md) says how it all fits                   |
 
 ## Browser support
 
@@ -112,9 +113,9 @@ Issues and pull requests are welcome.
 - **To report a bug or ask for a feature,** [open an issue](https://github.com/Pushedskydiver/CC-Checker-Web-Extension/issues/new/choose).
 - **To change the code,** run [every check](#check-your-change), then open a pull request and fill in its template. Say
   whether you added tests.
-- **Title your commits** like `fix: CC-002 - 🐛 Fix issue with rgb options being in wrong order`. Alex Clapperton, who
-  maintains the project, gives out the `CC` numbers, so leave yours out until you have one. The types and emoji are in
-  [docs/GIT.local.md](docs/GIT.local.md#types).
+- **Title each commit, and the pull request,** like `fix: CC-002 - 🐛 Fix issue with rgb options being in wrong order`.
+  Alex Clapperton, who maintains the project, gives out the `CC` numbers, so ask for one in an issue before you start.
+  The types and emoji are in [docs/GIT.local.md](docs/GIT.local.md#types).
 
 Alex reviews and merges pull requests. Merging does not publish: a release is
 [a separate step](docs/DEVELOPMENT.md#merged-is-not-published) that Alex takes by hand.
