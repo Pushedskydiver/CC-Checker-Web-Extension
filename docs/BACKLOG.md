@@ -69,15 +69,15 @@ killed".
   (settled for Firefox, where none is needed: research 03's (j)).
 - **Other React 19 features.** `forwardRef`, `memo`, `useDeferredValue`, `useTransition` and `Activity` are all absent,
   and none answers a problem that has occurred here. No re-entry given.
-- **The import-style sweep.** 42 `~/` imports, 27 relative non-CSS, 24 relative CSS and zero cross-tier relative
-  imports is what `docs/CONVENTIONS.md` mandates, and it says not to convert existing ones. No re-entry given.
+- **The import-style sweep,** to one form. `docs/CONVENTIONS.md` §Files and naming asks for both, `~/` and relative, and
+  the tree follows it, so there is nothing to convert. No re-entry given.
 - **A shared package with the sibling web app.** The two `color-utils.ts` share 39 lines, 16 of them more than a brace
   or a bare `return`; of 21 same-named component files, one is byte-identical; and the domain rule has forked, at six
   saved pairs there and five here. Re-entry, both halves required: the second time a colour-utility fix has to be
   hand-applied there, **and** the sibling has a test runner.
 - **Adopting `knip`.** Run once for row 3, and stopped: five unused exports and eight unused types, most of them used
-  inside their own file, plus `public/app/*.js`, which it cannot resolve from the manifest. Re-entry: the one in
-  `docs/CONVENTIONS.md` §Deliberately not adopted.
+  inside their own file, plus `public/app/*.js`, which it cannot resolve from the manifest. Re-entry: dead code
+  found by hand a second time. The first was dead CSS and two dangling `styles.*` names, on 4 September 2026.
 
 **Known behaviour, not a bug:** where a copy is refused, `copyText` calls `window.prompt` from inside the cross-origin
 panel, and keeps it deliberately. Chrome does not block it (observed live, 12 September 2026). Playwright auto-dismisses
@@ -105,12 +105,11 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   "after roughly ten PRs" condition fired at 28 merged, 21 of them human-authored.
 - **(l) Settled, not yet done** (Alex, 28 December 2026): a count has one home at most. Other docs link to it or leave
   the number out. The home of the two test counts is the table at the top of `docs/TESTING.md`. `AGENTS.md`,
-  `copilot-surrogate.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md` and `docs/GLOSSARY.md` are
-  done; the other docs follow with their group of the docs trim (`CC-008`). `docs/SELF-REVIEW.md` §Claims and consistency still says that a count is restated on
+  `copilot-surrogate.md`, `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md` and
+  `docs/GLOSSARY.md` are done; the other docs follow with their group of the docs trim (`CC-008`). `docs/SELF-REVIEW.md` §Claims and consistency still says that a count is restated on
   purpose, which goes too.
 - **(m)** A date drift. Files say the colour-utility unit tests reached 25 cases on **17** September 2026, when the
-  history shows the 18th (`4799394`): `README.md`, `docs/CONVENTIONS.md` and
-  `docs/SELF-REVIEW.md`. Every count is correct; only the date is wrong. Each goes with its count, under (l).
+  history shows the 18th (`4799394`): `README.md` and `docs/SELF-REVIEW.md`. Every count is correct; only the date is wrong. Each goes with its count, under (l).
 - **(n)** Whether `lint:js` gains `--max-warnings 0`. In #68, dropping `isBackgroundDark` from an effect's dependencies
   passed `npm run lint`, because `react-hooks/exhaustive-deps` is a warning in the recommended set. The flag cost
   nothing on that branch.
@@ -123,8 +122,8 @@ The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter
   core's rule now holds, with one exception, for code style, in `docs/WRITING-DOCS.local.md`. What is left to change, each
   with its group:
     - "A rule becomes a gate only once it has been broken" goes. A rule with no exceptions gets a check wherever one can
-      catch it (`docs/CONVENTIONS.md` §Deliberately not adopted, on import tiers). The checks proposed so far are in
-      `docs/research/04-docs-trim-1-loaded-files.md`, for Alex.
+      catch it (`docs/REVIEW-PATTERNS.md`, pattern 8, on dangling class names). The checks proposed so far are in
+      `docs/research/04-docs-trim-1-loaded-files.md` and `docs/research/04-docs-trim-9-conventions.md`, for Alex.
     - Past commits that broke a rule are no longer called out (`docs/SELF-REVIEW.md` §PR).
 - **Labels,** with no letter: whether to adopt a taxonomy for PRs. There is none, and the point set to reconsider it,
   thirty human PRs, has passed.
