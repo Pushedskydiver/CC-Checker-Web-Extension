@@ -4,8 +4,7 @@ public
 build
 node_modules
 
-# Verbatim subagent reports kept as records (docs/research/02-workflow-optimisation.md)
-docs/research/02-sources/
+# Verbatim subagent reports and experiment output, kept for the ports
 docs/research/03-sources/
 
 # The AIOS hub's copies, checked byte for byte against .aios/lock.json: the paths its `managed` keys list, and

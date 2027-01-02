@@ -1,4 +1,4 @@
-// Session 40 (22 December 2026): has a message crossed background.js's relay on Firefox? (F2, da-review-s37.md MATERIAL 1.)
+// Session 40 (22 December 2026): has a message crossed background.js's relay on Firefox? (F2.)
 // On each build: a listener page embedded in the tab beside the open checker, the background's own tabs.sendMessage
 // (every frame, then frameId 0 as the control), getScreenshot sent by the embedded page, then two real picks through
 // the product's own UI, updateScreenShot, and closeChecker. A second listener, in a top-level extension tab, is the
