@@ -100,12 +100,21 @@ Docs cite these by letter. A letter that is missing is settled, and none is reus
 - **Labels,** with no letter: whether to adopt a set of them for PRs. It was put off until thirty human PRs, and there
   have been more than a hundred.
 
+- **Titles from outside,** with no letter: whether someone outside the project may leave the `CC` number out of one. If
+  so, the README and `docs/GIT.local.md` need the form without it.
+- **The instruction budget,** with no letter: whether to cut `AGENTS.md` back under it, now that the hub's rules file
+  says some of the same things.
+- **The picker's listeners,** with no letter: whether to add an e2e test that they are gone after a pick. With the
+  scroll listener's removal taken out of `content.js`, the whole suite still passed.
+- **Five small things about the product,** with no letter, read in the code and not changed: they end
+  `docs/research/04-docs-trim-9-conventions.md` and `docs/research/04-docs-trim-7-architecture.md`.
+
 ## Parked, with re-entry on pain (Alex, Session 29)
 
 Each comes back only when it costs a session real work, named in that session's entry. Until then no session spends
 context on them.
 
-- **Research 02 (`CC-006`), item E:** a set of doc fixes with 7 or more hunks, or 33 or more changed lines, goes to
+- **Who makes a large set of doc fixes (`CC-006`):** a set of doc fixes with 7 or more hunks, or 33 or more changed lines, goes to
   `build:implementer` and not to the main session (Alex, Session 28). Re-entry: a set that size. Measured, it barely
   paid.
 - **`CC-005` PR G:** a hook that denies `git commit --amend`, rather than asks (Alex, Session 13). Re-entry: an amend.
@@ -115,9 +124,12 @@ context on them.
     - it lets through a quoted `--amend` inside `-m`, and `grep -- --amend`;
     - it asks, and does not let the command through, when it cannot parse the command or throws.
 
-    It is done when a real `git commit --amend` has been seen denied in a session, not when its tests pass. The rest of
-    its design, such as how it splits a command and which branches it protects, is in
-    `docs/research/01-pcr-workflow-port.md` §PR G, the hook.
+    It is done when a real `git commit --amend` has been seen denied, and a real `git branch -D` of a protected branch
+    seen to ask, in the permission mode Alex runs, not when its tests pass.
+    It splits a command on `&&`, `||`, `;` and `|`, and skips git's global options (`-C`, `-c`, `--git-dir`,
+    `--work-tree`) before it reads the subcommand. It also asks before `git branch -D` of a branch that backs an open
+    PR, or of one kept without a PR: `chore/CC-004-copy-to-clipboard-4` and `feat/CC-003-apca-3`.
+    It finds the open PRs with `gh pr list`, and asks when that fails.
 
 - **Comparing Fable with Opus as the reviewer's model** (Alex, Session 14). The reviewer is the hub's, with its own
   pin, so a result goes to the hub. Re-entry: a fault a reviewer missed that another model might have caught.

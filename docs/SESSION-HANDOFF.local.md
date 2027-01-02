@@ -60,8 +60,7 @@ Then:
 
 ## One PR per session
 
-Each session has one PR, and the handoff entry is its last commit (Alex's Decision 5,
-`docs/research/02-workflow-optimisation.md`).
+Each session has one PR, and the handoff entry is its last commit (Alex, 6 October 2026).
 
 - Push the branch after its first commit, so a session that stops before its handoff loses nothing.
 - **Where the PR's one review comes in.** git-guard denies `gh pr create` until `da-review:da-reviewer` has reviewed

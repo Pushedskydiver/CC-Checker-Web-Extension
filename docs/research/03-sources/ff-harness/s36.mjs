@@ -1,4 +1,4 @@
-// Session 36 (7 December 2026): the re-runs da-review-s35.md asked for. F5: a later ping and a second click on a
+// Session 36 (7 December 2026): the re-runs a review asked for. F5: a later ping and a second click on a
 // revoked site. F6: the gesture rule switched on by pref, with a no-gesture control and openPopup before and after
 // an await. The error-popup path's console errors with their source attribution.
 import { open, install, newTab, switchTo, probe, results, reset, clickToolbar, pageInfo, log, sleep, WEB } from './lib.mjs';

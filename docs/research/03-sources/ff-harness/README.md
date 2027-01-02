@@ -25,6 +25,8 @@ first run in Session 35 (1 November 2026, Firefox 159.0) — results in `../expe
 - `launch-ff.sh`, `profile/user.js` — the Firefox launch and the scratch profile's prefs. Run it with the
   session shell's sandbox off (the Bash tool's `dangerouslyDisableSandbox: true`); inside the sandbox Firefox
   never initialises the profile. Firefox 159 wants `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1` (exported there).
+  `user.js` also empties Firefox's own list of restricted sites (`extensions.webextensions.restrictedDomains`), so here an
+  extension can run on Mozilla's sites, such as addons.mozilla.org, where a user's Firefox stops it.
 - `lib.mjs` — the runner's helpers: `install` (parks the tab on `about:blank` first: an uninstall destroys tabs
   showing the extension's pages), `probe(query)` (navigates to `probe.html?…` and returns `#out`),
   `clickToolbar` (`browserActionFor(policy.extension).triggerAction(window)` from the chrome context, which
