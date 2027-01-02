@@ -1,134 +1,116 @@
 # Backlog
 
-Work that is carried but is not among the next few steps of `PROGRESS.md`'s newest entry, which points here. Named by
-[`SESSION-HANDOFF.local.md`](SESSION-HANDOFF.local.md) as the core's backlog file. An item leaves when it is done or
-dropped, and its commit says which.
-
-Moved here on 22 December 2026 from `PROGRESS.md`'s loading instructions, plan and workstreams, cut to what is still
-open. The full text is `git show dd868ca:PROGRESS.md`.
+Work that is carried but is not among the next few steps, which are in `PROGRESS.md`'s newest entry, and the decisions
+open for Alex. An item leaves when it is done or dropped, and its commit says which.
 
 ## The Firefox and Safari ports (`CC-007`)
 
-The plan is `docs/research/03-safari-firefox-ports.md`, and its lettered decisions are its own, not the letters below.
-No code before phase 0 is done; phase 1a (Chrome, two PRs) is the first code. In order:
+The plan, its experiments (F1 to F9 and S1 to S9) and its own lettered decisions are in
+`docs/research/03-safari-firefox-ports.md`. Those letters are not the ones below. No code before its phase 0, the
+experiments, is done. Phase 1a (Chrome, two PRs) is the first code. In order:
 
-1. **`da-review-s35.md`'s other LOWs.** LOW 1, a harness-layout candidate for F4's iframe half: one attempt, with
-   `windowUtils.sendMouseEvent` or `EventUtils` as the other route; otherwise it stays "not established".
-   `ElementClick` does work on the checker's own buttons, in its iframe at the foot of the page (Session 40), which fits
-   the layout candidate. LOW 2's other half: quote the permission and sender reads in the rows that rest on them. Its five nits.
-2. **Research 03 §Proposal, not yet rewritten for F5, F6 and its decision (k).** Under the status quo a revoked
-   Firefox site needs two clicks, which shape 3 removes; (k) as settled moves `openPopup` ahead of the first `await` on
-   the restricted-URL path, with a gesture-rule check on Firefox (the call shape showed no panel once in six clicks at
-   the default pref, and has one recorded click under the rule, of two). The rewrite also owes a Chrome hand check of the
-   reorder, the product's reset order on a restricted URL, whether a `149.0` floor is put to Alex instead, and whether phase 1b's
-   definition of done uses the harness. Then grill it, before phase 1a's first PR.
-3. **S6's local half needs no Safari UI:** `xcrun safari-web-extension-packager --no-open --no-prompt` on `build/`,
-   then `xcodebuild`, from a copy outside the repo. Record it in `experiments.md` with the Xcode and Safari versions.
-4. **S1 to S5 and S7 to S9 need Alex's hands** (the Develop menu, "Add Temporary Extension…"). Write the exact steps
-   and the readings to take for each, as one message, rather than drive Safari. `probe-page.js` and `probe-bg.js` are
-   reusable there if the build is patched the Safari way.
+1. **Whether Copy works inside the panel on Firefox** (F4's iframe half). Make one attempt. Put the probe's iframe at
+   the foot of the page first, where the product has it, since a red block may have covered it in the first run.
+   Marionette's `ElementClick` does work on the checker's own buttons there. `windowUtils.sendMouseEvent` and
+   `EventUtils` are the other routes. If it fails, the row stays "not established".
+2. **Research 03 §Proposal, rewritten for F5, F6 and its decision (k),** then grilled, before phase 1a's first PR.
+   Decision (k) lists what it still owes: the check on Firefox with the gesture rule on, the hand check on Chrome, and
+   the product's own reset order on a restricted URL. Phase 1b's text owes an answer on whether its definition of done
+   uses the harness.
+3. **S6's local half, which needs no Safari window:** `xcrun safari-web-extension-packager --no-open --no-prompt` on
+   `build/`, then `xcodebuild`, from a copy outside the repo. Record it in `docs/research/03-sources/experiments.md`
+   with the Xcode and Safari versions.
+4. **S1 to S5 and S7 to S9, which need Alex's hands** (the Develop menu, "Add Temporary Extension…"). Write the exact
+   steps and the readings to take for each, as one message, rather than drive Safari. `probe-page.js` and
+   `probe-bg.js` can be used there if the build is patched the Safari way.
 
-**If a Firefox row needs re-reading:** read `firefox --version` first (159.0 in Session 40), launch with the
-Bash tool's `dangerouslyDisableSandbox: true` (`docs/research/03-sources/ff-harness/README.md`), from a copy of
-`ff-harness/` in the scratchpad, with `node server.mjs &` first, and send each run's output to a file. Never ask Alex to
-launch it.
+**To read a Firefox row again,** follow `docs/research/03-sources/ff-harness/README.md`. Read `firefox --version`
+first, and send each run's output to a file. Never ask Alex to launch it.
 
-**Still Alex's:**
+**Still Alex's, by the plan's letters:**
 
-- research 03's (d), the add-on ID string: permanent, and needed before the first AMO upload;
-- its (e), Safari's channel, and whether iOS is in scope;
-- a look at its (k), whose recommendation he accepted before it was written, and whether `149.0` replaces `140.0` as
-  the floor. Its (j)'s Safari half waits for the S rows;
-- a look at `AGENTS.md`'s opening paragraph, changed in #146 to "Firefox, then Safari" on a reviewer's finding.
+- **(d)** the add-on's ID, which is permanent and is needed before the first upload to Mozilla's store;
+- **(e)** how the Safari version is distributed, and whether iOS is in scope;
+- **(k)** the error popup's order of calls, whose recommendation he accepted before it was written down;
+- **(b)** whether the lowest Firefox version is `149.0` and not `140.0`, which would make most of (k) unnecessary
+  there.
 
 ## Code quality (`CC-004`)
 
-**Row 12, the one row left, deferred:** a context reducer or external store, justified by its own unit tests. Rows 7
-and 11, which it waited on, have merged (#58 and #126). The other rows, and row 11's slice plan, are settled record in
-`git show dd868ca:PROGRESS.md`, §The approved plan and §Row 11's slice plan.
+- **A context reducer or an external store,** deferred. It is row 12, the last of the `CC-004` plan, and has to be
+  justified by its own unit tests.
+- **An accessibility scan,** not started. Run axe (`@axe-core/playwright`) inside the app's frame once the checker is
+  open, as an e2e test of its own. It would flag faults like four this repo has had: in the live region, a missing
+  `<li>`, `aria-controls`, and the targets of the skip links.
 
-**An accessibility scan,** not started: run axe (`@axe-core/playwright`) inside the app's frame once the checker is open,
-as an e2e test of its own. The faults fixed on 4 September 2026 in the live region, the missing `<li>`, `aria-controls`
-and the skip links' targets are the kind it would flag.
+### Considered and not built
 
-### Considered and not built, with the re-entry condition where one was given
+Each with what would reopen it, where anything was named.
 
-The grill of 12 September 2026 killed these. The reasoning in full is in `git show dd868ca:PROGRESS.md`, "What the grill
-killed".
-
-- **React Compiler.** Its two seams are separate implementations, and none of its three optional peers is installed.
-  It cost 13,145 bytes on the Babel route (259,741 → 272,886, +5.06%), and `npm run lint:js` already errors on a
-  conditionally called hook, so it forbids nothing new. Whether `oxc-transform-react` honours `panicThreshold` is
-  unchecked. Re-entry: a measured render problem in the panel, or a mode that warns on skipped components without
-  failing the build.
-- **A shared `messages.ts` built as extra Vite entries.** Two inputs against `codeSplitting: false` gives
-  `[INVALID_OPTION]`, a content script cannot `import` as a classic script, and bundling scopes the `isRestrictedUrl`
-  global the first e2e test reads. No message name has ever been renamed. Re-entry: the Safari `browser.*` shim
-  (settled for Firefox, where none is needed: research 03's (j)).
-- **Other React 19 features.** `forwardRef`, `memo`, `useDeferredValue`, `useTransition` and `Activity` are all absent,
-  and none answers a problem that has occurred here. No re-entry given.
-- **The import-style sweep,** to one form. `docs/CONVENTIONS.md` §Files and naming asks for both, `~/` and relative, and
-  the tree follows it, so there is nothing to convert. No re-entry given.
-- **A shared package with the sibling web app.** The two `color-utils.ts` share 39 lines, 16 of them more than a brace
-  or a bare `return`; of 21 same-named component files, one is byte-identical; and the domain rule has forked, at six
-  saved pairs there and five here. Re-entry, both halves required: the second time a colour-utility fix has to be
-  hand-applied there, **and** the sibling has a test runner.
-- **Adopting `knip`.** Run once for row 3, and stopped: five unused exports and eight unused types, most of them used
-  inside their own file, plus `public/app/*.js`, which it cannot resolve from the manifest. Re-entry: dead code
-  found by hand a second time. The first was dead CSS and two dangling `styles.*` names, on 4 September 2026.
-
-**Known behaviour, not a bug:** where a copy is refused, `copyText` calls `window.prompt` from inside the cross-origin
-panel, and keeps it deliberately. Chrome does not block it (observed live, 12 September 2026). Playwright auto-dismisses
-dialogs, so no test has ever seen it.
+- **React Compiler:** until the panel has a measured render problem, or the compiler can warn about a component it
+  skips without failing the build. It added 13,145 bytes (5%), and forbids nothing new: `npm run lint:js` already
+  fails on a hook called conditionally.
+- **A shared `messages.ts`, built as extra Vite entries:** until Safari needs a `browser.*` shim. Firefox needs none.
+  Vite refuses two inputs with `codeSplitting: false`, a content script cannot `import`, and bundling would hide the
+  `isRestrictedUrl` global that the first e2e test reads. No message name has ever been renamed.
+- **Other React 19 features** (`forwardRef`, `memo`, `useDeferredValue`, `useTransition`, `Activity`): none answers a
+  problem that has occurred here.
+- **A shared package with the sibling web app:** until a colour-utility fix has to be applied there by hand a second
+  time, **and** the sibling has a test runner. They share little: 16 lines of `color-utils.ts`, and one of 21
+  component files with the same name (12 September 2026). They also keep different numbers of saved pairs, five here
+  and six there.
+- **`knip`:** until dead code is found by hand a second time. The first was dead CSS and two `styles.*` names with no
+  class. `knip` reported unused exports and types, most of them used inside their own file, and it cannot resolve
+  `public/app/*.js` from the manifest.
 
 ## The sibling web app
 
-`Pushedskydiver/Colour-Contrast-Checker` is five items behind: the three fixes this repo made on 4 September 2026 (the
-grey-hue defect, range inputs that cannot take a `min`, the tab keyboard handling), and two found by running this repo's
-unit tests against its `color-utils.ts` (`colorToHsl` and `rgbToHsl` return four elements against a three-tuple
-annotation; `getLevel` still uses the strict `>` that #58 fixed here). Five small commits there. Alex accepted on
-12 September 2026 that they are worth making; that it is a workstream of its own was decided in-session, so confirm the
-shape with him before starting.
+`Pushedskydiver/Colour-Contrast-Checker` lacks five fixes that this repo has, which are five small commits there:
+
+- the hue of a grey, which is set to 0 only where a slider shows it, and not where the colour is stored;
+- the range inputs, which cannot take a `min`;
+- the tabs' keyboard handling;
+- `colorToHsl` and `rgbToHsl`, which return four elements where their type says three;
+- `getLevel`, which uses `>` where it needs `>=`.
+
+Alex agreed that they are worth making (12 September 2026). That they are a workstream of their own is Claude's call,
+so confirm it with him before starting.
 
 ## Decisions open for Alex
 
-The letters are the ones they had in `PROGRESS.md`, and docs cite them. A letter missing here is settled: its text is in
-`git show dd868ca:PROGRESS.md`, step 7. The next new one is (w).
+Docs cite these by letter. A letter that is missing is settled, and none is reused: the next new one is (w).
 
-- **(b)** When the sibling's five fixes start. It was "before or after `CC-004` finishes", and only row 12 is left.
-- **(f)** Whether to adopt a mutation gate, whose re-entry condition fired when the colour utilities got unit tests, which
-  run in about 100ms. What a gate would cost has not been measured. Coverage thresholds and `fast-check` were waiting on
-  the same condition. Until then the builder breaks each changed line by hand (`docs/TESTING.md` §The mutation table).
-- **(g)** Whether to adopt `docs/INDEX.md`, which would route policy-adjacent edits by the repo's real PR history. Its
-  "after roughly ten PRs" condition fired at 28 merged, 21 of them human-authored.
-- **(n)** Whether `lint:js` gains `--max-warnings 0`. In #68, dropping `isBackgroundDark` from an effect's dependencies
-  passed `npm run lint`, because `react-hooks/exhaustive-deps` is a warning in the recommended set. The flag cost
-  nothing on that branch.
-- **(o)** `f91c844` reached `main` with 🏷️ as a `refactor` gitmoji, where the table pins ♻️. Should the table admit 🏷️
-  for type-only renames? Default: a slip.
-- **(u) Settled, not yet done** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck, in every doc.
-  One place still says that struck text is kept: `docs/SESSION-HANDOFF.local.md` §The entry.
-- **(v)** Which of the proposed checks to build. A rule with no exceptions gets a check wherever one can catch it (Alex,
-  28 December 2026; `docs/DEVELOPMENT.md` §Process-rule promotion), and building one is his call. They are in
-  `docs/research/04-docs-trim-1-loaded-files.md`, `docs/research/04-docs-trim-9-conventions.md` and
+- **(b)** When the sibling's five fixes start.
+- **(f)** Whether to adopt a tool for mutation testing. The colour utilities' unit tests, which run in about 100ms,
+  make one practical. What it would cost has not been measured. Coverage thresholds and `fast-check` wait on the same
+  answer. Until then the builder breaks each changed line by hand (`docs/TESTING.md` §The mutation table).
+- **(g)** Whether to adopt `docs/INDEX.md`, which would say, from the repo's real PRs, which docs change together. It
+  was put off until there were about ten PRs to draw on, and there are now many more.
+- **(n)** Whether `lint:js` gains `--max-warnings 0`. A dependency dropped from an effect passes `npm run lint` today,
+  because `react-hooks/exhaustive-deps` is only a warning. The flag passes on the code as it is.
+- **(o)** Whether 🏷️ may stand for a `refactor` that only renames types. `f91c844` used it, and `docs/GIT.local.md`
+  §Types names other gitmojis that may replace a default, but not that one. Claude's default: it was a slip.
+- **(u) Settled, and one place is left** (Alex, 28 December 2026): a superseded sentence is rewritten, never struck,
+  in every doc. `docs/SESSION-HANDOFF.local.md` §The entry still says that struck text is kept.
+- **(v)** Which of the eighteen proposed checks to build. A rule with no exceptions gets a check wherever one can
+  catch it (Alex, 28 December 2026; `docs/DEVELOPMENT.md` §Process-rule promotion), and building one is his call. They
+  are in `docs/research/04-docs-trim-1-loaded-files.md`, `docs/research/04-docs-trim-9-conventions.md` and
   `docs/research/04-docs-trim-10-self-review.md`.
-- **Labels,** with no letter: whether to adopt a taxonomy for PRs. There is none, and the point set to reconsider it,
-  thirty human PRs, has passed.
+- **Labels,** with no letter: whether to adopt a set of them for PRs. It was put off until thirty human PRs, and there
+  have been more than a hundred.
 
 ## Parked, with re-entry on pain (Alex, Session 29)
 
-Each re-enters only when it costs a session real work, named in that session's entry. Until then no session spends
+Each comes back only when it costs a session real work, named in that session's entry. Until then no session spends
 context on them.
 
-- **Research 02 (`CC-006`), items A, C, D, E, G, H and I** (`docs/research/02-workflow-optimisation.md`). The hub's
-  adoption on 22 December 2026 overtook much of them, and nobody has yet gone through them against it: its handoff
-  replaces the entry shape A and H rework, its reviewer and worker replace three of the four agents C, D and I edit, and
-  (i) to (u) above are what is left of H. Re-entry: loading reads alone pass 130k (A, H); a reviewer reply or
-  report-file problem costs a fix (C, D); a set of doc fixes big enough to want a worker (E: 7 or more hunks, or 33 or
-  more changed lines, Alex, Session 28); or a doc count goes stale again (G). C's settled brief is in
-  `git show 2539cfe:PROGRESS.md`, step 5(b).
-- **`CC-005` PR G,** the `deny` hook on `git commit --amend` (`docs/research/01-pcr-workflow-port.md` §8, row G; Alex
-  chose `deny` in Session 13). Re-entry: an amend.
-- **Benchmarking Fable against Opus as the reviewer's model** (Alex, Session 14, then Fable 5.1 against Opus 5.5). The
-  reviewer is now the hub's, with its own pin, so a result goes to the hub. Re-entry: a reviewer miss that a different
-  model might have caught.
+- **Research 02 (`CC-006`), item E:** a set of doc fixes with 7 or more hunks, or 33 or more changed lines, goes to
+  `build:implementer` and not to the main session (Alex, Session 28). Re-entry: a set that size. Measured, it barely
+  paid.
+- **`CC-005` PR G:** a hook that denies `git commit --amend`, rather than asks (Alex, Session 13). Re-entry: an amend.
+  Its tests go both ways:
+    - it denies `git -C <path> commit --amend`, `cd <path> && git commit --amend` and
+      `git commit -a --no-edit --amend`;
+    - it lets through a quoted `--amend` inside `-m`, and `grep -- --amend`.
+- **Comparing Fable with Opus as the reviewer's model** (Alex, Session 14). The reviewer is the hub's, with its own
+  pin, so a result goes to the hub. Re-entry: a fault a reviewer missed that another model might have caught.

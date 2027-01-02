@@ -3,13 +3,11 @@
 The local half of [SESSION-HANDOFF.md](SESSION-HANDOFF.md), which is the AIOS hub's core, copied byte for byte and
 recorded in `.aios/lock.json`. The core calls this the local file, and what is here applies to CC-Checker only. A
 change to the core goes to the hub's canonical, `hub/plugins/synced-docs/docs/SESSION-HANDOFF.md` in the AIOS
-repository, and reaches the copy by a sync. The protocol this replaced on 22 December 2026 is
-`git show dd868ca:docs/SESSION-HANDOFF.md`.
+repository, and reaches the copy by a sync.
 
 ## Limits
 
-The core's section 1 (Alex, 22 December 2026), with one change: the context guard's two marks, below, come before its
-300,000 tokens (Alex, 28 December 2026).
+The core's section 1, with no change.
 
 ## The context guard's two marks
 
@@ -88,18 +86,16 @@ The core's section 4, under the heading `## Session <N> — <date> (<CC-n>: <hea
 
 The backlog is [BACKLOG.md](BACKLOG.md). Docs cite its lettered decisions by letter, so a letter is never reused.
 
-There is no archive file: an entry that leaves `PROGRESS.md` is in git history (the core's section 5). Sessions 1 to
-35 and the retired sections were in `docs/history/SESSIONS.md` until Alex had it deleted on 22 December 2026. The last
-commit to change it holds it whole: `git show 3146553:docs/history/SESSIONS.md`. A cite of it in an older record is
-looked up there.
+There is no archive file (the core's section 5). Sessions 1 to 35 are in the one this repo once had:
+`git show 3146553:docs/history/SESSIONS.md`. A cite of that file in an older record is looked up there.
 
 **Repoint each citation of a departed entry's content** to `git show <sha>:PROGRESS.md`, where `<sha>` is a commit on
 `main` that holds the entry. Never use a branch hash, which a rebase re-hashes.
 
 ## Model and effort
 
-The default for a session is Opus 5.6 (`claude-opus-5-6`) at `high`. Opus 5.6 and Sonnet 5.6 both default to `medium`
-in Claude Code (AIOS research/244 C2), so the effort is stated too. An entry names another only with its reason.
+The default for a session is Opus 5.6 (`claude-opus-5-6`) at `high`. Claude Code's own default effort for Opus 5.6 and
+Sonnet 5.6 is `medium`, so the effort is stated too. An entry names another only with its reason.
 
 | Work                                                                            | Model    | Effort |
 | ------------------------------------------------------------------------------- | -------- | ------ |
