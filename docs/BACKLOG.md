@@ -31,9 +31,10 @@ first, and send each run's output to a file. Never ask Alex to launch it.
 
 - **(d)** the add-on's ID, which is permanent and is needed before the first upload to Mozilla's store;
 - **(e)** how the Safari version is distributed, and whether iOS is in scope;
-- **(k)** the error popup's order of calls, whose recommendation he accepted before it was written down;
-- **(b)** whether the lowest Firefox version is `149.0` and not `140.0`, which would make most of (k) unnecessary
-  there.
+- **(k)** settled, but for a look at the error popup's order of calls, since he accepted the recommendation before it
+  was written down;
+- **(b)** settled at `140.0` as the lowest Firefox version, but for whether `149.0` should replace it, which would make
+  most of (k) unnecessary there.
 
 ## Code quality (`CC-004`)
 
@@ -111,6 +112,12 @@ context on them.
   Its tests go both ways:
     - it denies `git -C <path> commit --amend`, `cd <path> && git commit --amend` and
       `git commit -a --no-edit --amend`;
-    - it lets through a quoted `--amend` inside `-m`, and `grep -- --amend`.
+    - it lets through a quoted `--amend` inside `-m`, and `grep -- --amend`;
+    - it asks, and does not let the command through, when it cannot parse the command or throws.
+
+    It is done when a real `git commit --amend` has been seen denied in a session, not when its tests pass. The rest of
+    its design, such as how it splits a command and which branches it protects, is in
+    `docs/research/01-pcr-workflow-port.md` §PR G, the hook.
+
 - **Comparing Fable with Opus as the reviewer's model** (Alex, Session 14). The reviewer is the hub's, with its own
   pin, so a result goes to the hub. Re-entry: a fault a reviewer missed that another model might have caught.

@@ -22,7 +22,8 @@ file. Group 6, the research records, is all that is left.**
 ## State
 
 - What was cut, and where each thing is held now: [the list](04-docs-trim-14-backlog.md).
-- The one review comes after this commit. Its result, and what became of each finding, are in the pull request's body.
+- The pre-push suite passed on this branch on 2 January 2027: 60 unit tests and 28 e2e tests. Only Markdown has changed.
+- The one review found one MATERIAL fault and five LOW. All six are fixed. Claude checked the fixes, not a fresh context.
 - A shortened rule can lose a condition. Compare each one with its old text.
 - Not checked: the trimmed agent of group 2 has still not been run. Its first run will be on the next doc-heavy pull
   request that uses it.
@@ -37,14 +38,19 @@ file. Group 6, the research records, is all that is left.**
 
 1. **Group 6:** `docs/research/`. Each deletion goes to Alex as a list first, after the three checks under "Spent records"
    in the brief.
-    - **01 and 02 look spent,** with 02's sources. What the backlog still needed from them is now in it. What still points
-      to them is in the list, "Found, for group 6".
+    - **01 and 02 look spent,** with 02's sources. One thing still rests on 01: the design of the parked amend hook (`CC-005`
+      PR G). That, and what else points to them, is in the list, "Found, for group 6".
     - **03 is live,** since the ports are not built. It holds struck text, which can go. Its review reports may be spent.
     - **The lists and handoffs of this trim** are spent once it is done, but for what a later periodic review needs from them
       (the brief, "The way back"). The backlog's decision (v) needs the proposed checks in three of them.
 2. **The report to Alex** that the brief asks for, with the bytes before and after.
 
 Group 6 gets the doc-rule pass, a list file of its own and one review that reads the removed lines, then its pull request.
+
+## For the lead
+
+- `docs/SESSION-HANDOFF.local.md` §The context guard's two marks still says that it overrides a sentence of the core, and the
+  core no longer has it. §The entry still says that struck text is kept.
 
 ## For Alex
 
