@@ -38,3 +38,5 @@ Nothing for the trim. The ports' next step is in `PROGRESS.md` and `docs/BACKLOG
 ## For Alex
 
 All optional. The open questions are in `docs/BACKLOG.md` §Decisions open for Alex.
+
+**Data:** the context guard's first line came at 212,635 tokens, before the review. The unit was finished.

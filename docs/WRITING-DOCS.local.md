@@ -18,7 +18,7 @@ reads":
 
 - **Rule 8, for code style only.** `CONVENTIONS.md` may hold a rule that rests on judgement, such as when a comment
   earns its length, because rewording it so that it can be ticked would lose what it asks for. Every other rule must
-  be one that can be checked (Alex, 28 December 2026). Those that are not yet are changed with their group.
+  be one that can be checked (Alex, 28 December 2026).
 
 Nothing here keeps its history. That covers `docs/research/` too, and struck-through text: "I'm happy for docs to be
 trimmed even if history is lost" (Alex, 28 December 2026). A research record goes once its work is finished, its answer
@@ -27,8 +27,9 @@ is in a live doc with the reason, and nothing still runs or loads it. Alex appro
 ## What the rules use here
 
 - **Rule 10's backlog** is [BACKLOG.md](BACKLOG.md). The next few steps are in `PROGRESS.md`'s newest entry.
-- **One line still goes against the core:** `SESSION-HANDOFF.local.md` §The entry says that struck text is kept. The
-  core's rule holds: [BACKLOG.md](BACKLOG.md), decision (u).
+- **Two places still go against the core,** both in `SESSION-HANDOFF.local.md`, and the core's rule holds. §The entry
+  says that struck text is kept ([BACKLOG.md](BACKLOG.md), decision (u)). §The context guard's two marks overrides a
+  sentence that the core no longer has.
 - **The one size cap** is the instruction-file budget, in `AGENTS.md` §Process directives with the command that counts
   it.
 - **What goes in which file** is in [CONVENTIONS.md](CONVENTIONS.md) §Where a thing gets written down, and which file

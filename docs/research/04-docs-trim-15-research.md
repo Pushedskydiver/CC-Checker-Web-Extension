@@ -11,9 +11,9 @@ This is the last group: `docs/research/`. Ticket `CC-008`, 2 January 2027.
 | File                                         | Before    | After   |
 | -------------------------------------------- | --------- | ------- |
 | The 36 files deleted                         | 468,707   | 0       |
-| `03-safari-firefox-ports.md`                 | 71,245    | 57,535  |
-| `03-sources/experiments.md`                  | 15,394    | 14,419  |
-| `docs/research/`, with this trim's own files | 1,035,482 | 563,644 |
+| `03-safari-firefox-ports.md`                 | 71,796    | 57,800  |
+| `03-sources/experiments.md`                  | 15,394    | 14,489  |
+| `docs/research/`, with this trim's own files | 1,035,482 | 564,255 |
 
 "Held now" is where the fact is today.
 
@@ -32,7 +32,7 @@ again.
 ## `03-safari-firefox-ports.md`
 
 Every lettered decision and every F and S row is kept, since `docs/BACKLOG.md` cites them, and so is every heading but the
-four named here. Nothing was decided again.
+four named here. §Decisions for Alex has a shorter heading. Nothing was decided again.
 
 | Section                                                                | What was done                                                                                                                                                                                                    | Held now                                    |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -57,7 +57,8 @@ four named here. Nothing was decided again.
 - `docs/GIT.md` §Releases is now `docs/DEVELOPMENT.md` §Merged is not published, and two other section names were old.
 - "Nothing automated" can test Firefox, in the distribution table: the harness can, and has.
 
-**Not touched:** §Proposal still has to be rewritten for F5, F6 and decision (k), then grilled. That is the next step of the
+**Not redesigned:** §Proposal was cut and corrected as above. It still has to be rewritten for F5, F6 and decision (k),
+then grilled. That is the next step of the
 ports (`docs/BACKLOG.md`), not of this trim.
 
 ## `03-sources/`
@@ -73,7 +74,7 @@ ports (`docs/BACKLOG.md`), not of this trim.
 ## `docs/WRITING-DOCS.local.md`
 
 The line saying that the docs are being brought into line, one group at a time, now names the one place left, since this is
-the last group.
+the last group. Cut the promise that each rule which cannot yet be checked is changed with its group.
 
 ## This trim's own files
 

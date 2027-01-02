@@ -124,10 +124,12 @@ context on them.
     - it lets through a quoted `--amend` inside `-m`, and `grep -- --amend`;
     - it asks, and does not let the command through, when it cannot parse the command or throws.
 
-    It is done when a real `git commit --amend` has been seen denied in a session, not when its tests pass.
+    It is done when a real `git commit --amend` has been seen denied, and a real `git branch -D` of a protected branch
+    seen to ask, in the permission mode Alex runs, not when its tests pass.
     It splits a command on `&&`, `||`, `;` and `|`, and skips git's global options (`-C`, `-c`, `--git-dir`,
     `--work-tree`) before it reads the subcommand. It also asks before `git branch -D` of a branch that backs an open
     PR, or of one kept without a PR: `chore/CC-004-copy-to-clipboard-4` and `feat/CC-003-apca-3`.
+    It finds the open PRs with `gh pr list`, and asks when that fails.
 
 - **Comparing Fable with Opus as the reviewer's model** (Alex, Session 14). The reviewer is the hub's, with its own
   pin, so a result goes to the hub. Re-entry: a fault a reviewer missed that another model might have caught.

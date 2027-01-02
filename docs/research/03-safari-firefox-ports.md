@@ -8,13 +8,14 @@ Nothing is built. Once the pull requests it leads to merge, the docs they change
 Both ports stay in this repo, with one codebase and one build. Firefox comes first, because it is free and can be tried on
 this Mac today.
 
-One design change is needed. Both browsers let the user decide which sites an extension may run on, so our script may not
-be on the page when the toolbar button is clicked. The button will check for the script first, and add it if it is missing.
+One design change is needed. Both browsers let the user decide which sites an extension may run on, so the script that
+opens the checker may not be on the page when the toolbar button is clicked. The button will check for the script first,
+and add it if it is missing.
 Each browser also gets its own manifest, the file that describes the extension to it.
 
-All nine Firefox experiments have been run, on Firefox 159. One half of one is unsettled: whether Copy works inside the
-panel. None of the nine for Safari has been run. Safari also costs 99 USD a year, which is not spent until they
-pass.
+All nine Firefox experiments have been run, on Firefox 159. One question is still open there: whether the Copy button works
+when the checker is open on a page. None of the nine Safari experiments has been run. Safari also costs 99 USD a year, and
+that is not spent until its experiments pass.
 
 ## How to read the evidence
 
@@ -153,8 +154,9 @@ What shape 3 brings with it:
     - **When it happens:** under shape 3 the realistic double run is Chrome's alone, on a click before `document_idle` on a
       loading page. The ping rejects (no listener yet), `executeScript` injects at idle, and the manifest script runs at idle
       too. An extension update also orphans the old listener, so the next ping fails; whether that re-run lands in the same
-      world is UNCHECKED.
-    - **How it is tested:** outside that race no click runs the file twice, so the Chrome test of the inject path calls
+      world is UNCHECKED. So is whether Chrome's "on click" site access injects the manifest script late, as Firefox seems
+      to on a revoked site (F5), which would be another case.
+    - **How it is tested:** outside these cases no click runs the file twice, so the Chrome test of the inject path calls
       `scripting.executeScript` twice explicitly, and asserts one iframe and one `closeColorPicker` relay per pick. Neither
       has been read on Firefox with a wrapped file.
 - **`document.body` may not exist yet.** The manifest entry's `run_at: document_idle` guarantees a body today;
@@ -165,7 +167,7 @@ What shape 3 brings with it:
   `chrome.action.onClicked.addListener(handleActionClick)`. A new patched-manifest test (no `content_scripts`,
   `host_permissions: ["<all_urls>"]` so that `executeScript` is legal without the click) calls it through
   `serviceWorker.evaluate`, as the first e2e test calls `isRestrictedUrl`. `docs/TESTING.md` §Why the picker tests use a
-  patched manifest names both.
+  patched manifest is rewritten to name both (phase 1a).
 - **In Firefox and Safari the content script is no longer resident on every page.** The `<all_urls>` entry in
   `web_accessible_resources` stays as it is, because the iframe is still built from any site.
 - **Chrome's install-time warning for the `<all_urls>` content script stays,** since Chrome's manifest keeps the script. The
