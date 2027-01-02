@@ -57,7 +57,9 @@ A green run says nothing about any of these. `README.md` says how to load the bu
 - **Incognito.** `useColorPicked` handles the relay alone because of it, and the suite runs in a normal profile.
 - **A stopped service worker.** No test stops it, so none shows that a pick still works once `lastClose` in
   `background.js` is lost.
-- **A real refusal to copy.** The test stubs `document.execCommand` to return false.
+- **A real refusal to copy.** The test stubs `document.execCommand` to return false, and dismisses the `window.prompt` that
+  then opens. Chrome did show a `window.prompt` from inside the panel (seen by hand, 12 September 2026, with the library
+  that `copyText` replaced the next day).
 - **The Web Store package:** the zip, and what the store accepts.
 - **The value the hex copy button copies.** The share button's is tested, and both use `CopyCta`.
 - **The three homes of the default colours.** The first-run test compares the input with the custom property that the app
