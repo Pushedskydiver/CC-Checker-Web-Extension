@@ -20,7 +20,8 @@ which is `git show e1bda83:docs/research/04-docs-trim-handoff-18.md`.
   settings. Every old text is on `main` at `e1bda83`.
 - A fresh agent read the 13 reviews in full for anything unsettled. Research 01 and 02 were read by Claude, and the sources
   of 02 were not read again. The deletion has had no review yet.
-- **Cleaned, on Alex's word:** merged branches, and this repo's old scratch and logs.
+- **Cleaned, on Alex's word:** merged branches, this repo's old scratch and logs, and the copy of the memories that the
+  tidy of 1 January removed.
 
 ## In flight
 
@@ -39,11 +40,6 @@ which is `git show e1bda83:docs/research/04-docs-trim-handoff-18.md`.
 - `docs/REVIEW-ESCAPES.md` and `PROGRESS.md` cite `surrogate-s37-confirm.md`, which is now
   `git show e1bda83:docs/research/03-sources/surrogate-s37-confirm.md`. Neither file is this trim's to change.
 - Session 18's two lines for the lead still hold.
-
-## For Alex
-
-- Optional: `/private/tmp/claude-501/s/058543886439/scratchpad/memory-before-tidy` is the only copy of ten memories that the
-  tidy of 1 January removed. Save it or delete it? A restart may clear it.
 
 ## To start
 
