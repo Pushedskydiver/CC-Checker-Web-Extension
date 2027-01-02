@@ -27,8 +27,8 @@ is in a live doc with the reason, and nothing still runs or loads it. Alex appro
 ## What the rules use here
 
 - **Rule 10's backlog** is [BACKLOG.md](BACKLOG.md). The next few steps are in `PROGRESS.md`'s newest entry.
-- **Docs that still go against the core** are being brought into line, one group at a time, under `CC-008`. Until
-  then the core's rule holds: [BACKLOG.md](BACKLOG.md), decision (u).
+- **One line still goes against the core:** `SESSION-HANDOFF.local.md` §The entry says that struck text is kept. The
+  core's rule holds: [BACKLOG.md](BACKLOG.md), decision (u).
 - **The one size cap** is the instruction-file budget, in `AGENTS.md` §Process directives with the command that counts
   it.
 - **What goes in which file** is in [CONVENTIONS.md](CONVENTIONS.md) §Where a thing gets written down, and which file
